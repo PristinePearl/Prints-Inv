@@ -241,6 +241,8 @@
     #print-area > div { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; box-sizing: border-box !important; }
     #print-area table { max-width: 100% !important; }
     #print-area .table-wrap { overflow: visible !important; }
+    #print-area * { box-sizing: border-box; }
+    #print-area td, #print-area th { overflow-wrap: anywhere; word-break: break-word; }
     #print-area img { max-width: 100% !important; }
     #print-area thead { display: table-header-group; }
     #print-area tr, #print-area img { page-break-inside: avoid; }
@@ -1755,28 +1757,38 @@ async function getLogoDataUrl(){
 async function downloadPDF(html,title){
   if(typeof html2pdf==='undefined'){toast('PDF library failed to load — check your internet connection','error');return;}
   showLoading('Generating PDF…');
+  // The off-screen positioning must be on a WRAPPER, not the element passed to html2pdf —
+  // html2pdf clones that element with its styles, and an off-screen clone renders blank.
+  const wrap=document.createElement('div');
+  wrap.style.cssText='position:fixed;left:-10000px;top:0;';
   const host=document.createElement('div');
-  host.style.cssText='position:fixed;left:-10000px;top:0;width:718px;background:#fff;color:#000;';
-  host.innerHTML=html;
+  host.style.cssText='width:718px;background:#fff;color:#000;';
+  host.className='pdf-host';
+  host.innerHTML='<style>.pdf-host *{box-sizing:border-box}.pdf-host td,.pdf-host th{overflow-wrap:anywhere;word-break:break-word}.pdf-host img{max-width:100%}</style>'+html;
+  wrap.appendChild(host);
   const first=host.firstElementChild;
   if(first){first.style.maxWidth='none';first.style.width='100%';first.style.padding='0';first.style.margin='0';first.style.boxSizing='border-box';}
-  document.body.appendChild(host);
+  document.body.appendChild(wrap);
   try{
     const logo=await getLogoDataUrl();
     host.querySelectorAll('img').forEach(im=>{ if(/ppb\.png/.test(im.getAttribute('src')||'')){ if(logo) im.src=logo; else im.remove(); } });
     await Promise.all([...host.querySelectorAll('img')].map(im=>im.decode?im.decode().catch(()=>{}):Promise.resolve()));
     await new Promise(r=>setTimeout(r,100));
+    // If anything is wider than A4's printable width, widen the capture so nothing is cut off;
+    // the PDF step then scales the whole page down to fit the 190mm width.
+    const capW=Math.max(718,host.scrollWidth);
+    host.style.width=capW+'px';
     await html2pdf().set({
       margin:[10,10,10,10],
       filename:(title||'Document')+'.pdf',
       image:{type:'jpeg',quality:0.98},
-      html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',windowWidth:718},
+      html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',windowWidth:capW},
       jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},
       pagebreak:{mode:['css','legacy'],avoid:['tr','img']}
     }).from(host).save();
     toast('PDF downloaded ✓');
   }catch(e){console.error(e);toast('PDF failed: '+(e.message||e),'error');}
-  finally{host.remove();hideLoading();}
+  finally{wrap.remove();hideLoading();}
 }
 function downloadDocPDF(){
   const d=currentDocData;
