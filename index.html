@@ -8,9 +8,9 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0e0f11; --surface: #16181c; --card: #1d2026; --border: #2a2d35;
-    --accent: #f5a623; --accent2: #3ecf8e; --accent3: #4f9cf9;
-    --danger: #f05252; --text: #e8eaf0; --muted: #6b7280; --tag-bg: #252830;
+    --bg: #f3f5f9; --surface: #ffffff; --card: #ffffff; --border: #e2e6ee;
+    --accent: #c96a0b; --accent2: #0d8a5a; --accent3: #2f6fe4;
+    --danger: #d63a3a; --text: #1b2333; --muted: #697386; --tag-bg: #eef1f7;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; min-height: 100vh; }
@@ -23,7 +23,7 @@
   .nav-tabs { display: flex; gap: 2px; flex-wrap: wrap; flex: 1; justify-content: center; }
   .nav-tab { padding: 5px 11px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 500; border: none; background: none; color: var(--muted); transition: all 0.15s; white-space: nowrap; }
   .nav-tab:hover { color: var(--text); background: var(--card); }
-  .nav-tab.active { color: var(--accent); background: rgba(245,166,35,0.1); }
+  .nav-tab.active { color: var(--accent); background: rgba(201,106,11,0.1); }
   .nav-right { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
   .sync-btn { background: var(--accent); color: #000; border: none; padding: 6px 13px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 5px; transition: opacity 0.15s; font-family: 'DM Sans', sans-serif; }
   .sync-btn:hover { opacity: 0.85; }
@@ -54,7 +54,7 @@
   .btn-success { background: var(--accent2); color: #000; }
   .btn-success:hover { opacity: 0.85; }
   .btn-danger { background: transparent; color: var(--danger); border: 1px solid var(--danger); }
-  .btn-danger:hover { background: rgba(240,82,82,0.1); }
+  .btn-danger:hover { background: rgba(214,58,58,0.1); }
   .btn-ghost { background: var(--card); color: var(--text); border: 1px solid var(--border); }
   .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
   .btn-blue { background: var(--accent3); color: #fff; }
@@ -67,14 +67,14 @@
   th { background: var(--surface); padding: 10px 14px; text-align: left; font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--border); white-space: nowrap; }
   td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
   tr:last-child td { border-bottom: none; }
-  tr:hover td { background: rgba(255,255,255,0.02); }
+  tr:hover td { background: rgba(47,111,228,0.04); }
   .mono { font-family: 'DM Mono', monospace; }
   .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; font-family: 'DM Mono', monospace; }
-  .badge-green { background: rgba(62,207,142,0.15); color: var(--accent2); }
-  .badge-orange { background: rgba(245,166,35,0.15); color: var(--accent); }
-  .badge-red { background: rgba(240,82,82,0.15); color: var(--danger); }
-  .badge-blue { background: rgba(79,156,249,0.15); color: var(--accent3); }
-  .badge-purple { background: rgba(155,89,182,0.15); color: #c39bd3; }
+  .badge-green { background: rgba(13,138,90,0.15); color: var(--accent2); }
+  .badge-orange { background: rgba(201,106,11,0.15); color: var(--accent); }
+  .badge-red { background: rgba(214,58,58,0.15); color: var(--danger); }
+  .badge-blue { background: rgba(47,111,228,0.15); color: var(--accent3); }
+  .badge-purple { background: rgba(155,89,182,0.15); color: #7e3fa0; }
   .action-cell { display: flex; gap: 6px; flex-wrap: wrap; }
   .icon-btn { background: none; border: 1px solid var(--border); color: var(--muted); padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 12px; transition: all 0.15s; }
   .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
@@ -88,7 +88,7 @@
   .stat-value { font-family: 'Syne', sans-serif; font-size: 24px; font-weight: 700; }
   .stat-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
 
-  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 200; align-items: center; justify-content: center; padding: 16px; }
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(24,32,52,0.45); z-index: 200; align-items: center; justify-content: center; padding: 16px; }
   .modal-overlay.open { display: flex; }
   .modal { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; width: 680px; max-width: 100%; max-height: 90vh; overflow-y: auto; position: relative; }
   .modal-title { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 20px; }
@@ -111,7 +111,7 @@
 
   .machine-check-list { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 8px; max-height: 130px; overflow-y: auto; }
   .machine-check-item { display: flex; align-items: center; gap: 8px; padding: 5px 6px; border-radius: 4px; cursor: pointer; font-size: 13px; }
-  .machine-check-item:hover { background: rgba(255,255,255,0.04); }
+  .machine-check-item:hover { background: rgba(47,111,228,0.06); }
   .machine-check-item input[type=checkbox] { width: 14px; height: 14px; accent-color: var(--accent); cursor: pointer; }
 
   #toast { position: fixed; bottom: 28px; right: 28px; background: var(--surface); border: 1px solid var(--border); padding: 12px 20px; border-radius: 8px; font-size: 13px; display: none; z-index: 999; border-left: 3px solid var(--accent2); max-width: 320px; }
@@ -150,9 +150,9 @@
   .qc-title { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; margin-bottom: 4px; }
   .qc-desc { font-size: 12px; color: var(--muted); }
 
-  .type-tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; background: rgba(79,156,249,0.15); color: var(--accent3); }
+  .type-tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; background: rgba(47,111,228,0.15); color: var(--accent3); }
 
-  .loading-overlay { position: fixed; inset: 0; background: rgba(14,15,17,0.85); z-index: 500; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 16px; }
+  .loading-overlay { position: fixed; inset: 0; background: rgba(243,245,249,0.88); z-index: 500; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 16px; }
   .loading-overlay.hidden { display: none; }
   .spinner { width: 40px; height: 40px; border: 3px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
@@ -160,7 +160,7 @@
 
   .doc-type-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; margin-bottom: 28px; }
   .doc-type-card { background: var(--card); border: 2px solid var(--border); border-radius: 10px; padding: 16px; cursor: pointer; transition: all 0.2s; text-align: center; }
-  .doc-type-card:hover, .doc-type-card.selected { border-color: var(--accent); background: rgba(245,166,35,0.05); }
+  .doc-type-card:hover, .doc-type-card.selected { border-color: var(--accent); background: rgba(201,106,11,0.05); }
   .doc-type-card .dt-icon { font-size: 28px; margin-bottom: 8px; }
   .doc-type-card .dt-title { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; }
   .doc-type-card .dt-desc { font-size: 10px; color: var(--muted); margin-top: 4px; }
@@ -173,7 +173,7 @@
 
   .gst-tabs { display: flex; gap: 4px; }
   .gst-tab { padding: 6px 14px; border-radius: 6px; border: 1px solid var(--border); background: none; color: var(--muted); cursor: pointer; font-size: 12px; font-family: 'DM Sans', sans-serif; transition: all 0.15s; }
-  .gst-tab.active { background: rgba(245,166,35,0.15); border-color: var(--accent); color: var(--accent); }
+  .gst-tab.active { background: rgba(201,106,11,0.15); border-color: var(--accent); color: var(--accent); }
 
   .party-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: flex-start; }
   .party-card-info .party-name { font-weight: 700; font-size: 14px; }
@@ -184,7 +184,7 @@
 
   .po-select-list { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; max-height: 200px; overflow-y: auto; }
   .po-item { padding: 10px 14px; border-bottom: 1px solid var(--border); cursor: pointer; transition: background 0.1s; }
-  .po-item:hover { background: rgba(255,255,255,0.04); }
+  .po-item:hover { background: rgba(47,111,228,0.06); }
   .po-item:last-child { border: none; }
   .po-item .po-ref { font-weight: 700; font-size: 13px; }
   .po-item .po-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
@@ -195,6 +195,9 @@
   .manual-desc-wrap input { flex: 1; }
   .manual-desc-wrap button { white-space: nowrap; padding: 6px 8px; font-size: 11px; background: var(--surface); border: 1px solid var(--border); color: var(--muted); border-radius: 4px; cursor: pointer; }
   .manual-desc-wrap button:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Saved-documents view: hide the create form, type cards and preview */
+  #panel-documents.saved-mode .doc-type-grid, #panel-documents.saved-mode #doc-form-area, #panel-documents.saved-mode #doc-preview-wrap { display: none !important; }
 
   /* ===== DC IMAGE ATTACH ===== */
   .img-attach-box { border: 1px dashed var(--border); border-radius: 8px; padding: 14px; margin-top: 18px; background: var(--surface); }
@@ -209,7 +212,7 @@
   .report-type-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin-bottom: 24px; }
   .report-type-card { background: var(--card); border: 2px solid var(--border); border-radius: 10px; padding: 18px; cursor: pointer; transition: all 0.2s; }
   .report-type-card:hover { border-color: var(--accent); transform: translateY(-2px); }
-  .report-type-card.active { border-color: var(--accent); background: rgba(245,166,35,0.07); }
+  .report-type-card.active { border-color: var(--accent); background: rgba(201,106,11,0.07); }
   .report-type-card .rt-icon { font-size: 26px; margin-bottom: 8px; }
   .report-type-card .rt-title { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; margin-bottom: 3px; }
   .report-type-card .rt-desc { font-size: 11px; color: var(--muted); }
@@ -238,7 +241,8 @@
     html, body { background: #fff !important; }
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     /* Fit every document to the A4 printable width (190mm) */
-    #print-area > div { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; box-sizing: border-box !important; }
+    #print-area > div:not(.fit-wrap), #print-area .doc-root { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; box-sizing: border-box !important; }
+    #print-area { overflow: hidden !important; }
     #print-area table { max-width: 100% !important; }
     #print-area .table-wrap { overflow: visible !important; }
     #print-area * { box-sizing: border-box; }
@@ -299,6 +303,144 @@
     80%{transform:translateX(6px)}
   }
 
+
+  /* ===== v5: light theme polish + dashboard ===== */
+  :root{--brand:#1a3a6e;--shadow:0 1px 2px rgba(26,40,80,.05),0 6px 18px rgba(26,40,80,.05)}
+  nav{background:rgba(255,255,255,.94);backdrop-filter:blur(8px);height:auto;min-height:60px;flex-wrap:wrap;padding:8px 20px}
+  .nav-tab:hover{background:#eef1f7}
+  .nav-tab.active{color:var(--brand);background:rgba(26,58,110,.09)}
+  .btn-primary,.sync-btn,.login-btn{background:#f5a623;color:#1d1400}
+  .btn-success,.btn-blue,.btn-purple{color:#fff}
+  .btn-ghost:hover,.icon-btn:hover{border-color:var(--brand);color:var(--brand)}
+  .btn:active{transform:translateY(1px)}
+  .table-wrap,.stat-card,.quick-card,.report-wrap,.doc-form-wrap,.invoice-preview-wrap,.log-item,.party-card,.modal,.login-box,#toast,.dash-card{box-shadow:var(--shadow)}
+  th{background:#f6f8fc}
+  input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(201,106,11,.15)}
+  :focus-visible{outline:2px solid var(--accent3);outline-offset:2px}
+  .modal-overlay{backdrop-filter:blur(3px)}
+  .chart-bar-fill{color:#fff}
+  .prod-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+  .form-grid-3{grid-template-columns:1fr 1fr 1fr}
+
+  .dash-hero{position:relative;display:flex;align-items:center;gap:28px;flex-wrap:wrap;background:var(--brand);color:#fff;border-radius:14px;padding:24px 28px 30px;margin-bottom:20px;overflow:hidden}
+  .dash-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;transform-origin:left;background:linear-gradient(90deg,#00aeef 0 25%,#ec008c 25% 50%,#fff200 50% 75%,#231f20 75%)}
+  .dh-text{flex:1 1 220px}
+  .dh-greet{font-family:'Syne',sans-serif;font-size:26px;font-weight:700;letter-spacing:-.4px}
+  .dh-date{font-size:13px;opacity:.75;margin-top:4px}
+  .dh-total{text-align:right}
+  .dh-total-label{font-size:12px;opacity:.75}
+  .dh-total-val{font-family:'DM Mono',monospace;font-size:30px;font-weight:500;letter-spacing:-1px;font-variant-numeric:tabular-nums;line-height:1.1}
+  .hero-btn{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3)}
+  .hero-btn:hover{background:rgba(255,255,255,.2)}
+  .stat-card{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;border-top:3px solid var(--tone,var(--border));transition:transform .15s}
+  .stat-card:hover{transform:translateY(-2px)}
+  .stat-label{text-transform:none;letter-spacing:0;font-family:'DM Sans',sans-serif;font-size:12.5px;font-weight:500}
+  .stat-value{font-variant-numeric:tabular-nums;color:var(--tone)}
+  .dash-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-bottom:16px}
+  .dash-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 20px;grid-column:span 6;min-width:0}
+  .dash-card.dc-5{grid-column:span 5}.dash-card.dc-7{grid-column:span 7}
+  .dc-head{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .dc-chip{font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px;background:rgba(214,58,58,.12);color:var(--danger)}
+  .dash-empty{color:var(--muted);font-size:13px;padding:24px 8px;text-align:center}
+  .donut-row{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+  .donut-wrap{position:relative;width:150px;height:150px;flex-shrink:0}
+  .donut{width:100%;height:100%}
+  .donut circle{fill:none;stroke-width:16;transform:rotate(-90deg);transform-origin:70px 70px}
+  .donut-bg{stroke:#eef1f7}
+  .donut-mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .donut-mid b{font-family:'Syne',sans-serif;font-size:18px}.donut-mid span{font-size:11px;color:var(--muted)}
+  .legend{flex:1;min-width:150px;display:grid;gap:10px}
+  .lg{display:flex;align-items:center;gap:8px;font-size:13px}
+  .lg i{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+  .lg b{margin-left:auto;font-variant-numeric:tabular-nums}
+  .lg small{color:var(--muted);width:38px;text-align:right}
+  .trend-top{display:flex;align-items:baseline;gap:10px;margin-bottom:6px;flex-wrap:wrap}
+  .trend-top b{font-family:'Syne',sans-serif;font-size:22px}
+  .delta{font-size:12px;font-weight:600;padding:2px 8px;border-radius:10px}
+  .delta.up{background:rgba(13,138,90,.12);color:var(--accent2)}.delta.down{background:rgba(214,58,58,.12);color:var(--danger)}
+  .trend{width:100%;height:auto;display:block}
+  .tg{stroke:#e9edf4;stroke-width:1}
+  .t-line{fill:none;stroke:var(--accent3);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+  .t-dot{fill:#fff;stroke:var(--accent3);stroke-width:2}
+  .t-lbl{font-size:10px;fill:var(--muted);font-family:'DM Sans',sans-serif}
+  .hbar{margin-bottom:12px}
+  .hbar-top{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;margin-bottom:5px}
+  .hbar-top span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .hbar-track{height:8px;background:#eef1f7;border-radius:4px;overflow:hidden}
+  .hbar-track i{display:block;height:100%;width:var(--w);background:var(--accent2);border-radius:4px;transform-origin:left}
+  .low-row{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 0;border-bottom:1px solid var(--border);font-size:13px}
+  .low-row small{color:var(--muted);font-size:11px}
+  .meter{grid-column:1/-1;height:5px;background:#f6dede;border-radius:3px;overflow:hidden}
+  .meter i{display:block;height:100%;background:var(--danger);border-radius:3px;transform-origin:left}
+  .link-btn{background:none;border:none;color:var(--accent3);font-size:12px;font-weight:600;cursor:pointer;padding:10px 0 0;font-family:inherit}
+  .act{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}
+  .act:last-child,.low-row:last-of-type{border-bottom:none}
+  .act-dot{width:8px;height:8px;border-radius:50%;margin-top:6px;flex-shrink:0}
+  .act-time{font-size:11px;color:var(--muted)}
+  .quick-grid.compact{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .quick-grid.compact .quick-card{padding:14px;box-shadow:none}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}}
+  @keyframes segIn{from{stroke-dasharray:0 var(--circ)}}
+  @keyframes lineDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  @keyframes grow{from{transform:scaleX(0)}}
+  @keyframes fadeOnly{from{opacity:0}}
+  .dash-anim .stat-card{animation:rise .5s both;animation-delay:calc(var(--i)*55ms)}
+  .dash-anim .dash-hero::after{animation:grow .9s .1s cubic-bezier(.2,.7,.2,1) both}
+  .dash-anim .donut .seg{animation:segIn 1s .25s cubic-bezier(.2,.7,.2,1) both}
+  .dash-anim .t-line{stroke-dasharray:1;animation:lineDraw 1.2s .3s ease-out both}
+  .dash-anim .t-area,.dash-anim .t-dot{animation:fadeOnly .6s 1.1s both}
+  .dash-anim .hbar-track i,.dash-anim .meter i{animation:grow .8s .4s cubic-bezier(.2,.7,.2,1) both}
+  @media(max-width:1000px){.nav-tabs{order:3;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}.dash-card,.dash-card.dc-5,.dash-card.dc-7{grid-column:span 12}}
+  @media(max-width:720px){main{padding:16px 12px}.form-grid,.form-grid-3,.prod-grid{grid-template-columns:1fr}.span2,.span3{grid-column:1/-1}.modal{padding:20px}.dh-total{text-align:left}.search-input{min-width:0;flex:1}}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+  /* ===== v6: reports + dashboard trend ===== */
+  [hidden]{display:none!important}
+  .rpt-group{margin-bottom:12px}
+  .rpt-group-title{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px}
+  .rpt-cards{display:flex;flex-wrap:wrap;gap:8px}
+  .rpt-cards .report-type-card{display:flex;align-items:center;gap:7px;padding:7px 14px;border:1px solid var(--border);border-radius:999px;box-shadow:none}
+  .rpt-cards .report-type-card:hover{transform:none;border-color:var(--brand)}
+  .rpt-cards .rt-icon{font-size:15px;margin:0}
+  .rpt-cards .rt-title{font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;margin:0}
+  .rpt-cards .rt-desc{display:none}
+  .rpt-cards .report-type-card.active{background:var(--brand);border-color:var(--brand);color:#fff}
+  .rpt-filters{padding:14px 18px;margin:16px 0;display:flex;flex-direction:column;gap:12px}
+  .rpt-presets{display:flex;gap:6px;flex-wrap:wrap}
+  .rpt-presets button{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:4px 12px;font-size:12px;cursor:pointer;font-family:inherit;color:var(--text)}
+  .rpt-presets button.on{background:rgba(26,58,110,.1);border-color:var(--brand);color:var(--brand);font-weight:600}
+  .rpt-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .rpt-row label{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+  .rpt-row input,.rpt-row select{padding:6px 10px;font-size:12px}
+  .rpt-search{margin-left:auto;min-width:200px}
+  .rpt-head{padding:0 0 14px}
+  .rpt-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:700}
+  .rpt-sub{font-size:13px;color:var(--muted);margin-top:3px}
+  .rpt-meta{font-size:11.5px;color:var(--muted);margin-top:2px}
+  #report-output th{cursor:pointer;user-select:none}
+  #report-output th.sorted-asc::after{content:' ▲';font-size:9px}
+  #report-output th.sorted-desc::after{content:' ▼';font-size:9px}
+  #report-output tfoot td{font-weight:700;background:#f6f8fc;border-top:2px solid var(--border);border-bottom:none}
+  .seg-toggle{display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+  .seg-toggle button{border:none;background:var(--surface);padding:4px 10px;font-size:11.5px;font-family:'DM Sans',sans-serif;cursor:pointer;color:var(--muted)}
+  .seg-toggle button.on{background:var(--brand);color:#fff}
+  .tt{display:flex;align-items:baseline;gap:6px;font-size:12px;color:var(--muted)}
+  .tt i{width:8px;height:8px;border-radius:50%;align-self:center}
+  .tt b{font-size:20px;color:var(--text)}
+  .tt-note{font-size:11.5px;color:var(--muted)}
+  .tt small{font-size:11px;color:var(--muted);margin-left:2px}
+  .t-line2{fill:none;stroke:#e8a317;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+  .t-dot2{fill:#fff;stroke:#e8a317;stroke-width:2}
+  .dash-anim .t-line2{stroke-dasharray:1;animation:lineDraw 1.2s .45s ease-out both}
+  .dash-anim .t-dot2{animation:fadeOnly .6s 1.2s both}
+  @media(max-width:720px){.rpt-search{margin-left:0;flex:1}}
+
+  /* ===== sticky table headers ===== */
+  .table-wrap{overflow:auto;max-height:calc(100vh - 150px)}
+  .table-wrap thead th{position:sticky;top:0;z-index:2;background:var(--surface);border-bottom:none;box-shadow:inset 0 -1px 0 var(--border)}
+  #report-output tfoot td{position:sticky;bottom:0;z-index:1}
+  @media(max-width:720px){.table-wrap{max-height:calc(100vh - 120px)}}
+  @media print{.table-wrap{max-height:none!important;overflow:visible!important}.table-wrap thead th{position:static}#report-output tfoot td{position:static}}
 </style>
 </head>
 <body>
@@ -339,7 +481,6 @@
     <button class="nav-tab" onclick="showPanel('parties')">👥 Parties</button>
     <button class="nav-tab" onclick="showPanel('documents')">📄 Documents</button>
     <button class="nav-tab" onclick="showPanel('reports')">📊 Reports</button>
-    <button class="nav-tab" onclick="showPanel('logs')">Logs</button>
   </div>
   <div class="nav-right">
     <button class="sync-btn" style="background:var(--card);color:var(--danger);border:1px solid var(--danger);" onclick="doLogout()">⏻ Logout</button>
@@ -348,7 +489,7 @@
       <span id="conn-text">Connecting…</span>
     </div>
     <button class="sync-btn" onclick="syncAll()">⟳ Sync</button>
-    <button class="sync-btn" style="background:var(--card);color:var(--text);border:1px solid var(--border);" onclick="exportToCSV()">⬇ CSV</button>
+    <button class="sync-btn" style="background:var(--card);color:var(--text);border:1px solid var(--border);" onclick="exportToExcel()">⬇ Excel</button>
   </div>
 </nav>
 
@@ -356,24 +497,31 @@
 
 <!-- DASHBOARD -->
 <div id="panel-dashboard" class="panel active">
-  <div class="sec-head">
-    <div class="sec-title">Dashboard <small id="dash-date"></small></div>
-    <button class="btn btn-ghost" onclick="syncAll()">⟳ Refresh All</button>
+  <div class="dash-hero">
+    <div class="dh-text"><div class="dh-greet" id="dash-greet">Welcome</div><div class="dh-date" id="dash-date"></div></div>
+    <div class="dh-total"><div class="dh-total-label">Total inventory value</div><div class="dh-total-val" id="dash-total">₹0</div></div>
+    <button class="btn hero-btn" onclick="syncAll()">⟳ Refresh</button>
   </div>
   <div class="stats-grid" id="dash-stats"></div>
-  <div class="section-label">Quick Actions</div>
-  <div class="quick-grid">
-    <div class="quick-card" onclick="showPanel('machine'); openModal('modal-machine')"><div class="qc-icon">⚙️</div><div class="qc-title">Add Machine</div><div class="qc-desc">Register a machine</div></div>
-    <div class="quick-card" onclick="showPanel('rawmat'); openModal('modal-rawmat')"><div class="qc-icon">📦</div><div class="qc-title">Add Raw Material</div><div class="qc-desc">Paper, ink, chemicals</div></div>
-    <div class="quick-card" onclick="showPanel('produce')"><div class="qc-icon">🏭</div><div class="qc-title">Production Run</div><div class="qc-desc">Convert materials to finished goods</div></div>
-    <div class="quick-card" onclick="showPanel('finished'); openModal('modal-finished')"><div class="qc-icon">🗃️</div><div class="qc-title">Add Finished Stock</div><div class="qc-desc">Manually add carton stock</div></div>
-    <div class="quick-card" onclick="showPanel('dies'); openModal('modal-die')"><div class="qc-icon">✂️</div><div class="qc-title">Add Die</div><div class="qc-desc">Register a new die</div></div>
-    <div class="quick-card" onclick="showPanel('parties'); openModal('modal-party')"><div class="qc-icon">👥</div><div class="qc-title">Add Party</div><div class="qc-desc">Customer / Vendor details</div></div>
-    <div class="quick-card" onclick="showPanel('documents')"><div class="qc-icon">📄</div><div class="qc-title">Create Document</div><div class="qc-desc">Invoice, Receipt, DC, PO</div></div>
-    <div class="quick-card" onclick="showPanel('reports')"><div class="qc-icon">📊</div><div class="qc-title">Reports</div><div class="qc-desc">Stock, sales & production analytics</div></div>
+  <div class="dash-grid">
+    <div class="dash-card dc-5"><div class="dc-head">Stock value by category</div><div id="dash-donut"></div></div>
+    <div class="dash-card dc-7"><div class="dc-head">Invoices &amp; delivery challans<span class="seg-toggle"><button class="on" data-m="amt" onclick="setTrendMode('amt')">Amount</button><button data-m="cnt" onclick="setTrendMode('cnt')">Count</button></span></div><div id="dash-trend"></div></div>
+    <div class="dash-card"><div class="dc-head">Top finished stock by value</div><div id="dash-top"></div></div>
+    <div class="dash-card"><div class="dc-head">Low stock <span class="dc-chip" id="low-count" hidden></span></div><div id="low-stock-list"></div></div>
+    <div class="dash-card dc-5"><div class="dc-head">Recent documents</div><div id="dash-recent"></div></div>
+    <div class="dash-card dc-7"><div class="dc-head">Quick actions</div>
+      <div class="quick-grid compact">
+        <div class="quick-card" onclick="showPanel('machine'); openModal('modal-machine')"><div class="qc-icon">⚙️</div><div class="qc-title">Add Machine</div><div class="qc-desc">Register a machine</div></div>
+        <div class="quick-card" onclick="showPanel('rawmat'); openModal('modal-rawmat')"><div class="qc-icon">📦</div><div class="qc-title">Add Raw Material</div><div class="qc-desc">Paper, ink, chemicals</div></div>
+        <div class="quick-card" onclick="showPanel('produce')"><div class="qc-icon">🏭</div><div class="qc-title">Production Run</div><div class="qc-desc">Materials to finished goods</div></div>
+        <div class="quick-card" onclick="showPanel('finished'); openModal('modal-finished')"><div class="qc-icon">🗃️</div><div class="qc-title">Add Finished Stock</div><div class="qc-desc">Add carton stock</div></div>
+        <div class="quick-card" onclick="showPanel('dies'); openModal('modal-die')"><div class="qc-icon">✂️</div><div class="qc-title">Add Die</div><div class="qc-desc">Register a new die</div></div>
+        <div class="quick-card" onclick="showPanel('parties'); openModal('modal-party')"><div class="qc-icon">👥</div><div class="qc-title">Add Party</div><div class="qc-desc">Customer / vendor</div></div>
+        <div class="quick-card" onclick="showPanel('documents')"><div class="qc-icon">📄</div><div class="qc-title">Create Document</div><div class="qc-desc">Invoice, receipt, DC, PO</div></div>
+        <div class="quick-card" onclick="showPanel('reports')"><div class="qc-icon">📊</div><div class="qc-title">Reports</div><div class="qc-desc">Stock, sales, production</div></div>
+      </div>
+    </div>
   </div>
-  <div class="section-label" style="margin-top:28px">Low Stock Alerts</div>
-  <div id="low-stock-list"></div>
 </div>
 
 <!-- MACHINES -->
@@ -447,7 +595,7 @@
 <!-- PRODUCTION -->
 <div id="panel-produce" class="panel">
   <div class="sec-head"><div class="sec-title">Production Run</div></div>
-  <div style="display:grid; grid-template-columns: 1fr 1fr; gap:24px; align-items:start;">
+  <div class="prod-grid">
     <div>
       <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:24px;">
         <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;margin-bottom:16px;">New Production Entry</div>
@@ -564,7 +712,7 @@
       <div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700;">Preview</div>
       <div style="display:flex;gap:8px;">
         <button class="btn btn-ghost" onclick="printDoc()">🖨 Print</button>
-        <button class="btn btn-ghost" onclick="downloadDocPDF()">⬇ PDF</button>
+        <button class="btn btn-ghost" onclick="downloadDocPDF()">⬇ Save PDF</button>
         <button class="btn btn-success" id="save-doc-btn" onclick="saveDoc()">💾 Save</button><span id="doc-saved-badge" class="badge badge-green" style="display:none;align-self:center;padding:8px 12px;font-size:12px;">✓ Saved</span>
       </div>
     </div>
@@ -583,7 +731,7 @@
           <option value="dc">Delivery Challan</option>
           <option value="po">Purchase Order</option>
         </select>
-        <button class="btn btn-ghost" onclick="document.getElementById('doc-history-wrap').style.display='none'">✕ Close</button>
+        <button class="btn btn-primary" onclick="closeDocHistory()">＋ New Document</button>
       </div>
     </div>
     <div class="table-wrap">
@@ -601,93 +749,55 @@
     <div class="sec-title">📊 Reports</div>
     <div class="toolbar">
       <button class="btn btn-ghost" onclick="printReport()">🖨 Print Report</button>
-      <button class="btn btn-ghost" onclick="exportReportCSV()">⬇ Export CSV</button>
-      <button class="btn btn-ghost" onclick="exportReportExcel()">📊 Export Excel</button>
-      <button class="btn btn-primary" onclick="generateCurrentReport()">⟳ Generate</button>
+      <button class="btn btn-ghost" onclick="exportReportExcel()">⬇ Export Excel</button>
+      <button class="btn btn-primary" onclick="generateCurrentReport()">⟳ Refresh</button>
     </div>
   </div>
 
-  <div class="report-type-grid">
-    <div class="report-type-card active" id="rt-stock-summary" onclick="selectReport('stock-summary')">
-      <div class="rt-icon">📦</div>
-      <div class="rt-title">Stock Summary</div>
-      <div class="rt-desc">Raw, finished & die stock overview</div>
-    </div>
-    <div class="report-type-card" id="rt-inventory-valuation" onclick="selectReport('inventory-valuation')">
-      <div class="rt-icon">💰</div>
-      <div class="rt-title">Inventory Valuation</div>
-      <div class="rt-desc">Total value by category</div>
-    </div>
-    <div class="report-type-card" id="rt-low-stock" onclick="selectReport('low-stock')">
-      <div class="rt-icon">⚠️</div>
-      <div class="rt-title">Low Stock Alert</div>
-      <div class="rt-desc">Items below threshold levels</div>
-    </div>
-    <div class="report-type-card" id="rt-production-summary" onclick="selectReport('production-summary')">
-      <div class="rt-icon">🏭</div>
-      <div class="rt-title">Production Summary</div>
-      <div class="rt-desc">Production history & output</div>
-    </div>
-    <div class="report-type-card" id="rt-mfr-wise" onclick="selectReport('mfr-wise')">
-      <div class="rt-icon">🏷️</div>
-      <div class="rt-title">MFR-wise Stock</div>
-      <div class="rt-desc">Stock grouped by manufacturer</div>
-    </div>
-    <div class="report-type-card" id="rt-sales-summary" onclick="selectReport('sales-summary')">
-      <div class="rt-icon">🧾</div>
-      <div class="rt-title">Sales Summary</div>
-      <div class="rt-desc">Invoice totals & GST breakdown</div>
-    </div>
-    <div class="report-type-card" id="rt-party-wise" onclick="selectReport('party-wise')">
-      <div class="rt-icon">👥</div>
-      <div class="rt-title">Party-wise Sales</div>
-      <div class="rt-desc">Revenue by customer</div>
-    </div>
-    <div class="report-type-card" id="rt-gst-report" onclick="selectReport('gst-report')">
-      <div class="rt-icon">🏛️</div>
-      <div class="rt-title">GST Report</div>
-      <div class="rt-desc">CGST / SGST / IGST totals</div>
-    </div>
-    <div class="report-type-card" id="rt-die-register" onclick="selectReport('die-register')">
-      <div class="rt-icon">✂️</div>
-      <div class="rt-title">Die Register</div>
-      <div class="rt-desc">Complete die stock by MFR</div>
-    </div>
-    <div class="report-type-card" id="rt-machine-utilization" onclick="selectReport('machine-utilization')">
-      <div class="rt-icon">⚙️</div>
-      <div class="rt-title">Machine Utilization</div>
-      <div class="rt-desc">Usage count per machine</div>
-    </div>
-    <div class="report-type-card" id="rt-documents-report" onclick="selectReport('documents-report')">
-      <div class="rt-icon">📑</div>
-      <div class="rt-title">Documents Report</div>
-      <div class="rt-desc">All Invoices, Receipts, DC & PO</div>
-    </div>
-  </div>
+    <div class="rpt-group"><div class="rpt-group-title">Stock</div><div class="rpt-cards">
+    <div class="report-type-card active" id="rt-stock-summary" title="Raw, finished & die stock overview" onclick="selectReport('stock-summary')"><span class="rt-icon">📦</span><span class="rt-title">Stock Summary</span><span class="rt-desc">Raw, finished & die stock overview</span></div>
+    <div class="report-type-card" id="rt-inventory-valuation" title="Total value by category" onclick="selectReport('inventory-valuation')"><span class="rt-icon">💰</span><span class="rt-title">Inventory Valuation</span><span class="rt-desc">Total value by category</span></div>
+    <div class="report-type-card" id="rt-low-stock" title="Items below threshold levels" onclick="selectReport('low-stock')"><span class="rt-icon">⚠️</span><span class="rt-title">Low Stock</span><span class="rt-desc">Items below threshold levels</span></div>
+    <div class="report-type-card" id="rt-mfr-wise" title="Stock grouped by manufacturer" onclick="selectReport('mfr-wise')"><span class="rt-icon">🏷️</span><span class="rt-title">MFR-wise Stock</span><span class="rt-desc">Stock grouped by manufacturer</span></div>
+    <div class="report-type-card" id="rt-die-register" title="Complete die stock by MFR" onclick="selectReport('die-register')"><span class="rt-icon">✂️</span><span class="rt-title">Die Register</span><span class="rt-desc">Complete die stock by MFR</span></div>
+  </div></div>
+  <div class="rpt-group"><div class="rpt-group-title">Production</div><div class="rpt-cards">
+    <div class="report-type-card" id="rt-production-summary" title="Production history & output" onclick="selectReport('production-summary')"><span class="rt-icon">🏭</span><span class="rt-title">Production Summary</span><span class="rt-desc">Production history & output</span></div>
+    <div class="report-type-card" id="rt-machine-utilization" title="Runs per machine" onclick="selectReport('machine-utilization')"><span class="rt-icon">⚙️</span><span class="rt-title">Machine Utilization</span><span class="rt-desc">Runs per machine</span></div>
+  </div></div>
+  <div class="rpt-group"><div class="rpt-group-title">Sales & GST</div><div class="rpt-cards">
+    <div class="report-type-card" id="rt-sales-summary" title="Invoice totals & GST" onclick="selectReport('sales-summary')"><span class="rt-icon">🧾</span><span class="rt-title">Sales Summary</span><span class="rt-desc">Invoice totals & GST</span></div>
+    <div class="report-type-card" id="rt-party-wise" title="Revenue by customer" onclick="selectReport('party-wise')"><span class="rt-icon">👥</span><span class="rt-title">Party-wise Sales</span><span class="rt-desc">Revenue by customer</span></div>
+    <div class="report-type-card" id="rt-gst-report" title="CGST / SGST / IGST" onclick="selectReport('gst-report')"><span class="rt-icon">🏛️</span><span class="rt-title">GST Report</span><span class="rt-desc">CGST / SGST / IGST</span></div>
+    <div class="report-type-card" id="rt-monthly-summary" title="Invoices, DCs, receipts, POs & output by month" onclick="selectReport('monthly-summary')"><span class="rt-icon">📅</span><span class="rt-title">Monthly Summary</span><span class="rt-desc">Invoices, DCs, receipts, POs & output by month</span></div>
+  </div></div>
+  <div class="rpt-group"><div class="rpt-group-title">Documents</div><div class="rpt-cards">
+    <div class="report-type-card" id="rt-documents-report" title="Invoices, receipts, DC & PO" onclick="selectReport('documents-report')"><span class="rt-icon">📑</span><span class="rt-title">All Documents</span><span class="rt-desc">Invoices, receipts, DC & PO</span></div>
+    <div class="report-type-card" id="rt-dc-report" title="All delivery challans" onclick="selectReport('dc-report')"><span class="rt-icon">🚚</span><span class="rt-title">Delivery Challans</span><span class="rt-desc">All delivery challans</span></div>
+  </div></div>
+  <div class="rpt-group"><div class="rpt-group-title">Audit</div><div class="rpt-cards">
+    <div class="report-type-card" id="rt-activity-log" title="Every change made in the app" onclick="selectReport('activity-log')"><span class="rt-icon">📝</span><span class="rt-title">Activity Log</span><span class="rt-desc">Every change made in the app</span></div>
+  </div></div>
 
-  <!-- Report date filter -->
-  <div class="report-wrap" id="report-filter-bar-wrap" style="padding:14px 20px;margin-bottom:14px;">
-    <div class="report-filter-bar" style="margin-bottom:0;padding-bottom:0;border:none;">
-      <label>From:</label>
-      <input type="date" id="rpt-from" style="padding:6px 10px;font-size:12px;">
-      <label>To:</label>
-      <input type="date" id="rpt-to" style="padding:6px 10px;font-size:12px;">
-      <select id="rpt-mfr-filter" style="padding:6px 10px;font-size:12px;"><option value="">All MFRs</option></select>
-      <select id="rpt-party-filter" style="padding:6px 10px;font-size:12px;"><option value="">All Parties</option></select>
-      <button class="btn btn-primary" style="padding:6px 14px;font-size:12px;" onclick="generateCurrentReport()">Apply</button>
+  <div class="report-wrap rpt-filters" id="rpt-filters">
+    <div class="rpt-presets" data-f="from">
+      <button data-p="today" onclick="setRptRange('today')">Today</button>
+      <button data-p="month" onclick="setRptRange('month')">This month</button>
+      <button data-p="lastmonth" onclick="setRptRange('lastmonth')">Last month</button>
+      <button data-p="fy" onclick="setRptRange('fy')">This financial year</button>
+      <button class="on" data-p="all" onclick="setRptRange('all')">All time</button>
+    </div>
+    <div class="rpt-row">
+      <label data-f="from">From <input type="date" id="rpt-from" onchange="clearRptPreset();generateCurrentReport()"></label>
+      <label data-f="to">To <input type="date" id="rpt-to" onchange="clearRptPreset();generateCurrentReport()"></label>
+      <select id="rpt-mfr-filter" data-f="mfr" onchange="generateCurrentReport()"><option value="">All MFRs</option></select>
+      <select id="rpt-party-filter" data-f="party" onchange="generateCurrentReport()"><option value="">All Parties</option></select>
+      <select id="rpt-type-filter" data-f="type" onchange="generateCurrentReport()"></select>
+      <input type="search" class="rpt-search" id="rpt-search" placeholder="Search rows in this report…" oninput="filterReportRows()">
     </div>
   </div>
 
   <div id="report-output"></div>
-</div>
-
-<!-- LOGS -->
-<div id="panel-logs" class="panel">
-  <div class="sec-head">
-    <div class="sec-title">Activity Logs</div>
-    <div class="toolbar"><button class="btn btn-danger" onclick="clearLogs()">Clear Logs</button></div>
-  </div>
-  <div id="logs-list"></div>
 </div>
 
 </main>
@@ -780,7 +890,7 @@
   <div class="modal">
     <button class="close-btn" onclick="closeModal('modal-party')">✕</button>
     <div class="modal-title" id="party-modal-title">Add Party</div>
-    <div class="form-grid" style="grid-template-columns:1fr 1fr 1fr;">
+    <div class="form-grid form-grid-3">
       <input type="hidden" id="party-edit-id">
       <div class="field"><label>Party Type</label>
         <select id="party-type">
@@ -827,7 +937,7 @@
     <div class="modal-title" id="doc-view-title">Document</div>
     <div style="display:flex;gap:8px;margin-bottom:16px;">
       <button class="btn btn-ghost" onclick="printViewedDoc()">🖨 Print</button>
-      <button class="btn btn-ghost" onclick="downloadViewedPDF()">⬇ PDF</button>
+      <button class="btn btn-ghost" onclick="downloadViewedPDF()">⬇ Save PDF</button>
     </div>
     <div id="doc-view-content"></div>
   </div>
@@ -837,7 +947,6 @@
 <div id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js"></script>
 <script>
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbxMV3UK6ywnI1QdiJPHWmueonivtmzE7T5YlJ-6j-7yKctsQTgHe7u9dwQc-zFgg5gS/exec';
 
@@ -931,19 +1040,35 @@ async function writeToSheet(payload) {
 function fmt(n) { return (isNaN(n)||n===''||n===null)?'—':'₹'+Number(n).toLocaleString('en-IN',{maximumFractionDigits:2}); }
 function fmtN(n) { return isNaN(n)?'—':Number(n).toLocaleString('en-IN'); }
 function fmtRaw(n) { return isNaN(n)||n===null?0:parseFloat(Number(n).toFixed(2)); }
-function toast(msg,type='') { const el=document.getElementById('toast'); el.textContent=msg; el.className='show '+type; setTimeout(()=>el.className='',3500); }
+let _toastT; function toast(msg,type='') { const el=document.getElementById('toast'); el.textContent=msg; el.className='show '+type; clearTimeout(_toastT); _toastT=setTimeout(()=>el.className='',3500); }
 function setConnStatus(state,text) { document.getElementById('conn-dot').className='conn-dot '+state; document.getElementById('conn-text').textContent=text; }
 function showLoading(msg) { document.getElementById('loading-msg').textContent=msg||'Loading…'; document.getElementById('loading-overlay').classList.remove('hidden'); }
 function hideLoading() { document.getElementById('loading-overlay').classList.add('hidden'); }
 
+// ============================================================ HELPERS (v5)
+const $=id=>document.getElementById(id);
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+const sv=p=>document.querySelector('#panel-'+p+' .search-input')?.value||'';
+// Sheet dates arrive as dd/mm/yyyy text; date inputs are yyyy-mm-dd. Compare them as numbers.
+function parseDMY(s){ if(!s) return null; const m=String(s).match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/); if(m) return new Date(+m[3],+m[2]-1,+m[1]); const d=new Date(s); return isNaN(d)?null:d; }
+function dateKey(s){ const d=parseDMY(s); return d?d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate():null; }
+function inRange(ds,from,to){ const k=dateKey(ds); if(k==null) return false; if(from&&k<+from.replace(/-/g,'')) return false; if(to&&k>+to.replace(/-/g,'')) return false; return true; }
+
+
+const money0=v=>'₹'+Math.round(v).toLocaleString('en-IN');
+function fmtShort(n){ n=+n||0; if(n>=1e7) return '₹'+(n/1e7).toFixed(2)+' Cr'; if(n>=1e5) return '₹'+(n/1e5).toFixed(2)+' L'; if(n>=1e3) return '₹'+(n/1e3).toFixed(1)+'k'; return '₹'+Math.round(n); }
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') document.querySelectorAll('.modal-overlay.open').forEach(o=>closeModal(o.id)); });
+
 // ============================================================ PANELS
-const PANELS=['dashboard','machine','rawmat','finished','dies','produce','parties','documents','reports','logs'];
+const PANELS=['dashboard','machine','rawmat','finished','dies','produce','parties','documents','reports'];
 function showPanel(id) {
   document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  if(id==='documents') closeDocHistory();   // opening the Documents tab always starts on the create form
   document.getElementById('panel-'+id).classList.add('active');
   const idx=PANELS.indexOf(id);
   if(idx>=0) document.querySelectorAll('.nav-tab')[idx].classList.add('active');
+  if(id==='dashboard') dashAnim=true;
   renderPanel(id);
 }
 function renderPanel(id) {
@@ -958,44 +1083,114 @@ function renderPanel(id) {
   if(id==='reports') renderReportsPanel();
   if(id==='logs') renderLogs();
 }
-function refreshCurrentPanel() { const a=document.querySelector('.panel.active'); if(!a) return; renderPanel(a.id.replace('panel-','')); }
+function refreshCurrentPanel() {
+  const a=document.querySelector('.panel.active'); if(!a) return; const id=a.id.replace('panel-','');
+  // Never rebuild the document form mid-entry (a background sync used to wipe what you had typed)
+  if(id==='documents'){ if(a.classList.contains('saved-mode')) renderDocHistoryTable(); else if(!$('doc-form-area').innerHTML.trim()) renderDocPanel(); return; }
+  renderPanel(id);
+}
 
 // ============================================================ MODALS
 function openModal(id) {
   document.getElementById(id).classList.add('open');
   if(id==='modal-po-to-receipt') populatePOList();
 }
-function closeModal(id) { document.getElementById(id).classList.remove('open'); document.getElementById(id).querySelectorAll('input,select,textarea').forEach(el=>{if(el.type!=='hidden')el.value='';}); }
+const MODAL_TITLES={'modal-machine':['machine-modal-title','Add Machine'],'modal-rawmat':['rawmat-modal-title','Add Raw Material'],'modal-finished':['finished-modal-title','Add Finished Stock'],'modal-die':['die-modal-title','Add Die'],'modal-party':['party-modal-title','Add Party']};
+// Also resets the hidden edit-id + title, so "Add" after "Edit" can no longer overwrite the last edited row.
+function closeModal(id) { const m=document.getElementById(id); m.classList.remove('open'); m.querySelectorAll('input,select,textarea').forEach(el=>{ if(el.tagName==='SELECT') el.selectedIndex=0; else el.value=''; }); const t=MODAL_TITLES[id]; if(t) document.getElementById(t[0]).textContent=t[1]; }
 document.querySelectorAll('.modal-overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)closeModal(o.id);}));
 
 // ============================================================ DASHBOARD
+let dashAnim=true;
+const reduceMotion=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function countUp(el,to,f,anim){
+  if(!el) return;
+  if(!anim||reduceMotion()||!to){ el.textContent=f(to); return; }
+  const t0=performance.now(), dur=900;
+  (function step(t){ const p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,3); el.textContent=f(to*e); if(p<1) requestAnimationFrame(step); })(t0);
+}
+const dEmpty=m=>`<div class="dash-empty">${m}</div>`;
+const LOG_COLORS={'PRODUCTION':'var(--accent3)','RAW MATERIAL':'var(--accent2)','FINISHED STOCK':'#e8a317','MACHINE':'var(--brand)','DIE STOCK':'#e8a317','DOCUMENT':'var(--accent3)','EDIT':'var(--muted)','PARTY':'var(--accent2)'};
+function donutSVG(parts,total){
+  const R=54,C=2*Math.PI*R; let off=0;
+  const segs=parts.filter(p=>p.v>0).map(p=>{ const len=C*p.v/total; const s=`<circle class="seg" cx="70" cy="70" r="${R}" style="stroke:${p.c};--circ:${C}" stroke-dasharray="${Math.max(0,len-2)} ${C}" stroke-dashoffset="${-off}"/>`; off+=len; return s; }).join('');
+  return `<svg viewBox="0 0 140 140" class="donut" role="img" aria-label="Stock value by category"><circle class="donut-bg" cx="70" cy="70" r="${R}"/>${segs}</svg>`;
+}
+let trendMode='amt';
+function trendData(){
+  const now=new Date(), out=[];
+  for(let i=5;i>=0;i--){ const d=new Date(now.getFullYear(),now.getMonth()-i,1); out.push({y:d.getFullYear(),m:d.getMonth(),label:d.toLocaleDateString('en-IN',{month:'short'}),inv:0,invN:0,dc:0,dcN:0}); }
+  DB.invoices.forEach(x=>{ if(x.docType!=='invoice'&&x.docType!=='dc') return; const d=parseDMY(x.date); if(!d) return; const b=out.find(o=>o.y===d.getFullYear()&&o.m===d.getMonth()); if(!b) return; if(x.docType==='invoice'){b.inv+=x.grandTotal||0;b.invN++;} else {b.dc+=x.grandTotal||0;b.dcN++;} });
+  return out;
+}
+function trendSVG(data,mode){
+  const cnt=mode==='cnt', A=data.map(d=>cnt?d.invN:d.inv), B=data.map(d=>cnt?d.dcN:d.dc);
+  const W=360,H=150,pl=10,pr=10,pt=14,pb=24,max=Math.max(...A,...B,1);
+  const x=i=>pl+i*(W-pl-pr)/(data.length-1), y=v=>pt+(H-pt-pb)*(1-v/max);
+  const path=a=>a.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join(' ');
+  const fm=v=>cnt?v+' docs':fmt(v);
+  const dots=(a,cls,name)=>a.map((v,i)=>`<circle class="${cls}" cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="3.5"><title>${data[i].label} · ${name}: ${fm(v)}</title></circle>`).join('');
+  const line=path(A), area=line+` L${x(data.length-1)} ${H-pb} L${x(0)} ${H-pb} Z`;
+  const grid=[.25,.5,.75,1].map(f=>`<line class="tg" x1="${pl}" x2="${W-pr}" y1="${y(max*f).toFixed(1)}" y2="${y(max*f).toFixed(1)}"/>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" class="trend" role="img" aria-label="Invoices and delivery challans, last six months"><defs><linearGradient id="tgrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6fe4" stop-opacity=".2"/><stop offset="1" stop-color="#2f6fe4" stop-opacity="0"/></linearGradient></defs>${grid}<path class="t-area" d="${area}" fill="url(#tgrad)"/><path class="t-line" d="${line}" pathLength="1"/><path class="t-line2" d="${path(B)}" pathLength="1"/>${dots(A,'t-dot','Invoices')}${dots(B,'t-dot2','Delivery challans')}${data.map((d,i)=>`<text class="t-lbl" x="${x(i).toFixed(1)}" y="${H-6}" text-anchor="middle">${d.label}</text>`).join('')}</svg>`;
+}
+function renderTrend(){
+  const el=$('dash-trend'); if(!el) return;
+  const td=trendData();
+  if(!td.reduce((s,d)=>s+d.invN+d.dcN,0)){ el.innerHTML=dEmpty('No invoices or delivery challans dated in the last 6 months'); return; }
+  const cnt=trendMode==='cnt', c=td[5], p=td[4], f=v=>cnt?fmtN(v):fmtShort(v);
+  const sum=k=>td.reduce((s,d)=>s+d[k],0);
+  const iT=cnt?sum('invN'):sum('inv'), dT=cnt?sum('dcN'):sum('dc');
+  const iM=cnt?c.invN:c.inv, dM=cnt?c.dcN:c.dc, ip=cnt?p.invN:p.inv;
+  const dl=ip>0?Math.round((iM-ip)/ip*100):null;
+  const noRate=!cnt&&td.some(d=>d.dcN>0)&&sum('dc')===0;
+  el.innerHTML=`<div class="trend-top"><div class="tt"><i style="background:var(--accent3)"></i>Invoices<b>${f(iT)}</b><small>this month ${f(iM)}</small></div><div class="tt"><i style="background:#e8a317"></i>Delivery challans<b>${f(dT)}</b><small>this month ${f(dM)}</small></div><span class="tt-note">last 6 months</span>${dl===null?'':`<span class="delta ${dl>=0?'up':'down'}">Invoices ${dl>=0?'▲':'▼'} ${Math.abs(dl)}% vs last month</span>`}</div>${trendSVG(td,trendMode)}${noRate?'<div class="dash-empty" style="padding:6px 0 0;font-size:12px">Your delivery challans have no rates entered, so their amount is ₹0. Switch to Count to compare.</div>':''}`;
+}
+function setTrendMode(m){ trendMode=m; document.querySelectorAll('.seg-toggle button').forEach(b=>b.classList.toggle('on',b.dataset.m===m)); renderTrend(); }
+
 function renderDash() {
-  document.getElementById('dash-date').textContent = new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  const rmTotal=DB.rawMaterials.reduce((s,r)=>s+(r.qty*r.rate),0);
-  const fsTotal=DB.finishedStock.reduce((s,r)=>s+(r.qty*r.rate),0);
-  const dieTotal=DB.dieStock.reduce((s,r)=>s+(r.amount||0),0);
-  document.getElementById('dash-stats').innerHTML=`
-    <div class="stat-card"><div class="stat-label">Machines</div><div class="stat-value" style="color:var(--accent3)">${DB.machines.length}</div><div class="stat-sub">Registered</div></div>
-    <div class="stat-card"><div class="stat-label">Raw Materials</div><div class="stat-value" style="color:var(--accent3)">${DB.rawMaterials.length}</div><div class="stat-sub">Value ${fmt(rmTotal)}</div></div>
-    <div class="stat-card"><div class="stat-label">Finished Stock</div><div class="stat-value" style="color:var(--accent2)">${DB.finishedStock.length}</div><div class="stat-sub">Value ${fmt(fsTotal)}</div></div>
-    <div class="stat-card"><div class="stat-label">Die Stock</div><div class="stat-value" style="color:var(--accent)">${DB.dieStock.length}</div><div class="stat-sub">Value ${fmt(dieTotal)}</div></div>
-    <div class="stat-card"><div class="stat-label">Productions</div><div class="stat-value">${DB.productions.length}</div><div class="stat-sub">Recorded runs</div></div>
-    <div class="stat-card"><div class="stat-label">Parties</div><div class="stat-value" style="color:var(--accent2)">${DB.parties.length}</div><div class="stat-sub">Customers & Vendors</div></div>
-    <div class="stat-card"><div class="stat-label">Documents</div><div class="stat-value" style="color:var(--accent3)">${DB.invoices.length}</div><div class="stat-sub">Saved docs</div></div>`;
-  const lowRM=DB.rawMaterials.filter(r=>r.qty<10);
-  const lowFS=DB.finishedStock.filter(r=>r.qty<500);
-  const allLow=[...lowRM.map(r=>({name:r.material+(r.sizeInch?' '+r.sizeInch:''),qty:r.qty,type:'Raw Material'})),...lowFS.map(r=>({name:r.carton+' ('+r.mfr+')',qty:r.qty,type:'Finished Stock'}))];
-  document.getElementById('low-stock-list').innerHTML=allLow.length===0?'<div class="empty"><div class="empty-icon">✅</div><p>No low stock alerts</p></div>':allLow.map(a=>`<div class="log-item"><div class="log-type" style="background:var(--danger)"></div><div class="log-time">${a.type}</div><div class="log-msg"><strong>${a.name}</strong> — Only <span style="color:var(--danger)">${fmtN(a.qty)}</span> remaining</div></div>`).join('');
+  const anim=dashAnim; dashAnim=false;
+  const panel=$('panel-dashboard'); if(panel) panel.classList.toggle('dash-anim',anim);
+  const hr=new Date().getHours();
+  $('dash-greet').textContent=(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening');
+  $('dash-date').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const rmVal=DB.rawMaterials.reduce((s,r)=>s+(r.qty*r.rate||0),0);
+  const fsVal=DB.finishedStock.reduce((s,r)=>s+(r.qty*r.rate||0),0);
+  const dieVal=DB.dieStock.reduce((s,r)=>s+(r.amount||0),0);
+  const total=rmVal+fsVal+dieVal;
+  countUp($('dash-total'),total,fmtShort,anim);
+  const cards=[
+    {l:'Machines',v:DB.machines.length,s:'registered',p:'machine',t:'var(--brand)'},
+    {l:'Raw materials',v:DB.rawMaterials.length,s:fmtShort(rmVal),p:'rawmat',t:'var(--accent2)'},
+    {l:'Finished stock',v:DB.finishedStock.length,s:fmtShort(fsVal),p:'finished',t:'var(--accent3)'},
+    {l:'Dies',v:DB.dieStock.length,s:fmtShort(dieVal),p:'dies',t:'#e8a317'},
+    {l:'Production runs',v:DB.productions.length,s:'recorded',p:'produce',t:'#8e5bb5'},
+    {l:'Parties',v:DB.parties.length,s:'customers & vendors',p:'parties',t:'var(--accent2)'},
+    {l:'Documents',v:DB.invoices.length,s:'invoices, DCs, receipts, POs',p:'documents',t:'var(--accent3)'},
+  ];
+  $('dash-stats').innerHTML=cards.map((c,i)=>`<button class="stat-card" style="--tone:${c.t};--i:${i}" onclick="showPanel('${c.p}')"><div class="stat-label">${c.l}</div><div class="stat-value" data-n="${c.v}">${anim?0:fmtN(c.v)}</div><div class="stat-sub">${c.s}</div></button>`).join('');
+  if(anim) document.querySelectorAll('#dash-stats .stat-value').forEach(el=>countUp(el,+el.dataset.n,v=>fmtN(Math.round(v)),true));
+  const parts=[{n:'Raw materials',v:rmVal,c:'var(--accent2)'},{n:'Finished stock',v:fsVal,c:'var(--accent3)'},{n:'Dies',v:dieVal,c:'#e8a317'}];
+  $('dash-donut').innerHTML=total>0?`<div class="donut-row"><div class="donut-wrap">${donutSVG(parts,total)}<div class="donut-mid"><b>${fmtShort(total)}</b><span>total</span></div></div><div class="legend">${parts.map(p=>`<div class="lg"><i style="background:${p.c}"></i>${p.n}<b>${fmtShort(p.v)}</b><small>${Math.round(p.v/total*100)}%</small></div>`).join('')}</div></div>`:dEmpty('No stock value yet');
+  renderTrend();
+  const top=DB.finishedStock.map(r=>({l:r.carton+' ('+r.mfr+')',v:r.qty*r.rate})).filter(r=>r.v>0).sort((a,b)=>b.v-a.v).slice(0,5), mx=top.length?top[0].v:1;
+  $('dash-top').innerHTML=top.length?top.map(r=>`<div class="hbar"><div class="hbar-top"><span title="${esc(r.l)}">${esc(r.l)}</span><b>${fmtShort(r.v)}</b></div><div class="hbar-track"><i style="--w:${Math.max(3,Math.round(r.v/mx*100))}%"></i></div></div>`).join(''):dEmpty('No finished stock yet');
+  const low=[...DB.rawMaterials.filter(r=>r.qty<10).map(r=>({n:r.material+(r.sizeInch?' '+r.sizeInch:''),q:r.qty,t:10,k:'Raw material'})),...DB.finishedStock.filter(r=>r.qty<500).map(r=>({n:r.carton+' ('+r.mfr+')',q:r.qty,t:500,k:'Finished stock'})),...DB.dieStock.filter(r=>r.qty<2).map(r=>({n:r.name+' ['+r.mfr+']',q:r.qty,t:2,k:'Die'}))].sort((a,b)=>a.q/a.t-b.q/b.t);
+  const chip=$('low-count'); chip.hidden=!low.length; chip.textContent=low.length;
+  $('low-stock-list').innerHTML=low.length?low.slice(0,6).map(a=>`<div class="low-row"><div><strong>${esc(a.n)}</strong><br><small>${a.k}</small></div><div style="color:var(--danger);font-weight:600;align-self:center">${fmtN(a.q)} left</div><div class="meter"><i style="width:${Math.max(4,Math.round(a.q/a.t*100))}%"></i></div></div>`).join('')+(low.length>6?`<button class="link-btn" onclick="showPanel('reports');selectReport('low-stock')">View all ${low.length} in the Low Stock report</button>`:''):dEmpty('✅ All stock levels are healthy');
+  const TL={invoice:'Invoice',receipt:'Receipt',dc:'DC',po:'PO'}, TB={invoice:'badge-green',receipt:'badge-orange',dc:'badge-blue',po:'badge-purple'};
+  $('dash-recent').innerHTML=DB.invoices.length?DB.invoices.slice(0,6).map(d=>`<div class="act"><span class="badge ${TB[d.docType]||'badge-blue'}" style="align-self:flex-start">${TL[d.docType]||esc(d.docType)}</span><div style="flex:1;min-width:0"><div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><strong>${esc(d.ref||'—')}</strong> · ${esc(partyNameOnly(d.party))}</div><div class="act-time">${esc(d.date)}</div></div><div class="mono" style="font-size:12px">${d.grandTotal?fmt(d.grandTotal):'—'}</div></div>`).join(''):dEmpty('No documents yet');
 }
 
 // ============================================================ MACHINES
 function renderMachines(filter='') {
+  filter=filter||sv('machine');
   let rows=DB.machines;
   if(filter) rows=rows.filter(r=>(r.name+r.type+r.purpose).toLowerCase().includes(filter.toLowerCase()));
   const selType=document.getElementById('machine-type-filter').value;
   if(selType) rows=rows.filter(r=>r.type===selType);
   document.getElementById('machine-count').textContent=rows.length+' machines';
-  document.getElementById('machine-tbody').innerHTML=rows.length===0?`<tr><td colspan="5" style="padding:40px;text-align:center;color:var(--muted)">No machines yet.</td></tr>`:rows.map((r,i)=>`<tr><td class="mono" style="color:var(--muted)">${i+1}</td><td><span class="type-tag">${r.type||'—'}</span></td><td><strong>${r.name}</strong></td><td style="color:var(--muted);font-size:12px">${r.purpose||'—'}</td><td><div class="action-cell"><button class="icon-btn" onclick="editMachine(${r.id})">✏ Edit</button><button class="icon-btn del" onclick="deleteMachine(${r.id})">✕</button></div></td></tr>`).join('');
+  document.getElementById('machine-tbody').innerHTML=rows.length===0?`<tr><td colspan="5" style="padding:40px;text-align:center;color:var(--muted)">No machines yet.</td></tr>`:rows.map((r,i)=>`<tr><td class="mono" style="color:var(--muted)">${i+1}</td><td><span class="type-tag">${esc(r.type||'—')}</span></td><td><strong>${esc(r.name)}</strong></td><td style="color:var(--muted);font-size:12px">${esc(r.purpose||'—')}</td><td><div class="action-cell"><button class="icon-btn" onclick="editMachine(${r.id})">✏ Edit</button><button class="icon-btn del" onclick="deleteMachine(${r.id})">✕</button></div></td></tr>`).join('');
 }
 function saveMachine() {
   const type=document.getElementById('machine-type').value, name=document.getElementById('machine-name').value.trim(), purpose=document.getElementById('machine-purpose').value.trim();
@@ -1015,10 +1210,11 @@ function filterTable(type,val) {
 
 // ============================================================ RAW MATERIALS
 function renderRM(filter='') {
+  filter=filter||sv('rawmat');
   let rows=DB.rawMaterials;
   if(filter) rows=rows.filter(r=>(r.material+r.sizeInch).toLowerCase().includes(filter.toLowerCase()));
   document.getElementById('rm-count').textContent=rows.length+' items';
-  document.getElementById('rm-tbody').innerHTML=rows.length===0?`<tr><td colspan="8" style="padding:40px;text-align:center;color:var(--muted)">No materials.</td></tr>`:rows.map((r,i)=>`<tr class="${r.qty<10?'low-stock':''}"><td class="mono" style="color:var(--muted)">${i+1}</td><td><strong>${r.material}</strong></td><td class="mono">${r.sizeInch||'—'}</td><td class="mono" style="color:var(--muted);font-size:11px">${r.sizeCm||'—'}</td><td><span class="badge ${r.qty<10?'badge-red':r.qty<50?'badge-orange':'badge-green'}">${fmtN(r.qty)}</span></td><td class="mono">${fmt(r.rate)}</td><td class="mono">${fmt(r.qty*r.rate)}</td><td><div class="action-cell"><button class="icon-btn" onclick="editRM(${r.id})">✏ Edit</button><button class="icon-btn del" onclick="deleteRM(${r.id})">✕</button></div></td></tr>`).join('');
+  document.getElementById('rm-tbody').innerHTML=rows.length===0?`<tr><td colspan="8" style="padding:40px;text-align:center;color:var(--muted)">No materials.</td></tr>`:rows.map((r,i)=>`<tr class="${r.qty<10?'low-stock':''}"><td class="mono" style="color:var(--muted)">${i+1}</td><td><strong>${esc(r.material)}</strong></td><td class="mono">${esc(r.sizeInch||'—')}</td><td class="mono" style="color:var(--muted);font-size:11px">${esc(r.sizeCm||'—')}</td><td><span class="badge ${r.qty<10?'badge-red':r.qty<50?'badge-orange':'badge-green'}">${fmtN(r.qty)}</span></td><td class="mono">${fmt(r.rate)}</td><td class="mono">${fmt(r.qty*r.rate)}</td><td><div class="action-cell"><button class="icon-btn" onclick="editRM(${r.id})">✏ Edit</button><button class="icon-btn del" onclick="deleteRM(${r.id})">✕</button></div></td></tr>`).join('');
 }
 function saveRawMaterial() {
   const mat=document.getElementById('rm-material').value.trim(), qty=parseFloat(document.getElementById('rm-qty').value)||0, rate=parseFloat(document.getElementById('rm-rate').value)||0;
@@ -1032,14 +1228,16 @@ function deleteRM(id) { const r=DB.rawMaterials.find(x=>x.id==id); if(!r||!confi
 
 // ============================================================ FINISHED STOCK
 function renderFS(filter='',mfrFilter='') {
+  filter=filter||sv('finished');
   let rows=DB.finishedStock;
   if(filter) rows=rows.filter(r=>(r.carton+r.mfr).toLowerCase().includes(filter.toLowerCase()));
+  mfrFilter=mfrFilter||document.getElementById('fs-mfr-filter').value;
   if(mfrFilter) rows=rows.filter(r=>r.mfr===mfrFilter);
   const mfrs=[...new Set(DB.finishedStock.map(r=>r.mfr))].sort();
   const sel=document.getElementById('fs-mfr-filter'); const cur=sel.value;
   sel.innerHTML='<option value="">All MFRs</option>'+mfrs.map(m=>`<option value="${m}" ${m===cur?'selected':''}>${m}</option>`).join('');
   document.getElementById('fs-count').textContent=rows.length+' items';
-  document.getElementById('fs-tbody').innerHTML=rows.length===0?`<tr><td colspan="7" style="padding:40px;text-align:center;color:var(--muted)">No items.</td></tr>`:rows.map((r,i)=>`<tr class="${r.qty<500?'low-stock':''}"><td class="mono" style="color:var(--muted)">${i+1}</td><td><span class="mfr-tag">${r.mfr}</span></td><td><strong>${r.carton}</strong></td><td><span class="badge ${r.qty<500?'badge-red':r.qty<5000?'badge-orange':'badge-green'}">${fmtN(r.qty)}</span></td><td class="mono">${fmt(r.rate)}</td><td class="mono">${fmt(r.qty*r.rate)}</td><td><div class="action-cell"><button class="icon-btn" onclick="editFS(${r.id})">✏ Edit</button><button class="icon-btn del" onclick="deleteFS(${r.id})">✕</button></div></td></tr>`).join('');
+  document.getElementById('fs-tbody').innerHTML=rows.length===0?`<tr><td colspan="7" style="padding:40px;text-align:center;color:var(--muted)">No items.</td></tr>`:rows.map((r,i)=>`<tr class="${r.qty<500?'low-stock':''}"><td class="mono" style="color:var(--muted)">${i+1}</td><td><span class="mfr-tag">${esc(r.mfr)}</span></td><td><strong>${esc(r.carton)}</strong></td><td><span class="badge ${r.qty<500?'badge-red':r.qty<5000?'badge-orange':'badge-green'}">${fmtN(r.qty)}</span></td><td class="mono">${fmt(r.rate)}</td><td class="mono">${fmt(r.qty*r.rate)}</td><td><div class="action-cell"><button class="icon-btn" onclick="editFS(${r.id})">✏ Edit</button><button class="icon-btn del" onclick="deleteFS(${r.id})">✕</button></div></td></tr>`).join('');
 }
 function saveFinished() {
   const mfr=document.getElementById('fs-mfr').value.trim(), carton=document.getElementById('fs-carton').value.trim(), qty=parseInt(document.getElementById('fs-qty').value)||0, rate=parseFloat(document.getElementById('fs-rate').value)||0;
@@ -1053,6 +1251,7 @@ function deleteFS(id) { const r=DB.finishedStock.find(x=>x.id==id); if(!r||!conf
 
 // ============================================================ DIE STOCK
 function renderDies(filter='',mfrFilter='') {
+  filter=filter||sv('dies');
   let rows=DB.dieStock;
   if(filter) rows=rows.filter(r=>(r.name+r.mfr).toLowerCase().includes(filter.toLowerCase()));
   const selMfr=mfrFilter||document.getElementById('die-mfr-filter').value;
@@ -1061,7 +1260,7 @@ function renderDies(filter='',mfrFilter='') {
   const sel=document.getElementById('die-mfr-filter'); const cur=sel.value;
   sel.innerHTML='<option value="">All MFRs</option>'+mfrs.map(m=>`<option value="${m}" ${m===cur?'selected':''}>${m}</option>`).join('');
   document.getElementById('die-count').textContent=rows.length+' dies';
-  document.getElementById('die-tbody').innerHTML=rows.length===0?`<tr><td colspan="6" style="padding:40px;text-align:center;color:var(--muted)">No dies.</td></tr>`:rows.map((r,i)=>`<tr><td class="mono" style="color:var(--muted)">${i+1}</td><td><strong>${r.name}</strong></td><td><span class="mfr-tag">${r.mfr}</span></td><td><div class="qty-ctrl"><button onclick="changeDieQty(${r.id},-1)">−</button><span class="mono">${r.qty}</span><button onclick="changeDieQty(${r.id},1)">+</button></div></td><td class="mono">${r.amount?fmt(r.amount):'—'}</td><td><div class="action-cell"><button class="icon-btn" onclick="editDie(${r.id})">✏ Edit</button><button class="icon-btn del" onclick="deleteDie(${r.id})">✕</button></div></td></tr>`).join('');
+  document.getElementById('die-tbody').innerHTML=rows.length===0?`<tr><td colspan="6" style="padding:40px;text-align:center;color:var(--muted)">No dies.</td></tr>`:rows.map((r,i)=>`<tr><td class="mono" style="color:var(--muted)">${i+1}</td><td><strong>${esc(r.name)}</strong></td><td><span class="mfr-tag">${esc(r.mfr)}</span></td><td><div class="qty-ctrl"><button onclick="changeDieQty(${r.id},-1)">−</button><span class="mono">${r.qty}</span><button onclick="changeDieQty(${r.id},1)">+</button></div></td><td class="mono">${r.amount?fmt(r.amount):'—'}</td><td><div class="action-cell"><button class="icon-btn" onclick="editDie(${r.id})">✏ Edit</button><button class="icon-btn del" onclick="deleteDie(${r.id})">✕</button></div></td></tr>`).join('');
 }
 function changeDieQty(id,delta) { const r=DB.dieStock.find(x=>x.id==id); if(!r) return; writeToSheet({action:'updateDieQty',id,qty:Math.max(0,(r.qty||0)+delta)}).then(ok=>{if(!ok)toast('Update failed','error');}); }
 function saveDie() {
@@ -1076,6 +1275,7 @@ function deleteDie(id) { const r=DB.dieStock.find(x=>x.id==id); if(!r||!confirm(
 
 // ============================================================ PARTIES
 function renderParties(filter='') {
+  filter=filter||sv('parties');
   let rows=DB.parties;
   if(filter) rows=rows.filter(r=>(r.name+r.gstin+r.email+r.phone).toLowerCase().includes(filter.toLowerCase()));
   const typeF=document.getElementById('party-type-filter')?.value||'';
@@ -1084,10 +1284,10 @@ function renderParties(filter='') {
   document.getElementById('party-tbody').innerHTML=rows.length===0?`<tr><td colspan="7" style="padding:40px;text-align:center;color:var(--muted)">No parties yet.</td></tr>`:rows.map((r,i)=>`<tr>
     <td class="mono" style="color:var(--muted)">${i+1}</td>
     <td><span class="badge ${r.partyType==='Customer'?'badge-green':r.partyType==='Vendor'?'badge-blue':'badge-orange'}">${r.partyType||'—'}</span></td>
-    <td><strong>${r.name}</strong>${r.contactPerson?`<div style="font-size:11px;color:var(--muted)">${r.contactPerson}</div>`:''}</td>
-    <td class="mono" style="font-size:12px">${r.phone||'—'}</td>
-    <td class="mono" style="font-size:11px;color:var(--muted)">${r.gstin||'—'}</td>
-    <td style="font-size:12px;color:var(--muted)">${r.email||'—'}</td>
+    <td><strong>${esc(r.name)}</strong>${r.contactPerson?`<div style="font-size:11px;color:var(--muted)">${esc(r.contactPerson)}</div>`:''}</td>
+    <td class="mono" style="font-size:12px">${esc(r.phone||'—')}</td>
+    <td class="mono" style="font-size:11px;color:var(--muted)">${esc(r.gstin||'—')}</td>
+    <td style="font-size:12px;color:var(--muted)">${esc(r.email||'—')}</td>
     <td><div class="action-cell"><button class="icon-btn" onclick="editParty(${r.id})">✏ Edit</button><button class="icon-btn del" onclick="deleteParty(${r.id})">✕</button></div></td>
   </tr>`).join('');
 }
@@ -1129,11 +1329,11 @@ function renderProdForm() {
   if(DB.machines.length===0) { list.innerHTML='<div style="color:var(--muted);font-size:12px;padding:4px">No machines yet</div>'; }
   else {
     const checked=getCheckedMachines();
-    list.innerHTML=DB.machines.map(m=>`<label class="machine-check-item"><input type="checkbox" value="${m.id}" ${checked.includes(String(m.id))?'checked':''} onchange="updateProdPreview()"><span>${m.name}${m.type?' <span style="color:var(--muted);font-size:11px">('+m.type+')</span>':''}</span></label>`).join('');
+    list.innerHTML=DB.machines.map(m=>`<label class="machine-check-item"><input type="checkbox" value="${m.id}" ${checked.includes(String(m.id))?'checked':''} onchange="updateProdPreview()"><span>${esc(m.name)}${m.type?' <span style="color:var(--muted);font-size:11px">('+m.type+')</span>':''}</span></label>`).join('');
   }
   const dieSel=document.getElementById('prod-die');
   const curDie=dieSel.value;
-  dieSel.innerHTML='<option value="">— None / Select Die —</option>'+DB.dieStock.map(d=>`<option value="${d.id}" ${d.id==curDie?'selected':''}>${d.name} [${d.mfr}]</option>`).join('');
+  dieSel.innerHTML='<option value="">— None / Select Die —</option>'+DB.dieStock.map(d=>`<option value="${d.id}" ${d.id==curDie?'selected':''}>${esc(d.name)} [${esc(d.mfr)}]</option>`).join('');
   if(recipeRows.length===0) addRecipeRow();
   else renderRecipeRows();
   renderProdHistory();
@@ -1141,7 +1341,7 @@ function renderProdForm() {
 function getCheckedMachines() { return [...document.querySelectorAll('#prod-machine-list input[type=checkbox]:checked')].map(el=>el.value); }
 function addRecipeRow() { const id=Date.now(); recipeRows.push({id,rmId:'',qty:0}); renderRecipeRows(); }
 function renderRecipeRows() {
-  document.getElementById('recipe-rows').innerHTML=recipeRows.map(row=>`<div class="recipe-row" id="rrow-${row.id}"><select onchange="updateRecipeRow(${row.id},'rmId',this.value)"><option value="">— Select Material —</option>${DB.rawMaterials.map(r=>`<option value="${r.id}" ${r.id==row.rmId?'selected':''}>${r.material}${r.sizeInch?' ('+r.sizeInch+')':''} [${fmtN(r.qty)} avail]</option>`).join('')}</select><input type="number" placeholder="Qty used" value="${row.qty||''}" onchange="updateRecipeRow(${row.id},'qty',this.value)"><button class="icon-btn del" onclick="removeRecipeRow(${row.id})">✕</button></div>`).join('');
+  document.getElementById('recipe-rows').innerHTML=recipeRows.map(row=>`<div class="recipe-row" id="rrow-${row.id}"><select onchange="updateRecipeRow(${row.id},'rmId',this.value)"><option value="">— Select Material —</option>${DB.rawMaterials.map(r=>`<option value="${r.id}" ${r.id==row.rmId?'selected':''}>${esc(r.material)}${r.sizeInch?' ('+r.sizeInch+')':''} [${fmtN(r.qty)} avail]</option>`).join('')}</select><input type="number" placeholder="Qty used" value="${row.qty||''}" onchange="updateRecipeRow(${row.id},'qty',this.value)"><button class="icon-btn del" onclick="removeRecipeRow(${row.id})">✕</button></div>`).join('');
   updateProdPreview();
 }
 function updateRecipeRow(id,field,val) { const row=recipeRows.find(r=>r.id===id); if(row){row[field]=field==='qty'?parseFloat(val)||0:parseInt(val)||'';} updateProdPreview(); }
@@ -1157,7 +1357,7 @@ function updateProdPreview() {
   const name=document.getElementById('prod-name').value;
   const qty=parseInt(document.getElementById('prod-qty').value)||0;
   const rate=parseFloat(document.getElementById('prod-rate').value)||0;
-  const usedMats=recipeRows.filter(r=>r.rmId&&r.qty>0).map(r=>{const mat=DB.rawMaterials.find(x=>x.id==r.rmId);return{mat,qty:r.qty,ok:mat&&mat.qty>=r.qty};});
+  const usedMats=recipeRows.filter(r=>r.rmId&&r.qty>0).map(r=>{const mat=DB.rawMaterials.find(x=>x.id==r.rmId);return{mat,qty:r.qty,ok:mat&&mat.qty>=r.qty};}).filter(u=>u.mat);
   const allOk=usedMats.every(u=>u.ok);
   document.getElementById('prod-preview').innerHTML=`
     <div style="margin-bottom:12px">
@@ -1170,7 +1370,7 @@ function updateProdPreview() {
     </div>
     <div class="rm-preview">
       <div style="font-size:11px;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.05em">Raw Materials Used</div>
-      ${usedMats.length===0?'<div style="color:var(--muted);font-size:12px">No materials added</div>':usedMats.map(u=>`<div class="rm-preview-row"><span>${u.mat.material}${u.mat.sizeInch?' ('+u.mat.sizeInch+')':''}</span><span style="color:${u.ok?'var(--accent2)':'var(--danger)'}">Use ${fmtN(u.qty)} / ${fmtN(u.mat.qty)} avail</span></div>`).join('')}
+      ${usedMats.length===0?'<div style="color:var(--muted);font-size:12px">No materials added</div>':usedMats.map(u=>`<div class="rm-preview-row"><span>${esc(u.mat.material)}${u.mat.sizeInch?' ('+u.mat.sizeInch+')':''}</span><span style="color:${u.ok?'var(--accent2)':'var(--danger)'}">Use ${fmtN(u.qty)} / ${fmtN(u.mat.qty)} avail</span></div>`).join('')}
     </div>
     <div style="margin-top:12px"><span class="badge ${allOk&&name&&qty&&checkedIds.length?'badge-green':'badge-red'}">${allOk&&name&&qty&&checkedIds.length?'✓ Ready':'⚠ Check inputs'}</span></div>`;
 }
@@ -1230,7 +1430,7 @@ function renderProdHistory() {
   const mfrFilter=mfrSel?mfrSel.value:'';
   if(mfrFilter) prods=prods.filter(p=>p.mfr===mfrFilter);
   if(prods.length===0){el.innerHTML='<div class="empty" style="padding:20px"><p>No production runs'+(mfrFilter?' for '+mfrFilter:' yet')+'</p></div>';return;}
-  el.innerHTML=prods.slice(0,10).map(p=>`<div style="border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin-bottom:8px;font-size:13px;"><div style="display:flex;justify-content:space-between;align-items:flex-start;"><div>${p.itemName?`<div style="font-size:11px;color:var(--accent);font-family:'DM Mono',monospace;margin-bottom:2px">${p.itemName}</div>`:''}<strong>${p.name}</strong> <span class="mfr-tag" style="font-size:10px">${p.mfr||''}</span></div><span class="badge badge-green">${fmtN(p.qty)} units</span></div><div style="color:var(--muted);font-size:11px;margin-top:4px">${p.machineNames||''} ${p.dieName?'· Die: '+p.dieName:''} · ${p.date||''}</div></div>`).join('');
+  el.innerHTML=prods.slice(0,10).map(p=>`<div style="border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin-bottom:8px;font-size:13px;"><div style="display:flex;justify-content:space-between;align-items:flex-start;"><div>${p.itemName?`<div style="font-size:11px;color:var(--accent);font-family:'DM Mono',monospace;margin-bottom:2px">${esc(p.itemName)}</div>`:''}<strong>${esc(p.name)}</strong> <span class="mfr-tag" style="font-size:10px">${esc(p.mfr||'')}</span></div><span class="badge badge-green">${fmtN(p.qty)} units</span></div><div style="color:var(--muted);font-size:11px;margin-top:4px">${esc(p.machineNames||'')} ${p.dieName?'· Die: '+p.dieName:''} · ${p.date||''}</div></div>`).join('');
 }
 
 // ============================================================ DOCUMENTS
@@ -1258,7 +1458,7 @@ function renderDocPanel() {
 
 function partyOptions(includeBlank=true) {
   const opts=includeBlank?'<option value="">— Select Party —</option>':'';
-  return opts+DB.parties.map(p=>`<option value="${p.id}">${p.name}${p.partyType?' ('+p.partyType+')':''}</option>`).join('');
+  return opts+DB.parties.map(p=>`<option value="${p.id}">${esc(p.name)}${p.partyType?' ('+p.partyType+')':''}</option>`).join('');
 }
 
 function fillPartyFromDD(selectEl) {
@@ -1374,9 +1574,9 @@ async function handleDocImages(input) {
 function onGoodsTypeChange(type) { renderDocLines(); }
 
 function getStockOptionsForType(goodsType) {
-  if(goodsType==='rawmat') return DB.rawMaterials.map(r=>({label:`${r.material}${r.sizeInch?' ('+r.sizeInch+')':''}`,rate:r.rate,qty:r.qty||0}));
-  if(goodsType==='die') return DB.dieStock.map(r=>({label:`${r.name} [${r.mfr}]`,rate:r.amount||0,qty:r.qty||0}));
-  if(goodsType==='finished') return DB.finishedStock.map(r=>({label:`${r.carton} (${r.mfr})`,rate:r.rate,qty:r.qty||0}));
+  if(goodsType==='rawmat') return DB.rawMaterials.map(r=>({label:`${esc(r.material)}${r.sizeInch?' ('+r.sizeInch+')':''}`,rate:r.rate,qty:r.qty||0}));
+  if(goodsType==='die') return DB.dieStock.map(r=>({label:`${esc(r.name)} [${esc(r.mfr)}]`,rate:r.amount||0,qty:r.qty||0}));
+  if(goodsType==='finished') return DB.finishedStock.map(r=>({label:`${esc(r.carton)} (${esc(r.mfr)})`,rate:r.rate,qty:r.qty||0}));
   if(goodsType==='machinery') return DB.machines.map(r=>({label:r.name,rate:0,qty:Infinity}));
   return [];
 }
@@ -1420,9 +1620,9 @@ function selectStockItem(id,val,stockType) {
   }
   l.desc=val; l.isManual=false;
   let stockOpts=[];
-  if(stockType==='fs') stockOpts=DB.finishedStock.map(r=>({label:`${r.carton} (${r.mfr})`,rate:r.rate,qty:r.qty||0}));
-  else if(stockType==='rawmat') stockOpts=DB.rawMaterials.map(r=>({label:`${r.material}${r.sizeInch?' ('+r.sizeInch+')':''}`,rate:r.rate,qty:r.qty||0}));
-  else if(stockType==='die') stockOpts=DB.dieStock.map(r=>({label:`${r.name} [${r.mfr}]`,rate:r.amount||0,qty:r.qty||0}));
+  if(stockType==='fs') stockOpts=DB.finishedStock.map(r=>({label:`${esc(r.carton)} (${esc(r.mfr)})`,rate:r.rate,qty:r.qty||0}));
+  else if(stockType==='rawmat') stockOpts=DB.rawMaterials.map(r=>({label:`${esc(r.material)}${r.sizeInch?' ('+r.sizeInch+')':''}`,rate:r.rate,qty:r.qty||0}));
+  else if(stockType==='die') stockOpts=DB.dieStock.map(r=>({label:`${esc(r.name)} [${esc(r.mfr)}]`,rate:r.amount||0,qty:r.qty||0}));
   const match=stockOpts.find(o=>o.label===val);
   if(match) l.rate=match.rate;
   l.availQty=match?match.qty:null;
@@ -1444,7 +1644,7 @@ function renderDocLines() {
   const isInvoiceDC=(currentDocType==='invoice'||currentDocType==='dc');
   const goodsType=document.getElementById('doc-goods-type')?.value||'';
   const stockType=isInvoiceDC?'fs':goodsType;
-  const stockOpts=isInvoiceDC?DB.finishedStock.map(r=>({label:`${r.carton} (${r.mfr})`,rate:r.rate,qty:r.qty||0})):getStockOptionsForType(goodsType);
+  const stockOpts=isInvoiceDC?DB.finishedStock.map(r=>({label:`${esc(r.carton)} (${esc(r.mfr)})`,rate:r.rate,qty:r.qty||0})):getStockOptionsForType(goodsType);
   const hasDropdown=stockOpts.length>0;
   const showGst=currentGstType!=='none';
   const gstOptions=[0,5,12,18,28];
@@ -1456,7 +1656,7 @@ function renderDocLines() {
       descHtml=`<div style="display:flex;align-items:center;gap:4px;">
         <select onchange="selectDieCharge(${l.id},this.value)" style="font-size:12px;padding:6px 10px;flex:1;">
           <option value="">— Select Die —</option>
-          ${dieOpts.map(d=>`<option value="${escAttr(d.id)}" ${l.dieId==d.id?'selected':''}>${d.name} [${d.mfr}]</option>`).join('')}
+          ${dieOpts.map(d=>`<option value="${escAttr(d.id)}" ${l.dieId==d.id?'selected':''}>${esc(d.name)} [${esc(d.mfr)}]</option>`).join('')}
         </select>
         <span style="font-size:10px;color:var(--accent);white-space:nowrap;font-family:'DM Mono',monospace;">DIE CHARGE</span>
       </div>`;
@@ -1524,7 +1724,7 @@ function generateDoc() {
   const notes=document.getElementById('doc-notes')?.value.trim();
   const goodsType=document.getElementById('doc-goods-type')?.value||'';
   if(!party){toast('Party name required','error');return;}
-  const validLines=docLineItems.filter(l=>l.desc&&l.qty&&l.rate);
+  const validLines=docLineItems.filter(l=>l.desc&&l.qty&&(l.rate||currentDocType==='dc'));   // delivery challans may have no rate
   if(!validLines.length){toast('Add at least one line item','error');return;}
   const overStock=validLines.find(l=>!l.isDieCharge&&l.availQty!=null&&isFinite(l.availQty)&&l.qty>l.availQty);
   if(overStock){toast(`"${overStock.desc}" — only ${fmtN(overStock.availQty)} available, entered ${fmtN(overStock.qty)}`,'error');return;}
@@ -1621,7 +1821,7 @@ function buildDocHTML(d) {
         ${imgs.map(i=>`<div style="width:${imgs.length===1?'100%':'calc(50% - 4px)'};page-break-inside:avoid;"><img src="${i.dataUrl||(i.id&&imgCache[i.id])||i.url}" alt="${escAttr(i.name||'')}" style="width:100%;max-height:${imgs.length===1?'420px':'260px'};object-fit:contain;border:1px solid #ccc;border-radius:3px;background:#fafafa;display:block;"></div>`).join('')}
       </div>
     </div>`:'';
-  return `<div style="font-family:Arial,sans-serif;padding:24px;max-width:780px;margin:0 auto;background:#fff;color:#000;font-size:13px;">
+  return `<div class="doc-root" style="font-family:Arial,sans-serif;padding:24px;max-width:780px;margin:0 auto;background:#fff;color:#000;font-size:13px;">
     <!-- LETTERHEAD -->
     <table width="100%" style="margin-bottom:8px;border-collapse:collapse;">
       <tr>
@@ -1644,7 +1844,7 @@ function buildDocHTML(d) {
     <table width="100%" style="margin-bottom:10px;border-collapse:collapse;border:1.5px solid #1a3a6e;">
       <tr style="background:#1a3a6e;color:#fff;">
         <td style="padding:6px 12px;font-weight:700;font-size:14px;">${typeLabels[d.docType]||d.docType}${d.payMode?' / '+d.payMode.toUpperCase()+' BILL':''} <span style="font-size:11px;font-weight:400;opacity:0.8">(${gstLabel})</span></td>
-        <td style="padding:6px 12px;text-align:right;font-size:13px;">No <strong>${d.ref}</strong> &nbsp;&nbsp; Date: <strong>${docDate}</strong></td>
+        <td style="padding:6px 12px;text-align:right;font-size:13px;">No <strong>${esc(d.ref)}</strong> &nbsp;&nbsp; Date: <strong>${docDate}</strong></td>
       </tr>
     </table>
     <!-- PARTY + OUR DETAILS -->
@@ -1652,8 +1852,8 @@ function buildDocHTML(d) {
       <tr>
         <td style="padding:8px 12px;width:50%;">
           <div style="font-size:11px;color:#555;margin-bottom:2px;">To,</div>
-          <div style="font-weight:700;font-size:13px;">M/s. ${d.party}</div>
-          ${d.gstin?`<div style="font-size:11px;color:#555;margin-top:4px;">GSTIN: ${d.gstin}</div>`:''}
+          <div style="font-weight:700;font-size:13px;">M/s. ${esc(d.party)}</div>
+          ${d.gstin?`<div style="font-size:11px;color:#555;margin-top:4px;">GSTIN: ${esc(d.gstin)}</div>`:''}
         </td>
         <td style="padding:8px 12px;text-align:right;vertical-align:top;border-left:1px solid #ccc;">
           <div style="font-size:11px;color:#555;">State: ${COMPANY.state}</div>
@@ -1688,7 +1888,7 @@ function buildDocHTML(d) {
             <div>IFSC &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: ${COMPANY.bank.ifsc}</div>
             <div>Branch &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: ${COMPANY.bank.branch}</div>
           </div>
-          ${d.notes?`<div style="margin-top:8px;font-size:11px;color:#555;border:1px solid #ddd;padding:8px;border-radius:4px;">${d.notes}</div>`:''}
+          ${d.notes?`<div style="margin-top:8px;font-size:11px;color:#555;border:1px solid #ddd;padding:8px;border-radius:4px;">${esc(d.notes)}</div>`:''}
         </td>
         <td style="vertical-align:top;">
           <table width="100%" style="border-collapse:collapse;border:1px solid #ccc;font-size:12px;">
@@ -1733,85 +1933,74 @@ function pdfFileName(ref,party){
   const p=partyNameOnly(party).replace(/^M\/s\.?\s*/i,'');
   return [String(ref||'').replace(/\s*\[.*?\]/g,'').trim(),p].filter(Boolean).join(' - ').replace(/[\\\/:*?"<>|\[\]]+/g,'-').replace(/\s+/g,' ').trim()||'Document';
 }
+// Documents print from their own small window so the browser's "Save as PDF" file name
+// is exactly "<Doc No> - <Party Name>" (the app's own page title is never used).
+function openPrintWin(){
+  let w=null;
+  try{ w=window.open('','_blank'); }catch(e){}
+  if(w){ try{ w.document.write('<!DOCTYPE html><title>Preparing…</title><body style="font-family:Arial;padding:20px;color:#555">Preparing document…</body>'); w.document.close(); }catch(e){} }
+  return w;
+}
+async function runPrintWin(w,html,title){
+  if(!w||w.closed){ toast('Popup blocked — allow popups for this site to get the file name filled in','warn'); doSafePrint(html,title,true); return; }
+  const d=w.document;
+  d.open();
+  d.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+escHtml(title||'Document')+'</title><style>@page{size:A4 portrait;margin:10mm}html,body{margin:0;padding:0;background:#fff;color:#000}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}td,th{overflow-wrap:anywhere;word-break:break-word}img{max-width:100%}tr,img{page-break-inside:avoid}</style></head><body><div id="pa"></div></body></html>');
+  d.close();
+  const pa=d.getElementById('pa');
+  pa.style.width='718px';
+  pa.innerHTML=html;
+  await Promise.all([...pa.querySelectorAll('img')].map(im=>im.complete?Promise.resolve():new Promise(r=>{im.onload=im.onerror=r;setTimeout(r,4000);})));
+  fitToA4(pa,718,1030);   // whole document on one A4 page
+  w.onafterprint=()=>{ try{w.close();}catch(e){} };
+  w.focus();
+  setTimeout(()=>{ try{w.print();}catch(e){} },250);
+}
 function printDoc() {
   const d=currentDocData;
-  doSafePrint(document.getElementById('invoice-preview').innerHTML, d?pdfFileName(d.ref,d.party):'');
+  const w=openPrintWin();
+  runPrintWin(w,document.getElementById('invoice-preview').innerHTML, d?pdfFileName(d.ref,d.party):'');
 }
-// ---- PDF download (client-side, A4) ----
-// The logo lives on another domain that doesn't allow canvas access, so the
-// backend fetches it and returns base64 (cached in memory + localStorage).
-let logoDataUrl=null;
-async function getLogoDataUrl(){
-  if(logoDataUrl) return logoDataUrl;
-  try{ const c=localStorage.getItem('prints_logo_v1'); if(c){ logoDataUrl=c; return c; } }catch(e){}
-  try{
-    const r=await gasRequest({action:'getLogo'});
-    if(r&&r.success&&r.data){
-      logoDataUrl='data:'+(r.mime||'image/png')+';base64,'+r.data;
-      try{ localStorage.setItem('prints_logo_v1',logoDataUrl); }catch(e){}
-      return logoDataUrl;
-    }
-  }catch(e){ console.warn('Logo fetch failed',e); }
-  return null;
+// ---- Fit a document onto ONE A4 page ----
+// A4 printable area (10mm margins) = 190mm x 277mm = 718px x ~1047px at 96dpi.
+// The document is laid out at 718px wide; if it is taller than one page it is scaled down
+// (and re-laid-out wider) until it fits. `host` must be in the DOM with width W.
+function fitToA4(host,W=718,maxH=1030){
+  const root=host.querySelector('.doc-root');
+  if(root){root.style.maxWidth='none';root.style.padding='0';root.style.margin='0';root.style.width='100%';}
+  const inner=host.ownerDocument.createElement('div');
+  inner.className='fit-wrap';
+  while(host.firstChild) inner.appendChild(host.firstChild);
+  host.appendChild(inner);
+  inner.style.width=W+'px';
+  let h=inner.offsetHeight, z=1;
+  if(h>maxH){
+    z=maxH/h;
+    inner.style.width=(W/z)+'px';
+    inner.style.transformOrigin='top left';
+    inner.style.transform='scale('+z+')';
+    h=inner.getBoundingClientRect().height;
+  }
+  host.style.height=Math.ceil(h)+'px';
+  host.style.overflow='hidden';
+  return z;
 }
-async function downloadPDF(html,title){
-  if(typeof html2pdf==='undefined'){toast('PDF library failed to load — check your internet connection','error');return;}
-  showLoading('Generating PDF…');
-  // The off-screen positioning must be on a WRAPPER, not the element passed to html2pdf —
-  // html2pdf clones that element with its styles, and an off-screen clone renders blank.
-  const wrap=document.createElement('div');
-  wrap.style.cssText='position:fixed;left:-10000px;top:0;';
-  const host=document.createElement('div');
-  host.style.cssText='width:718px;background:#fff;color:#000;';
-  host.className='pdf-host';
-  host.innerHTML='<style>.pdf-host *{box-sizing:border-box}.pdf-host td,.pdf-host th{overflow-wrap:anywhere;word-break:break-word}.pdf-host img{max-width:100%}</style>'+html;
-  wrap.appendChild(host);
-  const first=host.firstElementChild;
-  if(first){first.style.maxWidth='none';first.style.width='100%';first.style.padding='0';first.style.margin='0';first.style.boxSizing='border-box';}
-  document.body.appendChild(wrap);
-  try{
-    const logo=await getLogoDataUrl();
-    host.querySelectorAll('img').forEach(im=>{ if(/ppb\.png/.test(im.getAttribute('src')||'')){ if(logo) im.src=logo; else im.remove(); } });
-    await Promise.all([...host.querySelectorAll('img')].map(im=>im.decode?im.decode().catch(()=>{}):Promise.resolve()));
-    await new Promise(r=>setTimeout(r,100));
-    // If anything is wider than A4's printable width, widen the capture so nothing is cut off;
-    // the PDF step then scales the whole page down to fit the 190mm width.
-    const capW=Math.max(718,host.scrollWidth);
-    host.style.width=capW+'px';
-    await html2pdf().set({
-      margin:[10,10,10,10],
-      filename:(title||'Document')+'.pdf',
-      image:{type:'jpeg',quality:0.98},
-      html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',windowWidth:capW},
-      jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},
-      pagebreak:{mode:['css','legacy'],avoid:['tr','img']}
-    }).from(host).save();
-    toast('PDF downloaded ✓');
-  }catch(e){console.error(e);toast('PDF failed: '+(e.message||e),'error');}
-  finally{wrap.remove();hideLoading();}
-}
-function downloadDocPDF(){
-  const d=currentDocData;
-  downloadPDF(document.getElementById('invoice-preview').innerHTML, d?pdfFileName(d.ref,d.party):'');
-}
-async function downloadSavedPDF(id){
-  const d=DB.invoices.find(x=>x.id==id); if(!d) return;
-  if(d.lines&&d.lines.length) d.perLineGst=true;
-  if(docNeedsImages(d)){ showLoading('Loading images…'); await hydrateImages(d); hideLoading(); }
-  downloadPDF(buildDocHTML(d), pdfFileName(d.ref,d.party));
-}
-async function downloadViewedPDF(){
-  const d=DB.invoices.find(x=>x.id==viewedDocId); if(!d) return;
-  downloadSavedPDF(viewedDocId);
-}
-function doSafePrint(html,title){
+
+// ---- "Save as PDF" = the browser's own print engine (destination: Save as PDF) ----
+// File name is pre-filled from the page title (Doc No - Party Name); layout is A4, one page.
+function pdfHint(){ toast("In the print window set Destination → 'Save as PDF', then Save",'warn'); }
+function downloadDocPDF(){ pdfHint(); printDoc(); }
+function downloadSavedPDF(id){ pdfHint(); viewAndPrintDoc(id); }
+function downloadViewedPDF(){ if(viewedDocId==null) return; pdfHint(); printViewedDoc(); }
+function doSafePrint(html,title,fit){
   const pa=document.getElementById('print-area');
   const oldTitle=document.title;
   if(title) document.title=title;
   pa.innerHTML=html;
   pa.style.display='block';
+  if(fit){ pa.style.width='718px'; fitToA4(pa,718,1030); }   // keep the whole document on one A4 page
   let cleared=false;
-  const clear=()=>{ if(cleared) return; cleared=true; document.title=oldTitle; pa.style.display='none'; pa.innerHTML=''; window.removeEventListener('afterprint',clear); };
+  const clear=()=>{ if(cleared) return; cleared=true; document.title=oldTitle; pa.style.display='none'; pa.innerHTML=''; pa.style.width=''; pa.style.height=''; pa.style.overflow=''; window.removeEventListener('afterprint',clear); };
   window.addEventListener('afterprint',clear);
   setTimeout(clear,15000); // fallback in case afterprint never fires
   window.print();
@@ -1831,7 +2020,7 @@ async function saveDoc() {
   const payload={...currentDocData,html:''};
   payload.images=(currentDocData.images||[]).map(i=>({name:i.name,mime:i.mime,data:String(i.dataUrl||'').split(',')[1]||''}));
   const ok=await writeToSheet({action:'saveDocument',...payload});
-  if(ok){currentDocData.saved=true;setDocSavedState(true);toast('Document saved ✓');showDocHistory();}
+  if(ok){currentDocData.saved=true;toast('Document saved ✓');clearDocForm();showDocHistory();}   // form is cleared so the same lines can't be saved (and deducted) twice
 }
 
 // ============================================================ PO TO RECEIPT
@@ -1839,7 +2028,7 @@ function populatePOList() {
   const list=document.getElementById('po-select-list');
   const pos=DB.invoices.filter(d=>d.docType==='po');
   if(pos.length===0){list.innerHTML='<div style="padding:20px;text-align:center;color:var(--muted)">No Purchase Orders found</div>';return;}
-  list.innerHTML=pos.map(p=>`<div class="po-item" onclick="convertPOtoReceipt(${p.id})"><div class="po-ref">${p.ref||'PO'} <span class="badge badge-blue" style="margin-left:6px">${fmt(p.grandTotal)}</span></div><div class="po-meta">${p.party||'—'} · ${p.date||''} · ${(p.lines||[]).length} items · Goods: ${p.goodsType||'—'}</div></div>`).join('');
+  list.innerHTML=pos.map(p=>`<div class="po-item" onclick="convertPOtoReceipt(${p.id})"><div class="po-ref">${esc(p.ref||'PO')} <span class="badge badge-blue" style="margin-left:6px">${fmt(p.grandTotal)}</span></div><div class="po-meta">${esc(p.party||'—')} · ${p.date||''} · ${(p.lines||[]).length} items · Goods: ${p.goodsType||'—'}</div></div>`).join('');
 }
 async function convertPOtoReceipt(poId) {
   const po=DB.invoices.find(d=>d.id==poId); if(!po){toast('PO not found','error');return;}
@@ -1861,10 +2050,20 @@ async function convertPOtoReceipt(poId) {
 }
 
 // ============================================================ SAVED DOCS
-function showDocHistory() { const wrap=document.getElementById('doc-history-wrap'); wrap.style.display='block'; renderDocHistoryTable(); }
+function showDocHistory() {
+  document.getElementById('panel-documents').classList.add('saved-mode');
+  document.getElementById('doc-history-wrap').style.display='block';
+  renderDocHistoryTable();
+  window.scrollTo(0,0);
+}
+function closeDocHistory() {
+  document.getElementById('panel-documents').classList.remove('saved-mode');
+  document.getElementById('doc-history-wrap').style.display='none';
+}
 function filterSavedDocs(val) { renderDocHistoryTable(val); }
 function partyNameOnly(s){ return String(s||'').split(',')[0].trim(); }
 function renderDocHistoryTable(filter='') {
+  filter=filter||document.querySelector('#doc-history-wrap input[type=text]')?.value||'';
   const tbody=document.getElementById('doc-history-tbody');
   let docs=DB.invoices;
   const typeF=document.getElementById('saved-doc-type-filter')?.value||'';
@@ -1873,7 +2072,7 @@ function renderDocHistoryTable(filter='') {
   if(docs.length===0){tbody.innerHTML='<tr><td colspan="8" style="padding:40px;text-align:center;color:var(--muted)">No saved documents.</td></tr>';return;}
   const typeLabels={invoice:'Invoice',receipt:'Receipt',dc:'DC',po:'PO'};
   const typeBadge={invoice:'badge-green',receipt:'badge-orange',dc:'badge-blue',po:'badge-purple'};
-  tbody.innerHTML=docs.map((d,i)=>`<tr><td class="mono" style="color:var(--muted)">${i+1}</td><td><span class="badge ${typeBadge[d.docType]||'badge-blue'}">${typeLabels[d.docType]||d.docType}</span></td><td class="mono">${d.ref||'—'}</td><td>${partyNameOnly(d.party)||'—'}</td><td class="mono" style="color:var(--muted);font-size:11px">${d.date||''}</td><td><span class="badge badge-blue" style="font-size:10px">${d.gstType==='igst'?'IGST':d.gstType==='cgst_sgst'?'C+S GST':'No GST'}</span></td><td class="mono">${fmt(d.grandTotal)}</td><td><div class="action-cell"><button class="icon-btn view-btn" onclick="viewDoc(${d.id})">👁 View</button><button class="icon-btn print-btn" onclick="viewAndPrintDoc(${d.id})">🖨 Print</button><button class="icon-btn print-btn" onclick="downloadSavedPDF(${d.id})">⬇ PDF</button><button class="icon-btn del" onclick="deleteDoc(${d.id})">✕</button></div></td></tr>`).join('');
+  tbody.innerHTML=docs.map((d,i)=>`<tr><td class="mono" style="color:var(--muted)">${i+1}</td><td><span class="badge ${typeBadge[d.docType]||'badge-blue'}">${typeLabels[d.docType]||d.docType}</span></td><td class="mono">${esc(d.ref||'—')}</td><td>${partyNameOnly(d.party)||'—'}</td><td class="mono" style="color:var(--muted);font-size:11px">${d.date||''}</td><td><span class="badge badge-blue" style="font-size:10px">${d.gstType==='igst'?'IGST':d.gstType==='cgst_sgst'?'C+S GST':'No GST'}</span></td><td class="mono">${fmt(d.grandTotal)}</td><td><div class="action-cell"><button class="icon-btn view-btn" onclick="viewDoc(${d.id})">👁 View</button><button class="icon-btn print-btn" onclick="viewAndPrintDoc(${d.id})">🖨 Print</button><button class="icon-btn print-btn" onclick="downloadSavedPDF(${d.id})">⬇ Save PDF</button><button class="icon-btn del" onclick="deleteDoc(${d.id})">✕</button></div></td></tr>`).join('');
 }
 // Drive hot-linking is unreliable inside the app, so saved images are fetched
 // through the Apps Script backend as base64 and cached.
@@ -1891,72 +2090,98 @@ let viewedDocId=null;
 function viewDoc(id) { const d=DB.invoices.find(x=>x.id==id); if(!d) return; viewedDocTitle=pdfFileName(d.ref,d.party); viewedDocId=id; if(d.lines&&d.lines.length) d.perLineGst=true; const html=buildDocHTML(d); document.getElementById('doc-view-title').textContent=(d.ref||'Document')+' — '+partyNameOnly(d.party); document.getElementById('doc-view-content').innerHTML=html; openModal('modal-doc-view');
   if(docNeedsImages(d)) hydrateImages(d).then(()=>{ if(viewedDocId==id&&document.getElementById('modal-doc-view').classList.contains('open')) document.getElementById('doc-view-content').innerHTML=buildDocHTML(d); });
 }
-async function viewAndPrintDoc(id) { const d=DB.invoices.find(x=>x.id==id); if(!d) return; if(d.lines&&d.lines.length) d.perLineGst=true; if(docNeedsImages(d)){ showLoading('Loading images…'); await hydrateImages(d); hideLoading(); } doSafePrint(buildDocHTML(d), pdfFileName(d.ref,d.party)); }
-function printViewedDoc() { const content=document.getElementById('doc-view-content').innerHTML; closeModal('modal-doc-view'); doSafePrint(content, viewedDocTitle); }
+async function viewAndPrintDoc(id) { const d=DB.invoices.find(x=>x.id==id); if(!d) return; const w=openPrintWin(); if(d.lines&&d.lines.length) d.perLineGst=true; if(docNeedsImages(d)){ showLoading('Loading images…'); await hydrateImages(d); hideLoading(); } runPrintWin(w,buildDocHTML(d), pdfFileName(d.ref,d.party)); }
+function printViewedDoc() { const w=openPrintWin(); const content=document.getElementById('doc-view-content').innerHTML; closeModal('modal-doc-view'); runPrintWin(w,content, viewedDocTitle); }
 async function deleteDoc(id) { if(!confirm('Delete this document?')) return; showLoading('Deleting…'); const ok=await writeToSheet({action:'deleteDocument',id}); if(ok){toast('Deleted');renderDocHistoryTable();} }
 
 // ============================================================
 // REPORTS PANEL
 // ============================================================
 
+const RPT_FILTERS={'stock-summary':[],'inventory-valuation':[],'low-stock':[],'mfr-wise':['mfr'],'die-register':['mfr'],'production-summary':['from','to','mfr'],'machine-utilization':['from','to'],'sales-summary':['from','to','party'],'party-wise':['from','to','party'],'gst-report':['from','to','party'],'monthly-summary':['from','to'],'documents-report':['from','to','party','type'],'dc-report':['from','to','party'],'activity-log':['from','to','type']};
+const DOC_TYPES=[['invoice','Invoice'],['receipt','Receipt'],['dc','Delivery Challan'],['po','Purchase Order']];
+function fmtISO(v){ return v?v.split('-').reverse().join('/'):''; }
+function monthKeyOf(ds){ const d=parseDMY(ds); return d?d.getFullYear()*100+d.getMonth()+1:null; }
+function monthLabel(k){ k=+k; return new Date(Math.floor(k/100),k%100-1,1).toLocaleDateString('en-IN',{month:'short',year:'numeric'}); }
+
 function renderReportsPanel() {
-  // Populate MFR filter
-  const mfrs=[...new Set([...DB.finishedStock.map(r=>r.mfr),...DB.dieStock.map(r=>r.mfr)])].sort();
-  const mfrSel=document.getElementById('rpt-mfr-filter');
-  if(mfrSel){ const cur=mfrSel.value; mfrSel.innerHTML='<option value="">All MFRs</option>'+mfrs.map(m=>`<option value="${m}" ${m===cur?'selected':''}>${m}</option>`).join(''); }
-  // Populate party filter
-  const partySel=document.getElementById('rpt-party-filter');
-  if(partySel){ const cur=partySel.value; partySel.innerHTML='<option value="">All Parties</option>'+DB.parties.map(p=>`<option value="${p.name}" ${p.name===cur?'selected':''}>${p.name}</option>`).join(''); }
+  const mfrs=[...new Set([...DB.finishedStock.map(r=>r.mfr),...DB.dieStock.map(r=>r.mfr),...DB.productions.map(p=>p.mfr)].filter(Boolean))].sort();
+  const mfrSel=$('rpt-mfr-filter');
+  if(mfrSel){ const cur=mfrSel.value; mfrSel.innerHTML='<option value="">All MFRs</option>'+mfrs.map(m=>`<option value="${esc(m)}" ${m===cur?'selected':''}>${esc(m)}</option>`).join(''); }
+  const partySel=$('rpt-party-filter');
+  if(partySel){ const cur=partySel.value; partySel.innerHTML='<option value="">All Parties</option>'+DB.parties.map(p=>`<option value="${esc(p.name)}" ${p.name===cur?'selected':''}>${esc(p.name)}</option>`).join(''); }
+  syncReportFilters(false);
   generateCurrentReport();
 }
-
+// Shows only the filters that the selected report actually uses
+function syncReportFilters(reset) {
+  const want=RPT_FILTERS[currentReport]||[];
+  document.querySelectorAll('#rpt-filters [data-f]').forEach(el=>{ el.hidden=!want.includes(el.dataset.f); });
+  const ts=$('rpt-type-filter'); if(!ts||!want.includes('type')) return;
+  const opts=currentReport==='activity-log'?[['','All activity types'],...[...new Set(DB.logs.map(l=>l.type).filter(Boolean))].sort().map(t=>[t,t])]:[['','All document types'],...DOC_TYPES];
+  const cur=reset?'':ts.value;
+  ts.innerHTML=opts.map(o=>`<option value="${esc(o[0])}" ${o[0]===cur?'selected':''}>${esc(o[1])}</option>`).join('');
+}
 function selectReport(type) {
   currentReport = type;
   document.querySelectorAll('.report-type-card').forEach(c=>c.classList.remove('active'));
-  const el=document.getElementById('rt-'+type);
-  if(el) el.classList.add('active');
+  const el=$('rt-'+type); if(el) el.classList.add('active');
+  syncReportFilters(true);
   generateCurrentReport();
 }
-
-function generateCurrentReport() {
-  const from=document.getElementById('rpt-from')?.value||'';
-  const to=document.getElementById('rpt-to')?.value||'';
-  const mfrFilter=document.getElementById('rpt-mfr-filter')?.value||'';
-  const partyFilter=document.getElementById('rpt-party-filter')?.value||'';
-  const out=document.getElementById('report-output');
-  if(!out) return;
-
-  let html='';
-  const filters={from,to,mfr:mfrFilter,party:partyFilter};
-
-  switch(currentReport) {
-    case 'stock-summary':       html=reportStockSummary(filters); break;
-    case 'inventory-valuation': html=reportInventoryValuation(filters); break;
-    case 'low-stock':           html=reportLowStock(filters); break;
-    case 'production-summary':  html=reportProductionSummary(filters); break;
-    case 'mfr-wise':            html=reportMfrWise(filters); break;
-    case 'sales-summary':       html=reportSalesSummary(filters); break;
-    case 'party-wise':          html=reportPartyWise(filters); break;
-    case 'gst-report':          html=reportGST(filters); break;
-    case 'die-register':        html=reportDieRegister(filters); break;
-    case 'machine-utilization': html=reportMachineUtilization(filters); break;
-    case 'documents-report':    html=reportDocumentsReport(filters); break;
-    default: html='<div class="empty"><p>Select a report type above</p></div>';
-  }
-  out.innerHTML=html;
+function clearRptPreset(){ document.querySelectorAll('.rpt-presets button').forEach(b=>b.classList.remove('on')); }
+function setRptRange(p) {
+  const n=new Date(), iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  let a='',b='';
+  if(p==='today'){a=b=iso(n);}
+  else if(p==='month'){a=iso(new Date(n.getFullYear(),n.getMonth(),1));b=iso(n);}
+  else if(p==='lastmonth'){a=iso(new Date(n.getFullYear(),n.getMonth()-1,1));b=iso(new Date(n.getFullYear(),n.getMonth(),0));}
+  else if(p==='fy'){const y=n.getMonth()>=3?n.getFullYear():n.getFullYear()-1;a=y+'-04-01';b=iso(n);}
+  $('rpt-from').value=a; $('rpt-to').value=b;
+  document.querySelectorAll('.rpt-presets button').forEach(x=>x.classList.toggle('on',x.dataset.p===p));
+  generateCurrentReport();
 }
+function generateCurrentReport() {
+  const out=$('report-output'); if(!out) return;
+  const want=RPT_FILTERS[currentReport]||[], g=id=>$(id)?.value||'', has=k=>want.includes(k);
+  const f={from:has('from')?g('rpt-from'):'',to:has('to')?g('rpt-to'):'',mfr:has('mfr')?g('rpt-mfr-filter'):'',party:has('party')?g('rpt-party-filter'):'',type:has('type')?g('rpt-type-filter'):''};
+  const R={'stock-summary':reportStockSummary,'inventory-valuation':reportInventoryValuation,'low-stock':reportLowStock,'production-summary':reportProductionSummary,'mfr-wise':reportMfrWise,'sales-summary':reportSalesSummary,'party-wise':reportPartyWise,'gst-report':reportGST,'die-register':reportDieRegister,'machine-utilization':reportMachineUtilization,'documents-report':reportDocumentsReport,'dc-report':x=>reportDocumentsReport(x,'Delivery Challan Report','dc'),'monthly-summary':reportMonthlySummary,'activity-log':reportActivityLog};
+  out.innerHTML=R[currentReport]?R[currentReport](f):'<div class="empty"><p>Select a report type above</p></div>';
+  filterReportRows();
+}
+function filterReportRows() {
+  const q=($('rpt-search')?.value||'').trim().toLowerCase();
+  document.querySelectorAll('#report-output tbody tr').forEach(tr=>{ tr.style.display=(!q||tr.textContent.toLowerCase().includes(q))?'':'none'; });
+}
+// Click a column header in any report to sort by it
+document.addEventListener('click',e=>{
+  const th=e.target.closest&&e.target.closest('#report-output th'); if(!th) return;
+  const table=th.closest('table'), tb=table.tBodies[0]; if(!tb) return;
+  const idx=[...th.parentNode.children].indexOf(th), dir=th.classList.contains('sorted-asc')?'desc':'asc';
+  table.querySelectorAll('th').forEach(x=>x.classList.remove('sorted-asc','sorted-desc')); th.classList.add('sorted-'+dir);
+  const val=tr=>{ const t=(tr.children[idx]?.textContent||'').trim(); const dk=/^\d{1,2}\/\d{1,2}\/\d{4}/.test(t)?dateKey(t):null; const n=dk!=null?dk:parseFloat(t.replace(/[₹,%\s]/g,'')); return {n:isNaN(n)?null:n,t:t.toLowerCase()}; };
+  const rows=[...tb.rows].filter(r=>r.cells.length>1);
+  rows.sort((a,b)=>{ const x=val(a),y=val(b); const c=(x.n!=null&&y.n!=null)?x.n-y.n:x.t.localeCompare(y.t); return dir==='asc'?c:-c; });
+  rows.forEach(r=>tb.appendChild(r));
+});
 
+function rptFilterText() {
+  const g=id=>$(id)?.value||'', want=RPT_FILTERS[currentReport]||[], p=[];
+  if(want.includes('from')){ const a=g('rpt-from'),b=g('rpt-to'); if(a||b) p.push('Period: '+(a?fmtISO(a):'start')+' – '+(b?fmtISO(b):'today')); }
+  if(want.includes('mfr')&&g('rpt-mfr-filter')) p.push('MFR: '+g('rpt-mfr-filter'));
+  if(want.includes('party')&&g('rpt-party-filter')) p.push('Party: '+g('rpt-party-filter'));
+  if(want.includes('type')&&g('rpt-type-filter')) p.push('Type: '+$('rpt-type-filter').selectedOptions[0].text);
+  return p.join(' · ');
+}
 function reportHeader(title, subtitle) {
-  return `<div class="report-wrap" style="padding-bottom:0;border-bottom:none;background:transparent;border:none;padding:0 0 14px 0;">
-    <div style="font-family:'Syne',sans-serif;font-size:18px;font-weight:700;">${title}</div>
-    <div style="font-size:12px;color:var(--muted);margin-top:3px;">${subtitle||''} · Generated ${new Date().toLocaleString('en-IN')}</div>
-  </div>`;
+  const ft=rptFilterText();
+  return `<div class="rpt-head"><div class="rpt-title">${title}</div><div class="rpt-sub">${subtitle||''}</div><div class="rpt-meta">${ft?esc(ft)+' · ':''}Generated ${new Date().toLocaleString('en-IN')}</div></div>`;
 }
 
 function barChart(rows, maxVal, colorVar='var(--accent3)') {
   if(!rows.length) return '<div class="empty" style="padding:20px"><p>No data</p></div>';
   return rows.map(r=>`<div class="chart-bar-row">
-    <div class="chart-bar-label" title="${r.label}">${r.label}</div>
+    <div class="chart-bar-label" title="${esc(r.label)}">${esc(r.label)}</div>
     <div class="chart-bar-track"><div class="chart-bar-fill" style="background:${r.color||colorVar};width:${maxVal>0?Math.round((r.val/maxVal)*100):0}%">${r.val>0?fmtRaw(r.val):''}</div></div>
     <div class="chart-bar-val">${r.display||fmt(r.val)}</div>
   </div>`).join('');
@@ -1978,11 +2203,11 @@ function reportStockSummary(f) {
   <div class="report-wrap">
     <div class="section-label" style="margin-top:0">Raw Materials</div>
     <div class="table-wrap"><table><thead><tr><th>#</th><th>Material</th><th>Size</th><th>Qty</th><th>Rate</th><th>Value</th></tr></thead><tbody>
-    ${DB.rawMaterials.length===0?'<tr><td colspan="6" style="padding:20px;text-align:center;color:var(--muted)">No data</td></tr>':DB.rawMaterials.map((r,i)=>`<tr><td class="mono" style="color:var(--muted)">${i+1}</td><td><strong>${r.material}</strong></td><td class="mono">${r.sizeInch||'—'}</td><td><span class="badge ${r.qty<10?'badge-red':r.qty<50?'badge-orange':'badge-green'}">${fmtN(r.qty)}</span></td><td class="mono">${fmt(r.rate)}</td><td class="mono">${fmt(r.qty*r.rate)}</td></tr>`).join('')}
+    ${DB.rawMaterials.length===0?'<tr><td colspan="6" style="padding:20px;text-align:center;color:var(--muted)">No data</td></tr>':DB.rawMaterials.map((r,i)=>`<tr><td class="mono" style="color:var(--muted)">${i+1}</td><td><strong>${esc(r.material)}</strong></td><td class="mono">${esc(r.sizeInch||'—')}</td><td><span class="badge ${r.qty<10?'badge-red':r.qty<50?'badge-orange':'badge-green'}">${fmtN(r.qty)}</span></td><td class="mono">${fmt(r.rate)}</td><td class="mono">${fmt(r.qty*r.rate)}</td></tr>`).join('')}
     </tbody></table></div>
     <div class="section-label">Finished Stock</div>
     <div class="table-wrap"><table><thead><tr><th>#</th><th>MFR</th><th>Carton</th><th>Qty</th><th>Rate</th><th>Value</th></tr></thead><tbody>
-    ${DB.finishedStock.length===0?'<tr><td colspan="6" style="padding:20px;text-align:center;color:var(--muted)">No data</td></tr>':DB.finishedStock.map((r,i)=>`<tr><td class="mono" style="color:var(--muted)">${i+1}</td><td><span class="mfr-tag">${r.mfr}</span></td><td><strong>${r.carton}</strong></td><td><span class="badge ${r.qty<500?'badge-red':r.qty<5000?'badge-orange':'badge-green'}">${fmtN(r.qty)}</span></td><td class="mono">${fmt(r.rate)}</td><td class="mono">${fmt(r.qty*r.rate)}</td></tr>`).join('')}
+    ${DB.finishedStock.length===0?'<tr><td colspan="6" style="padding:20px;text-align:center;color:var(--muted)">No data</td></tr>':DB.finishedStock.map((r,i)=>`<tr><td class="mono" style="color:var(--muted)">${i+1}</td><td><span class="mfr-tag">${esc(r.mfr)}</span></td><td><strong>${esc(r.carton)}</strong></td><td><span class="badge ${r.qty<500?'badge-red':r.qty<5000?'badge-orange':'badge-green'}">${fmtN(r.qty)}</span></td><td class="mono">${fmt(r.rate)}</td><td class="mono">${fmt(r.qty*r.rate)}</td></tr>`).join('')}
     </tbody></table></div>
   </div>`;
 }
@@ -2024,15 +2249,15 @@ function reportLowStock(f) {
     ${lowRM.length===0&&lowFS.length===0&&lowDie.length===0?'<div class="empty"><div class="empty-icon">✅</div><p>All stock levels are healthy!</p></div>':''}
     ${lowRM.length?`<div class="section-label" style="margin-top:0;color:var(--danger)">⚠ Raw Materials — Critical (qty &lt; 10)</div>
     <div class="table-wrap"><table><thead><tr><th>#</th><th>Material</th><th>Size</th><th>Current Qty</th><th>Rate</th></tr></thead><tbody>
-    ${lowRM.map((r,i)=>`<tr><td class="mono" style="color:var(--muted)">${i+1}</td><td><strong style="color:var(--danger)">${r.material}</strong></td><td class="mono">${r.sizeInch||'—'}</td><td><span class="badge badge-red">${fmtN(r.qty)}</span></td><td class="mono">${fmt(r.rate)}</td></tr>`).join('')}
+    ${lowRM.map((r,i)=>`<tr><td class="mono" style="color:var(--muted)">${i+1}</td><td><strong style="color:var(--danger)">${esc(r.material)}</strong></td><td class="mono">${esc(r.sizeInch||'—')}</td><td><span class="badge badge-red">${fmtN(r.qty)}</span></td><td class="mono">${fmt(r.rate)}</td></tr>`).join('')}
     </tbody></table></div>`:''}
     ${lowFS.length?`<div class="section-label" style="color:var(--accent)">⚠ Finished Stock — Low (qty &lt; 500)</div>
     <div class="table-wrap"><table><thead><tr><th>#</th><th>MFR</th><th>Carton</th><th>Current Qty</th><th>Rate</th></tr></thead><tbody>
-    ${lowFS.map((r,i)=>`<tr><td class="mono" style="color:var(--muted)">${i+1}</td><td><span class="mfr-tag">${r.mfr}</span></td><td><strong>${r.carton}</strong></td><td><span class="badge badge-orange">${fmtN(r.qty)}</span></td><td class="mono">${fmt(r.rate)}</td></tr>`).join('')}
+    ${lowFS.map((r,i)=>`<tr><td class="mono" style="color:var(--muted)">${i+1}</td><td><span class="mfr-tag">${esc(r.mfr)}</span></td><td><strong>${esc(r.carton)}</strong></td><td><span class="badge badge-orange">${fmtN(r.qty)}</span></td><td class="mono">${fmt(r.rate)}</td></tr>`).join('')}
     </tbody></table></div>`:''}
     ${lowDie.length?`<div class="section-label" style="color:var(--accent)">⚠ Die Stock — Low (qty &lt; 2)</div>
     <div class="table-wrap"><table><thead><tr><th>#</th><th>Die Name</th><th>MFR</th><th>Qty</th></tr></thead><tbody>
-    ${lowDie.map((r,i)=>`<tr><td class="mono" style="color:var(--muted)">${i+1}</td><td><strong>${r.name}</strong></td><td><span class="mfr-tag">${r.mfr}</span></td><td><span class="badge badge-orange">${r.qty}</span></td></tr>`).join('')}
+    ${lowDie.map((r,i)=>`<tr><td class="mono" style="color:var(--muted)">${i+1}</td><td><strong>${esc(r.name)}</strong></td><td><span class="mfr-tag">${esc(r.mfr)}</span></td><td><span class="badge badge-orange">${r.qty}</span></td></tr>`).join('')}
     </tbody></table></div>`:''}
   </div>`;
 }
@@ -2040,8 +2265,7 @@ function reportLowStock(f) {
 // 4. PRODUCTION SUMMARY
 function reportProductionSummary(f) {
   let prods=DB.productions;
-  if(f.from) prods=prods.filter(p=>p.date&&p.date>=f.from);
-  if(f.to) prods=prods.filter(p=>p.date&&p.date<=f.to);
+  if(f.from||f.to) prods=prods.filter(p=>inRange(p.date,f.from,f.to));
   if(f.mfr) prods=prods.filter(p=>p.mfr===f.mfr);
   const totalQty=prods.reduce((s,p)=>s+(p.qty||0),0);
   const totalVal=prods.reduce((s,p)=>s+(p.qty||0)*(p.rate||0),0);
@@ -2060,7 +2284,7 @@ function reportProductionSummary(f) {
     ${barChart(mfrRows.map(([label,val])=>({label,val,display:fmtN(val)+' units',color:'var(--accent3)'})),maxMfr)}`:'' }
     <div class="section-label" style="margin-top:18px">Production Log</div>
     <div class="table-wrap"><table><thead><tr><th>#</th><th>Production Name</th><th>MFR</th><th>Product</th><th>Machines</th><th>Die</th><th>Qty</th><th>Rate</th><th>Value</th><th>Date</th></tr></thead><tbody>
-    ${prods.length===0?'<tr><td colspan="10" style="padding:20px;text-align:center;color:var(--muted)">No data</td></tr>':prods.map((p,i)=>`<tr><td class="mono" style="color:var(--muted)">${i+1}</td><td style="font-size:11px;color:var(--accent)">${p.itemName||'—'}</td><td><span class="mfr-tag">${p.mfr||'—'}</span></td><td><strong>${p.name}</strong></td><td style="font-size:11px;color:var(--muted)">${p.machineNames||'—'}</td><td style="font-size:11px;color:var(--muted)">${p.dieName||'—'}</td><td><span class="badge badge-green">${fmtN(p.qty)}</span></td><td class="mono">${fmt(p.rate)}</td><td class="mono">${fmt((p.qty||0)*(p.rate||0))}</td><td class="mono" style="font-size:11px;color:var(--muted)">${p.date||'—'}</td></tr>`).join('')}
+    ${prods.length===0?'<tr><td colspan="10" style="padding:20px;text-align:center;color:var(--muted)">No data</td></tr>':prods.map((p,i)=>`<tr><td class="mono" style="color:var(--muted)">${i+1}</td><td style="font-size:11px;color:var(--accent)">${esc(p.itemName||'—')}</td><td><span class="mfr-tag">${esc(p.mfr||'—')}</span></td><td><strong>${esc(p.name)}</strong></td><td style="font-size:11px;color:var(--muted)">${esc(p.machineNames||'—')}</td><td style="font-size:11px;color:var(--muted)">${esc(p.dieName||'—')}</td><td><span class="badge badge-green">${fmtN(p.qty)}</span></td><td class="mono">${fmt(p.rate)}</td><td class="mono">${fmt((p.qty||0)*(p.rate||0))}</td><td class="mono" style="font-size:11px;color:var(--muted)">${p.date||'—'}</td></tr>`).join('')}
     </tbody></table></div>
   </div>`;
 }
@@ -2080,7 +2304,7 @@ function reportMfrWise(f) {
         <div style="display:flex;gap:16px;font-size:12px;"><span>Total Qty: <strong>${fmtN(totalQty)}</strong></span><span>Value: <strong style="color:var(--accent2)">${fmt(totalVal)}</strong></span><span>${items.length} items</span></div>
       </div>
       <div class="table-wrap"><table><thead><tr><th>#</th><th>Carton Name</th><th>Qty</th><th>Rate</th><th>Value</th></tr></thead><tbody>
-      ${items.map((r,i)=>`<tr><td class="mono" style="color:var(--muted)">${i+1}</td><td><strong>${r.carton}</strong></td><td><span class="badge ${r.qty<500?'badge-red':r.qty<5000?'badge-orange':'badge-green'}">${fmtN(r.qty)}</span></td><td class="mono">${fmt(r.rate)}</td><td class="mono">${fmt(r.qty*r.rate)}</td></tr>`).join('')}
+      ${items.map((r,i)=>`<tr><td class="mono" style="color:var(--muted)">${i+1}</td><td><strong>${esc(r.carton)}</strong></td><td><span class="badge ${r.qty<500?'badge-red':r.qty<5000?'badge-orange':'badge-green'}">${fmtN(r.qty)}</span></td><td class="mono">${fmt(r.rate)}</td><td class="mono">${fmt(r.qty*r.rate)}</td></tr>`).join('')}
       </tbody></table></div>
     </div>`;
   }).join('')||(filtered.length===0?'<div class="empty"><p>No MFR data found</p></div>':'');
@@ -2090,14 +2314,16 @@ function reportMfrWise(f) {
 function docTotalQty(d) {
   return (d.lines||[]).reduce((s,l)=>s+(parseFloat(l.qty)||0),0);
 }
-function reportDocumentsReport(f) {
+// Grand total of a document; falls back to the sum of its lines if the saved total is missing/0
+function docGrand(d){ const g=+d.grandTotal||0; if(g) return g; return (d.lines||[]).reduce((s,l)=>s+(+l.qty||0)*(+l.rate||0),0); }
+function reportDocumentsReport(f,title,fixedType) {
   let docs=DB.invoices.slice();
-  if(f.from) docs=docs.filter(d=>d.date&&d.date>=f.from);
-  if(f.to) docs=docs.filter(d=>d.date&&d.date<=f.to);
+  const tf=fixedType||f.type; if(tf) docs=docs.filter(d=>d.docType===tf);
+  if(f.from||f.to) docs=docs.filter(d=>inRange(d.date,f.from,f.to));
   if(f.party) docs=docs.filter(d=>d.party&&d.party.includes(f.party));
-  docs.sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+  docs.sort((a,b)=>(dateKey(a.date)||0)-(dateKey(b.date)||0));
   const typeLabels={invoice:'Invoice',receipt:'Receipt',dc:'DC',po:'PO'};
-  const totalGrand=docs.reduce((s,d)=>s+(d.grandTotal||0),0);
+  const totalGrand=docs.reduce((s,d)=>s+docGrand(d),0);
   const totalQtyAll=docs.reduce((s,d)=>s+docTotalQty(d),0);
   const byType={};
   docs.forEach(d=>{ byType[d.docType]=(byType[d.docType]||0)+1; });
@@ -2105,28 +2331,27 @@ function reportDocumentsReport(f) {
   docs.forEach(d=>{
     const lines=(d.lines&&d.lines.length)?d.lines:[{desc:'—',qty:'',rate:''}];
     lines.forEach((l,li)=>{
-      rows.push(`<tr><td class="mono" style="color:var(--muted)">${rows.length+1}</td><td><span class="badge badge-blue" style="font-size:10px">${typeLabels[d.docType]||d.docType}</span></td><td class="mono">${d.ref||'—'}</td><td>${partyNameOnly(d.party)||'—'}</td><td class="mono" style="color:var(--muted);font-size:11px">${d.date||''}</td><td style="font-size:12px">${l.desc||'—'}</td><td class="mono">${l.qty!==''?fmtN(l.qty||0):''}</td><td class="mono">${l.rate!==''?fmtRaw(l.rate||0):''}</td><td><span class="badge badge-blue" style="font-size:10px">${d.gstType==='igst'?'IGST':d.gstType==='cgst_sgst'?'C+SGST':'No GST'}</span></td><td class="mono">${li===0?'<strong>'+fmt(d.grandTotal||0)+'</strong>':''}</td></tr>`);
+      rows.push(`<tr><td class="mono" style="color:var(--muted)">${rows.length+1}</td><td><span class="badge badge-blue" style="font-size:10px">${typeLabels[d.docType]||d.docType}</span></td><td class="mono">${esc(d.ref||'—')}</td><td>${partyNameOnly(d.party)||'—'}</td><td class="mono" style="color:var(--muted);font-size:11px">${d.date||''}</td><td style="font-size:12px">${l.desc||'—'}</td><td class="mono">${l.qty!==''?fmtN(l.qty||0):''}</td><td class="mono">${l.rate!==''?fmtRaw(l.rate||0):''}</td><td><span class="badge badge-blue" style="font-size:10px">${d.gstType==='igst'?'IGST':d.gstType==='cgst_sgst'?'C+SGST':'No GST'}</span></td><td class="mono">${(()=>{const g=docGrand(d); const t=g?fmt(g):'—'; return li===0?'<strong>'+t+'</strong>':'<span style="color:var(--muted)" title="Same document — total shown once in the footer">'+t+'</span>';})()}</td></tr>`);
     });
   });
-  return reportHeader('Documents Report',`${docs.length} documents · Invoices ${byType.invoice||0} · Receipts ${byType.receipt||0} · DC ${byType.dc||0} · PO ${byType.po||0}`)
+  return reportHeader(title||'Documents Report',`${docs.length} documents · Invoices ${byType.invoice||0} · Receipts ${byType.receipt||0} · DC ${byType.dc||0} · PO ${byType.po||0}`)
   +`<div class="report-kpi-grid">
     <div class="report-kpi"><div class="report-kpi-label">Total Documents</div><div class="report-kpi-value" style="color:var(--accent3)">${docs.length}</div></div>
     <div class="report-kpi"><div class="report-kpi-label">Total Qty</div><div class="report-kpi-value" style="color:var(--accent)">${fmtN(totalQtyAll)}</div></div>
     <div class="report-kpi"><div class="report-kpi-label">Total Value</div><div class="report-kpi-value" style="color:var(--accent2)">${fmt(totalGrand)}</div></div>
   </div>
   <div class="report-wrap">
-    <div class="section-label" style="margin-top:0">Document List</div>
+    ${fixedType?'':docTypeChart(docs)}<div class="section-label" style="margin-top:0">Document List</div>
     <div class="table-wrap"><table><thead><tr><th>#</th><th>Type</th><th>Ref No.</th><th>Party</th><th>Date</th><th>Product</th><th>Qty</th><th>Rate</th><th>GST Type</th><th>Grand Total</th></tr></thead><tbody>
     ${docs.length===0?'<tr><td colspan="10" style="padding:20px;text-align:center;color:var(--muted)">No documents found</td></tr>':rows.join('')}
-    </tbody></table></div>
+    </tbody>${docs.length?`<tfoot><tr><td></td><td>Total</td><td>${docs.length} docs</td><td></td><td></td><td></td><td class="mono">${fmtN(totalQtyAll)}</td><td></td><td></td><td class="mono">${fmt(totalGrand)}</td></tr></tfoot>`:''}</table></div>
   </div>`;
 }
 
 
 function reportSalesSummary(f) {
   let docs=DB.invoices.filter(d=>d.docType==='invoice');
-  if(f.from) docs=docs.filter(d=>d.date&&d.date>=f.from);
-  if(f.to) docs=docs.filter(d=>d.date&&d.date<=f.to);
+  if(f.from||f.to) docs=docs.filter(d=>inRange(d.date,f.from,f.to));
   if(f.party) docs=docs.filter(d=>d.party&&d.party.includes(f.party));
   const totalSales=docs.reduce((s,d)=>s+(d.grandTotal||0),0);
   const totalSub=docs.reduce((s,d)=>s+(d.subTotal||0),0);
@@ -2141,9 +2366,9 @@ function reportSalesSummary(f) {
     <div class="report-kpi"><div class="report-kpi-label">Total GST Collected</div><div class="report-kpi-value" style="color:var(--accent)">${fmt(totalCGST+totalSGST+totalIGST)}</div></div>
   </div>
   <div class="report-wrap">
-    <div class="section-label" style="margin-top:0">Invoice List</div>
+    ${monthBars(docs)}<div class="section-label" style="margin-top:0">Invoice List</div>
     <div class="table-wrap"><table><thead><tr><th>#</th><th>Invoice No.</th><th>Party</th><th>Date</th><th>GST Type</th><th>Sub Total</th><th>GST</th><th>Grand Total</th></tr></thead><tbody>
-    ${docs.length===0?'<tr><td colspan="8" style="padding:20px;text-align:center;color:var(--muted)">No invoices found</td></tr>':docs.map((d,i)=>`<tr><td class="mono" style="color:var(--muted)">${i+1}</td><td class="mono">${d.ref||'—'}</td><td>${d.party||'—'}</td><td class="mono" style="color:var(--muted);font-size:11px">${d.date||''}</td><td><span class="badge badge-blue" style="font-size:10px">${d.gstType==='igst'?'IGST':'C+SGST'}</span></td><td class="mono">${fmt(d.subTotal)}</td><td class="mono">${fmt((d.cgst||0)+(d.sgst||0)+(d.igst||0))}</td><td class="mono"><strong>${fmt(d.grandTotal)}</strong></td></tr>`).join('')}
+    ${docs.length===0?'<tr><td colspan="8" style="padding:20px;text-align:center;color:var(--muted)">No invoices found</td></tr>':docs.map((d,i)=>`<tr><td class="mono" style="color:var(--muted)">${i+1}</td><td class="mono">${esc(d.ref||'—')}</td><td>${esc(d.party||'—')}</td><td class="mono" style="color:var(--muted);font-size:11px">${d.date||''}</td><td><span class="badge badge-blue" style="font-size:10px">${d.gstType==='igst'?'IGST':'C+SGST'}</span></td><td class="mono">${fmt(d.subTotal)}</td><td class="mono">${fmt((d.cgst||0)+(d.sgst||0)+(d.igst||0))}</td><td class="mono"><strong>${fmt(d.grandTotal)}</strong></td></tr>`).join('')}
     </tbody></table></div>
   </div>`;
 }
@@ -2151,8 +2376,8 @@ function reportSalesSummary(f) {
 // 7. PARTY-WISE SALES
 function reportPartyWise(f) {
   let docs=DB.invoices.filter(d=>d.docType==='invoice');
-  if(f.from) docs=docs.filter(d=>d.date&&d.date>=f.from);
-  if(f.to) docs=docs.filter(d=>d.date&&d.date<=f.to);
+  if(f.from||f.to) docs=docs.filter(d=>inRange(d.date,f.from,f.to));
+  if(f.party) docs=docs.filter(d=>d.party&&d.party.includes(f.party));
   const byParty={};
   docs.forEach(d=>{
     const k=d.party||'Unknown';
@@ -2181,8 +2406,8 @@ function reportPartyWise(f) {
 // 8. GST REPORT
 function reportGST(f) {
   let docs=DB.invoices.filter(d=>d.docType==='invoice');
-  if(f.from) docs=docs.filter(d=>d.date&&d.date>=f.from);
-  if(f.to) docs=docs.filter(d=>d.date&&d.date<=f.to);
+  if(f.from||f.to) docs=docs.filter(d=>inRange(d.date,f.from,f.to));
+  if(f.party) docs=docs.filter(d=>d.party&&d.party.includes(f.party));
   const cgstDocs=docs.filter(d=>d.gstType==='cgst_sgst');
   const igstDocs=docs.filter(d=>d.gstType==='igst');
   const noGstDocs=docs.filter(d=>d.gstType==='none'||!d.gstType);
@@ -2190,7 +2415,7 @@ function reportGST(f) {
   const totSGST=cgstDocs.reduce((s,d)=>s+(d.sgst||0),0);
   const totIGST=igstDocs.reduce((s,d)=>s+(d.igst||0),0);
   const gstByRate={};
-  docs.forEach(d=>{const k=d.gstPct+'%';if(!gstByRate[k])gstByRate[k]={sub:0,tax:0};gstByRate[k].sub+=(d.subTotal||0);gstByRate[k].tax+=((d.cgst||0)+(d.sgst||0)+(d.igst||0));});
+  docs.forEach(d=>{ if(d.gstType==='none') return; const ls=(d.lines&&d.lines.length)?d.lines:[{qty:1,rate:d.subTotal,gstPct:d.gstPct}]; ls.forEach(l=>{const p=l.gstPct||0,base=(l.qty||0)*(l.rate||0),k=p+'%'; if(!gstByRate[k])gstByRate[k]={sub:0,tax:0}; gstByRate[k].sub+=base; gstByRate[k].tax+=base*p/100;}); });
   return reportHeader('GST Report',`Tax collected across ${docs.length} invoices`)
   +`<div class="report-kpi-grid">
     <div class="report-kpi"><div class="report-kpi-label">CGST Collected</div><div class="report-kpi-value" style="color:var(--accent3)">${fmt(totCGST)}</div><div class="report-kpi-sub">${cgstDocs.length} invoices</div></div>
@@ -2205,7 +2430,7 @@ function reportGST(f) {
     </tbody></table></div>
     <div class="section-label" style="margin-top:18px">Invoice-wise GST Detail</div>
     <div class="table-wrap"><table><thead><tr><th>#</th><th>Invoice No.</th><th>Party</th><th>Date</th><th>Type</th><th>Rate</th><th>CGST</th><th>SGST</th><th>IGST</th><th>Total Tax</th></tr></thead><tbody>
-    ${docs.length===0?'<tr><td colspan="10" style="padding:20px;text-align:center;color:var(--muted)">No invoices</td></tr>':docs.map((d,i)=>`<tr><td class="mono" style="color:var(--muted)">${i+1}</td><td class="mono">${d.ref||'—'}</td><td>${d.party||'—'}</td><td class="mono" style="font-size:11px;color:var(--muted)">${d.date||''}</td><td><span class="badge badge-blue" style="font-size:10px">${d.gstType==='igst'?'IGST':'C+S'}</span></td><td class="mono">${d.gstPct||0}%</td><td class="mono">${fmt(d.cgst||0)}</td><td class="mono">${fmt(d.sgst||0)}</td><td class="mono">${fmt(d.igst||0)}</td><td class="mono"><strong>${fmt((d.cgst||0)+(d.sgst||0)+(d.igst||0))}</strong></td></tr>`).join('')}
+    ${docs.length===0?'<tr><td colspan="10" style="padding:20px;text-align:center;color:var(--muted)">No invoices</td></tr>':docs.map((d,i)=>`<tr><td class="mono" style="color:var(--muted)">${i+1}</td><td class="mono">${esc(d.ref||'—')}</td><td>${esc(d.party||'—')}</td><td class="mono" style="font-size:11px;color:var(--muted)">${d.date||''}</td><td><span class="badge badge-blue" style="font-size:10px">${d.gstType==='igst'?'IGST':'C+S'}</span></td><td class="mono">${d.gstPct||0}%</td><td class="mono">${fmt(d.cgst||0)}</td><td class="mono">${fmt(d.sgst||0)}</td><td class="mono">${fmt(d.igst||0)}</td><td class="mono"><strong>${fmt((d.cgst||0)+(d.sgst||0)+(d.igst||0))}</strong></td></tr>`).join('')}
     </tbody></table></div>
   </div>`;
 }
@@ -2232,7 +2457,7 @@ function reportDieRegister(f) {
           <span style="font-size:12px;color:var(--muted)">${items.length} dies · Value ${fmt(mfrVal)}</span>
         </div>
         <div class="table-wrap"><table><thead><tr><th>#</th><th>Die Name</th><th>Qty</th><th>Amount (₹)</th></tr></thead><tbody>
-        ${items.map((r,i)=>`<tr><td class="mono" style="color:var(--muted)">${i+1}</td><td><strong>${r.name}</strong></td><td><span class="badge ${r.qty<2?'badge-orange':'badge-green'}">${r.qty}</span></td><td class="mono">${r.amount?fmt(r.amount):'—'}</td></tr>`).join('')}
+        ${items.map((r,i)=>`<tr><td class="mono" style="color:var(--muted)">${i+1}</td><td><strong>${esc(r.name)}</strong></td><td><span class="badge ${r.qty<2?'badge-orange':'badge-green'}">${r.qty}</span></td><td class="mono">${r.amount?fmt(r.amount):'—'}</td></tr>`).join('')}
         </tbody></table></div>
       </div>`;
     }).join('')||'<div class="empty"><p>No die data found</p></div>'}
@@ -2241,9 +2466,10 @@ function reportDieRegister(f) {
 
 // 10. MACHINE UTILIZATION
 function reportMachineUtilization(f) {
+  const prods=DB.productions.filter(p=>!(f.from||f.to)||inRange(p.date,f.from,f.to));
   const usage={};
   DB.machines.forEach(m=>{ usage[m.id]={name:m.name,type:m.type,count:0,productions:[]}; });
-  DB.productions.forEach(p=>{
+  prods.forEach(p=>{
     (p.machineIds||[]).forEach(mid=>{
       if(usage[mid]){ usage[mid].count++; usage[mid].productions.push(p.name||'—'); }
     });
@@ -2253,7 +2479,7 @@ function reportMachineUtilization(f) {
   return reportHeader('Machine Utilization Report','Production run count per machine')
   +`<div class="report-kpi-grid">
     <div class="report-kpi"><div class="report-kpi-label">Total Machines</div><div class="report-kpi-value" style="color:var(--accent3)">${DB.machines.length}</div></div>
-    <div class="report-kpi"><div class="report-kpi-label">Total Production Runs</div><div class="report-kpi-value">${DB.productions.length}</div></div>
+    <div class="report-kpi"><div class="report-kpi-label">Total Production Runs</div><div class="report-kpi-value">${prods.length}</div></div>
     <div class="report-kpi"><div class="report-kpi-label">Most Used</div><div class="report-kpi-value" style="font-size:14px;color:var(--accent2)">${rows.length?rows[0].name:'—'}</div><div class="report-kpi-sub">${rows.length?rows[0].count+' runs':''}</div></div>
   </div>
   <div class="report-wrap">
@@ -2261,8 +2487,77 @@ function reportMachineUtilization(f) {
     ${barChart(rows.map(r=>({label:r.name+(r.type?' ('+r.type+')':''),val:r.count,display:r.count+' runs',color:'var(--accent3)'})),maxC||1)}
     <div class="section-label" style="margin-top:18px">Detail</div>
     <div class="table-wrap"><table><thead><tr><th>#</th><th>Machine</th><th>Type</th><th>Production Runs</th><th>Last Used For</th></tr></thead><tbody>
-    ${rows.length===0?'<tr><td colspan="5" style="padding:20px;text-align:center;color:var(--muted)">No data</td></tr>':rows.map((r,i)=>`<tr><td class="mono" style="color:var(--muted)">${i+1}</td><td><strong>${r.name}</strong></td><td><span class="type-tag">${r.type||'—'}</span></td><td><span class="badge badge-green">${r.count}</span></td><td style="font-size:11px;color:var(--muted)">${r.productions.slice(-3).join(', ')||'—'}</td></tr>`).join('')}
+    ${rows.length===0?'<tr><td colspan="5" style="padding:20px;text-align:center;color:var(--muted)">No data</td></tr>':rows.map((r,i)=>`<tr><td class="mono" style="color:var(--muted)">${i+1}</td><td><strong>${esc(r.name)}</strong></td><td><span class="type-tag">${esc(r.type||'—')}</span></td><td><span class="badge badge-green">${r.count}</span></td><td style="font-size:11px;color:var(--muted)">${r.productions.slice(-3).join(', ')||'—'}</td></tr>`).join('')}
     </tbody></table></div>
+  </div>`;
+}
+
+function docTypeChart(docs){
+  const L={invoice:'Invoices',receipt:'Receipts',dc:'Delivery challans',po:'Purchase orders'},C={invoice:'var(--accent2)',receipt:'var(--accent)',dc:'var(--accent3)',po:'#8e5bb5'},c={};
+  docs.forEach(d=>{c[d.docType]=(c[d.docType]||0)+1;});
+  const rows=Object.keys(L).filter(k=>c[k]).map(k=>({label:L[k],val:c[k],display:c[k]+' docs',color:C[k]}));
+  if(rows.length<2) return '';
+  return '<div class="section-label" style="margin-top:0">Documents by type</div>'+barChart(rows,Math.max(...rows.map(r=>r.val)))+'<div style="height:18px"></div>';
+}
+function monthBars(docs){
+  const m={}; docs.forEach(d=>{const k=monthKeyOf(d.date); if(k) m[k]=(m[k]||0)+(d.grandTotal||0);});
+  const ks=Object.keys(m).sort(); if(ks.length<2) return '';
+  const mx=Math.max(...ks.map(k=>m[k]),1);
+  return '<div class="section-label" style="margin-top:0">Sales by month</div>'+barChart(ks.map(k=>({label:monthLabel(k),val:m[k],color:'var(--accent3)'})),mx)+'<div style="height:18px"></div>';
+}
+
+// MONTHLY SUMMARY
+function reportMonthlySummary(f) {
+  const ranged=f.from||f.to;
+  const docs=DB.invoices.filter(d=>!ranged||inRange(d.date,f.from,f.to));
+  const prods=DB.productions.filter(p=>!ranged||inRange(p.date,f.from,f.to));
+  const M={}, row=k=>M[k]||(M[k]={inv:[0,0],dc:[0,0],receipt:[0,0],po:[0,0],units:0});
+  docs.forEach(d=>{ const k=monthKeyOf(d.date); if(!k||!['invoice','dc','receipt','po'].includes(d.docType)) return; const r=row(k)[d.docType==='invoice'?'inv':d.docType]; r[0]++; r[1]+=d.grandTotal||0; });
+  prods.forEach(p=>{ const k=monthKeyOf(p.date); if(k) row(k).units+=p.qty||0; });
+  const ks=Object.keys(M).sort(), T={inv:[0,0],dc:[0,0],receipt:[0,0],po:[0,0],units:0};
+  ks.forEach(k=>{ ['inv','dc','receipt','po'].forEach(t=>{T[t][0]+=M[k][t][0];T[t][1]+=M[k][t][1];}); T.units+=M[k].units; });
+  const cell=a=>`<td class="mono">${a[0]||'—'}</td><td class="mono">${a[0]?fmt(a[1]):'—'}</td>`;
+  const mx=Math.max(...ks.map(k=>M[k].inv[1]),1), mc=Math.max(...ks.map(k=>M[k].dc[0]),1);
+  return reportHeader('Monthly Summary','Invoices, delivery challans, receipts, purchase orders and production by month')
+  +`<div class="report-kpi-grid">
+    <div class="report-kpi"><div class="report-kpi-label">Invoiced</div><div class="report-kpi-value" style="color:var(--accent3)">${fmt(T.inv[1])}</div><div class="report-kpi-sub">${T.inv[0]} invoices</div></div>
+    <div class="report-kpi"><div class="report-kpi-label">Delivery challans</div><div class="report-kpi-value" style="color:var(--accent)">${T.dc[0]}</div><div class="report-kpi-sub">${T.dc[1]?'Value '+fmt(T.dc[1]):'No rates entered'}</div></div>
+    <div class="report-kpi"><div class="report-kpi-label">Receipts</div><div class="report-kpi-value">${fmt(T.receipt[1])}</div><div class="report-kpi-sub">${T.receipt[0]} receipts</div></div>
+    <div class="report-kpi"><div class="report-kpi-label">Units produced</div><div class="report-kpi-value" style="color:var(--accent2)">${fmtN(T.units)}</div><div class="report-kpi-sub">${prods.length} runs</div></div>
+  </div>
+  <div class="report-wrap">
+    ${ks.length>1?`<div class="section-label" style="margin-top:0">Invoiced by month</div>${barChart(ks.map(k=>({label:monthLabel(k),val:M[k].inv[1],color:'var(--accent3)'})),mx)}
+    <div class="section-label" style="margin-top:18px">Delivery challans by month</div>${barChart(ks.map(k=>({label:monthLabel(k),val:M[k].dc[0],display:M[k].dc[0]+' DCs',color:'var(--accent)'})),mc)}`:''}
+    <div class="section-label" style="margin-top:${ks.length>1?18:0}px">By month</div>
+    <div class="table-wrap"><table><thead><tr><th>Month</th><th>Invoices</th><th>Invoice value</th><th>DCs</th><th>DC value</th><th>Receipts</th><th>Receipt value</th><th>POs</th><th>PO value</th><th>Units produced</th></tr></thead><tbody>
+    ${ks.length===0?'<tr><td colspan="10" style="padding:20px;text-align:center;color:var(--muted)">No data</td></tr>':ks.map(k=>`<tr><td><strong>${monthLabel(k)}</strong></td>${cell(M[k].inv)}${cell(M[k].dc)}${cell(M[k].receipt)}${cell(M[k].po)}<td class="mono">${M[k].units?fmtN(M[k].units):'—'}</td></tr>`).join('')}
+    </tbody>${ks.length?`<tfoot><tr><td>Total</td>${cell(T.inv)}${cell(T.dc)}${cell(T.receipt)}${cell(T.po)}<td class="mono">${fmtN(T.units)}</td></tr></tfoot>`:''}</table></div>
+  </div>`;
+}
+
+// ACTIVITY LOG (replaces the old Logs tab)
+function reportActivityLog(f) {
+  let logs=DB.logs.slice();
+  if(f.from||f.to) logs=logs.filter(l=>inRange(l.date,f.from,f.to));
+  if(f.type) logs=logs.filter(l=>l.type===f.type);
+  const byType={}, users={};
+  logs.forEach(l=>{ const t=l.type||'—'; byType[t]=(byType[t]||0)+1; users[l.user||'—']=1; });
+  const rows=Object.entries(byType).sort((a,b)=>b[1]-a[1]), CAP=2000, shown=logs.slice(0,CAP);
+  return reportHeader('Activity Log','Every change made in the app, newest first')
+  +`<div style="display:flex;justify-content:flex-end;margin:-6px 0 10px"><button class="btn btn-danger" onclick="clearLogs()">Clear all logs</button></div>
+  <div class="report-kpi-grid">
+    <div class="report-kpi"><div class="report-kpi-label">Entries</div><div class="report-kpi-value" style="color:var(--accent3)">${fmtN(logs.length)}</div></div>
+    <div class="report-kpi"><div class="report-kpi-label">Activity types</div><div class="report-kpi-value">${rows.length}</div></div>
+    <div class="report-kpi"><div class="report-kpi-label">Users</div><div class="report-kpi-value">${Object.keys(users).length}</div></div>
+    <div class="report-kpi"><div class="report-kpi-label">Latest entry</div><div class="report-kpi-value" style="font-size:14px">${esc(logs[0]?logs[0].date:'—')}</div></div>
+  </div>
+  <div class="report-wrap">
+    ${rows.length?`<div class="section-label" style="margin-top:0">Entries by type</div>${barChart(rows.map(([label,val])=>({label,val,display:fmtN(val),color:LOG_COLORS[label]||'var(--muted)'})),rows[0][1])}`:''}
+    <div class="section-label" style="margin-top:${rows.length?18:0}px">Log entries</div>
+    <div class="table-wrap"><table><thead><tr><th>#</th><th>Date &amp; time</th><th>Type</th><th>Action</th><th>Details</th><th>User</th></tr></thead><tbody>
+    ${shown.length===0?'<tr><td colspan="6" style="padding:20px;text-align:center;color:var(--muted)">No log entries</td></tr>':shown.map((l,i)=>`<tr><td class="mono" style="color:var(--muted)">${i+1}</td><td class="mono" style="font-size:11px;white-space:nowrap">${esc(l.date)}</td><td><span class="badge badge-blue" style="font-size:10px">${esc(l.type||'—')}</span></td><td>${esc(l.action)}</td><td style="font-size:12px;color:var(--muted)">${esc(l.details)}</td><td style="font-size:12px">${esc(l.user)}</td></tr>`).join('')}
+    </tbody></table></div>
+    ${logs.length>CAP?`<div style="font-size:12px;color:var(--muted);margin-top:8px">Showing the latest ${CAP} of ${fmtN(logs.length)} entries. Narrow the date range to see (and export) older ones.</div>`:''}
   </div>`;
 }
 
@@ -2282,58 +2577,34 @@ function printReport() {
   </div>`);
 }
 
-// Report CSV export
-function exportReportCSV() {
-  let csv='Report: '+currentReport+'\nGenerated: '+new Date().toLocaleString('en-IN')+'\n\n';
-  switch(currentReport) {
-    case 'stock-summary':
-      csv+='RAW MATERIALS\nMaterial,Size,Qty,Rate,Value\n'+DB.rawMaterials.map(r=>[r.material,r.sizeInch||'',r.qty,r.rate,r.qty*r.rate].join(',')).join('\n');
-      csv+='\n\nFINISHED STOCK\nMFR,Carton,Qty,Rate,Value\n'+DB.finishedStock.map(r=>[r.mfr,r.carton,r.qty,r.rate,r.qty*r.rate].join(',')).join('\n');
-      break;
-    case 'production-summary':
-      csv+='Production,MFR,Product,Machines,Die,Qty,Rate,Value,Date\n'+DB.productions.map(p=>[p.itemName,p.mfr,p.name,p.machineNames,p.dieName,p.qty,p.rate,(p.qty||0)*(p.rate||0),p.date].join(',')).join('\n');
-      break;
-    case 'sales-summary':
-      csv+='Invoice No.,Party,Date,GST Type,Sub Total,CGST,SGST,IGST,Grand Total\n'+DB.invoices.filter(d=>d.docType==='invoice').map(d=>[d.ref,d.party,d.date,d.gstType,d.subTotal,d.cgst||0,d.sgst||0,d.igst||0,d.grandTotal].join(',')).join('\n');
-      break;
-    case 'die-register':
-      csv+='Die Name,MFR,Qty,Amount\n'+DB.dieStock.map(r=>[r.name,r.mfr,r.qty,r.amount].join(',')).join('\n');
-      break;
-    case 'documents-report': {
-      csv+='Type,Ref No.,Party,Date,Product,Qty,Rate,GST Type,Grand Total\n';
-      DB.invoices.forEach(d=>{
-        const lines=(d.lines&&d.lines.length)?d.lines:[{desc:'—',qty:'',rate:''}];
-        lines.forEach((l,li)=>{
-          csv+=[d.docType,d.ref,partyNameOnly(d.party),d.date,'"'+String(l.desc||'—').replace(/"/g,'""')+'"',l.qty||'',l.rate||'',d.gstType||'',li===0?(d.grandTotal||0):''].join(',')+'\n';
-        });
-      });
-      break;
-    }
-    default:
-      csv+='No CSV export available for this report type.\nUse the main CSV export (⬇ CSV) from the top navigation instead.';
-  }
-  const blob=new Blob([csv],{type:'text/csv'});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');a.href=url;a.download=currentReport+'_report.csv';a.click();
-  URL.revokeObjectURL(url);
-  toast('Exported!');
+// ---- Report export (Excel): works for every report, including the Activity Log ----
+function reportFileName(ext){ return currentReport+'_'+new Date().toISOString().slice(0,10)+'.'+ext; }
+function reportMeta(){ return {title:document.querySelector('#report-output .rpt-title')?.textContent||currentReport, filters:rptFilterText()}; }
+function reportKpis(){ return [...document.querySelectorAll('#report-output .report-kpi')].map(k=>[k.querySelector('.report-kpi-label')?.textContent.trim()||'',k.querySelector('.report-kpi-value')?.textContent.trim()||'']); }
+// Only rows currently visible (respects the row search box)
+function tableMatrix(t){ return [...t.rows].filter(r=>r.style.display!=='none').map(r=>[...r.cells].map(c=>c.textContent.replace(/\s+/g,' ').trim())); }
+function tableTitle(t,i){
+  const el=t.closest('.table-wrap')||t; let p=el.previousElementSibling;
+  while(p){ if(p.classList.contains('section-label')) return p.textContent.trim(); const tag=p.querySelector&&p.querySelector('.mfr-tag'); if(tag) return tag.textContent.trim(); p=p.previousElementSibling; }
+  return 'Table '+(i+1);
 }
-
-// Report Excel export (any report — builds one sheet per table currently shown)
+function excelVal(s){ const t=String(s); if(/^₹\s?-?[\d,]+(\.\d+)?$/.test(t)||/^-?\d{1,3}(,\d{2,3})+(\.\d+)?$/.test(t)||/^-?(0|[1-9]\d*)(\.\d+)?$/.test(t)) return parseFloat(t.replace(/[₹,\s]/g,'')); return s; }
 function exportReportExcel() {
   if(typeof XLSX==='undefined'){ toast('Excel library failed to load — check your internet connection','error'); return; }
-  const out=document.getElementById('report-output');
-  if(!out){ toast('Generate a report first','error'); return; }
-  const tables=out.querySelectorAll('table');
-  if(!tables.length){ toast('No data to export','error'); return; }
-  const wb=XLSX.utils.book_new();
-  tables.forEach((tbl,i)=>{
-    const ws=XLSX.utils.table_to_sheet(tbl);
-    let name=(out.querySelectorAll('.section-label')[i]?.textContent||('Sheet'+(i+1))).slice(0,31).replace(/[\\\/\?\*\[\]:]/g,'');
-    if(!name) name='Sheet'+(i+1);
-    XLSX.utils.book_append_sheet(wb,ws,name);
+  const tables=[...document.querySelectorAll('#report-output table')];
+  if(!tables.length){ toast('Generate a report first','error'); return; }
+  const wb=XLSX.utils.book_new(), m=reportMeta(), kp=reportKpis(), sum=[[m.title],['Generated',new Date().toLocaleString('en-IN')]];
+  if(m.filters) sum.push(['Filters',m.filters]);
+  if(kp.length){ sum.push([]); kp.forEach(r=>sum.push(r)); }
+  const ws0=XLSX.utils.aoa_to_sheet(sum); ws0['!cols']=[{wch:28},{wch:42}]; XLSX.utils.book_append_sheet(wb,ws0,'Summary');
+  const used={Summary:1};
+  tables.forEach((t,i)=>{
+    const rows=tableMatrix(t).map((r,ri)=>ri===0?r:r.map(excelVal)); if(!rows.length) return;
+    const ws=XLSX.utils.aoa_to_sheet(rows); ws['!cols']=rows[0].map((_,c)=>({wch:Math.min(50,Math.max(10,...rows.map(r=>String(r[c]==null?'':r[c]).length)))}));
+    const base=(tableTitle(t,i).replace(/[\\\/\?\*\[\]:]/g,'').slice(0,26)||('Sheet'+(i+1))); let n=base,k=2; while(used[n]) n=base+' '+(k++); used[n]=1;
+    XLSX.utils.book_append_sheet(wb,ws,n);
   });
-  XLSX.writeFile(wb,currentReport+'_report.xlsx');
+  XLSX.writeFile(wb,reportFileName('xlsx'));
   toast('Exported!');
 }
 
@@ -2342,27 +2613,31 @@ function renderLogs() {
   const el=document.getElementById('logs-list');
   if(DB.logs.length===0){el.innerHTML='<div class="empty"><div class="empty-icon">📄</div><p>No logs yet</p></div>';return;}
   const colors={'PRODUCTION':'var(--accent3)','RAW MATERIAL':'var(--accent2)','FINISHED STOCK':'var(--accent)','MACHINE':'var(--accent3)','DIE STOCK':'var(--accent)','DOCUMENT':'var(--accent3)','EDIT':'var(--muted)','PARTY':'var(--accent2)'};
-  el.innerHTML=DB.logs.map(l=>`<div class="log-item"><div class="log-type" style="background:${colors[l.type]||'var(--muted)'}"></div><div class="log-time">${l.time||l.date||''}</div><div class="log-msg">${l.action||l.msg||''}${l.details?`<span style="color:var(--muted);font-size:11px"> — ${l.details}</span>`:''}</div></div>`).join('');
+  el.innerHTML=DB.logs.map(l=>`<div class="log-item"><div class="log-type" style="background:${colors[l.type]||'var(--muted)'}"></div><div class="log-time">${l.time||l.date||''}</div><div class="log-msg">${esc(l.action||l.msg||'')}${l.details?`<span style="color:var(--muted);font-size:11px"> — ${esc(l.details)}</span>`:''}</div></div>`).join('');
 }
 async function clearLogs() { if(!confirm('Clear all logs?')) return; showLoading('Clearing…'); const ok=await writeToSheet({action:'clearLogs'}); if(ok) toast('Logs cleared'); }
 
-// ============================================================ CSV EXPORT
-function exportToCSV() {
+// ============================================================ EXCEL EXPORT (whole database)
+function exportToExcel() {
+  if(typeof XLSX==='undefined'){ toast('Excel library failed to load — check your internet connection','error'); return; }
   const sections=[
-    {title:'MACHINES',headers:['Type','Name','Purpose'],rows:DB.machines.map(r=>[r.type,r.name,r.purpose])},
-    {title:'RAW MATERIALS',headers:['Material','Size Inch','Size CM','Qty','Rate','Amount'],rows:DB.rawMaterials.map(r=>[r.material,r.sizeInch,r.sizeCm,r.qty,r.rate,r.qty*r.rate])},
-    {title:'FINISHED STOCK',headers:['MFR','Carton','Qty','Rate','Value'],rows:DB.finishedStock.map(r=>[r.mfr,r.carton,r.qty,r.rate,r.qty*r.rate])},
-    {title:'DIE STOCK',headers:['Die Name','MFR','Qty','Amount'],rows:DB.dieStock.map(r=>[r.name,r.mfr,r.qty,r.amount])},
-    {title:'PARTIES',headers:['Type','Name','Contact','Phone','Email','GSTIN','State'],rows:DB.parties.map(r=>[r.partyType,r.name,r.contactPerson,r.phone,r.email,r.gstin,r.state])},
-    {title:'PRODUCTIONS',headers:['Item','Machines','Die','MFR','Product','Qty','Rate','Date'],rows:DB.productions.map(r=>[r.itemName,r.machineNames||'',r.dieName||'',r.mfr,r.name,r.qty,r.rate,r.date])},
-    {title:'DOCUMENTS',headers:['Type','Ref','Party','Date','GST Type','GST%','Total'],rows:DB.invoices.map(r=>[r.docType,r.ref,r.party,r.date,r.gstType||'',r.gstPct,r.grandTotal])},
+    {title:'Machines',headers:['Type','Name','Purpose'],rows:DB.machines.map(r=>[r.type,r.name,r.purpose])},
+    {title:'Raw Materials',headers:['Material','Size Inch','Size CM','Qty','Rate','Amount'],rows:DB.rawMaterials.map(r=>[r.material,r.sizeInch,r.sizeCm,r.qty,r.rate,r.qty*r.rate])},
+    {title:'Finished Stock',headers:['MFR','Carton','Qty','Rate','Value'],rows:DB.finishedStock.map(r=>[r.mfr,r.carton,r.qty,r.rate,r.qty*r.rate])},
+    {title:'Die Stock',headers:['Die Name','MFR','Qty','Amount'],rows:DB.dieStock.map(r=>[r.name,r.mfr,r.qty,r.amount])},
+    {title:'Parties',headers:['Type','Name','Contact','Phone','Email','GSTIN','State'],rows:DB.parties.map(r=>[r.partyType,r.name,r.contactPerson,r.phone,r.email,r.gstin,r.state])},
+    {title:'Productions',headers:['Item','Machines','Die','MFR','Product','Qty','Rate','Date'],rows:DB.productions.map(r=>[r.itemName,r.machineNames||'',r.dieName||'',r.mfr,r.name,r.qty,r.rate,r.date])},
+    {title:'Documents',headers:['Type','Ref','Party','Date','GST Type','GST%','Total'],rows:DB.invoices.map(r=>[r.docType,r.ref,r.party,r.date,r.gstType||'',r.gstPct,r.grandTotal])},
   ];
-  let csv='';
-  for(const s of sections){csv+=`\n${s.title}\n`;csv+=s.headers.join(',')+'\n';csv+=s.rows.map(r=>r.map(c=>`"${String(c||'').replace(/"/g,'""')}"`).join(',')).join('\n');csv+='\n';}
-  const blob=new Blob([csv],{type:'text/csv'});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');a.href=url;a.download='prints_db_export.csv';a.click();
-  URL.revokeObjectURL(url);
+  const wb=XLSX.utils.book_new();
+  sections.forEach(s=>{
+    const data=[s.headers,...s.rows.map(r=>r.map(c=>c==null?'':c))];
+    const ws=XLSX.utils.aoa_to_sheet(data);
+    ws['!cols']=s.headers.map((_,c)=>({wch:Math.min(50,Math.max(10,...data.map(r=>String(r[c]==null?'':r[c]).length)))}));
+    ws['!freeze']={xSplit:0,ySplit:1};
+    XLSX.utils.book_append_sheet(wb,ws,s.title);
+  });
+  XLSX.writeFile(wb,'prints_db_export_'+new Date().toISOString().slice(0,10)+'.xlsx');
   toast('Exported!');
 }
 
