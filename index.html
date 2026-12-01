@@ -441,6 +441,12 @@
   #report-output tfoot td{position:sticky;bottom:0;z-index:1}
   @media(max-width:720px){.table-wrap{max-height:calc(100vh - 120px)}}
   @media print{.table-wrap{max-height:none!important;overflow:visible!important}.table-wrap thead th{position:static}#report-output tfoot td{position:static}}
+  /* ===== logout button ===== */
+  .nav-sep{width:1px;height:22px;background:var(--border);margin:0 6px;flex-shrink:0}
+  .logout-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:6px;border:1px solid rgba(214,58,58,.45);background:rgba(214,58,58,.07);color:var(--danger);font:600 12px 'DM Sans',sans-serif;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+  .logout-btn:hover{background:var(--danger);border-color:var(--danger);color:#fff}
+  .logout-btn:focus-visible{outline:2px solid var(--danger);outline-offset:2px}
+  @media(max-width:720px){.logout-btn span{display:none}.logout-btn{padding:6px 9px}.nav-sep{margin:0 2px}}
 </style>
 </head>
 <body>
@@ -483,13 +489,14 @@
     <button class="nav-tab" onclick="showPanel('reports')">📊 Reports</button>
   </div>
   <div class="nav-right">
-    <button class="sync-btn" style="background:var(--card);color:var(--danger);border:1px solid var(--danger);" onclick="doLogout()">⏻ Logout</button>
     <div class="conn-status" id="conn-status">
       <div class="conn-dot" id="conn-dot"></div>
       <span id="conn-text">Connecting…</span>
     </div>
     <button class="sync-btn" onclick="syncAll()">⟳ Sync</button>
     <button class="sync-btn" style="background:var(--card);color:var(--text);border:1px solid var(--border);" onclick="exportToExcel()">⬇ Excel</button>
+    <span class="nav-sep" aria-hidden="true"></span>
+    <button class="logout-btn" onclick="doLogout()" title="Log out and lock the app" aria-label="Log out"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg><span>Log out</span></button>
   </div>
 </nav>
 
