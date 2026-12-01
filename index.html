@@ -442,6 +442,8 @@
   @media(max-width:720px){.table-wrap{max-height:calc(100vh - 120px)}}
   @media print{.table-wrap{max-height:none!important;overflow:visible!important}.table-wrap thead th{position:static}#report-output tfoot td{position:static}}
   /* ===== logout button ===== */
+  .nav-user{font-size:12px;font-weight:600;color:var(--muted);max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 4px}
+  @media(max-width:1000px){.nav-user{display:none}}
   .nav-sep{width:1px;height:22px;background:var(--border);margin:0 6px;flex-shrink:0}
   .logout-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:6px;border:1px solid rgba(214,58,58,.45);background:rgba(214,58,58,.07);color:var(--danger);font:600 12px 'DM Sans',sans-serif;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
   .logout-btn:hover{background:var(--danger);border-color:var(--danger);color:#fff}
@@ -457,12 +459,16 @@
       <img src="https://pristineprints.in/images/ppb.png" alt="Pristine Prints" onerror="this.style.display='none'">
     </div>
     <div class="login-title">PRINTS — Stock Manager</div>
-    <div class="login-sub">Enter password to continue</div>
+    <div class="login-sub">Sign in to continue</div>
+    <div class="login-field">
+      <label>Username</label>
+      <input type="text" id="login-user" placeholder="username" autocomplete="username" autocapitalize="none" spellcheck="false" onkeydown="if(event.key==='Enter')document.getElementById('login-pw').focus()">
+    </div>
     <div class="login-field">
       <label>Password</label>
-      <input type="password" id="login-pw" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
+      <input type="password" id="login-pw" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
     </div>
-    <button class="login-btn" onclick="doLogin()">Unlock</button>
+    <button class="login-btn" onclick="doLogin()">Sign in</button>
     <div class="login-error" id="login-err"></div>
   </div>
 </div>
@@ -496,6 +502,7 @@
     <button class="sync-btn" onclick="syncAll()">⟳ Sync</button>
     <button class="sync-btn" style="background:var(--card);color:var(--text);border:1px solid var(--border);" onclick="exportToExcel()">⬇ Excel</button>
     <span class="nav-sep" aria-hidden="true"></span>
+    <span class="nav-user" id="nav-user" hidden></span>
     <button class="logout-btn" onclick="doLogout()" title="Log out and lock the app" aria-label="Log out"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg><span>Log out</span></button>
   </div>
 </nav>
@@ -988,17 +995,12 @@ const MAX_DC_IMAGES = 6;
 async function gasRequest(payload) {
   try {
     setConnStatus('syncing','Syncing…');
-    const url = new URL(GAS_URL);
-    if (payload.action === 'getAll') {
-      url.searchParams.set('action','getAll');
-      const resp = await fetch(url.toString(),{method:'GET',redirect:'follow'});
-      const data = await resp.json();
-      setConnStatus('online','Connected');
-      return data;
-    }
-    const resp = await fetch(url.toString(),{method:'POST',redirect:'follow',headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload)});
+    // The password lives in the Google Sheet (SETTINGS tab); the server checks it on every request.
+    const body={...payload}; if(body.pw===undefined){ body.pw=sessionStorage.getItem('prints_pw')||''; body.username=sessionStorage.getItem('prints_user')||''; }
+    const resp = await fetch(GAS_URL,{method:'POST',redirect:'follow',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)});
     const data = await resp.json();
     setConnStatus('online','Connected');
+    if (data && data.error==='Unauthorized' && payload.action!=='login' && window.lockApp) window.lockApp('Session expired or your login changed. Please sign in again.');
     return data;
   } catch(err) {
     console.error('GAS error:',err);
@@ -2650,42 +2652,67 @@ function exportToExcel() {
 
 // ============================================================ BOOT
 document.getElementById('dash-date').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-syncAll();
+if(sessionStorage.getItem('prints_pw') && sessionStorage.getItem('prints_user')) syncAll();
 
 // ===== LOGIN =====
 (function(){
-  const PW = 'prints@2026';
-  const SK = 'prints_auth';
-  function doLogin() {
-    const val = document.getElementById('login-pw').value;
-    if(val === PW) {
-      sessionStorage.setItem(SK, '1');
-      document.getElementById('login-overlay').classList.add('hidden');
-    } else {
-      const box = document.getElementById('login-box');
-      const err = document.getElementById('login-err');
-      err.textContent = 'Incorrect password. Try again.';
-      box.classList.remove('login-shake');
-      void box.offsetWidth;
-      box.classList.add('login-shake');
-      document.getElementById('login-pw').value = '';
-      document.getElementById('login-pw').focus();
-    }
+  const SK = 'prints_auth', PK = 'prints_pw', UK = 'prints_user', NK = 'prints_name', LK = 'prints_last_user';
+  let busy = false;
+  const $i = id => document.getElementById(id);
+  function showErr(msg, shake) {
+    $i('login-err').textContent = msg;
+    if (shake) { const box = $i('login-box'); box.classList.remove('login-shake'); void box.offsetWidth; box.classList.add('login-shake'); }
+  }
+  function showUser() {
+    const el = $i('nav-user'); if (!el) return;
+    const n = sessionStorage.getItem(NK) || sessionStorage.getItem(UK) || '';
+    el.textContent = n; el.title = 'Signed in as ' + (sessionStorage.getItem(UK) || ''); el.hidden = !n;
+  }
+  // Users and passwords live in the Google Sheet (USERS tab) and are checked by the script — not in this page.
+  async function doLogin() {
+    if (busy) return;
+    const uEl = $i('login-user'), pwEl = $i('login-pw'), btn = document.querySelector('#login-box .login-btn');
+    const username = uEl.value.trim(), val = pwEl.value;
+    if (!username) { showErr('Enter your username.', true); uEl.focus(); return; }
+    if (!val) { showErr('Enter your password.', true); pwEl.focus(); return; }
+    busy = true; btn.disabled = true; const label = btn.textContent; btn.textContent = 'Checking…'; showErr('');
+    try {
+      const r = await gasRequest({ action: 'login', username, pw: val });
+      if (r && r.success) {
+        sessionStorage.setItem(SK, '1'); sessionStorage.setItem(PK, val);
+        sessionStorage.setItem(UK, r.username || username); sessionStorage.setItem(NK, r.name || r.username || username);
+        try { localStorage.setItem(LK, r.username || username); } catch (e) {}
+        $i('login-overlay').classList.add('hidden');
+        pwEl.value = ''; showUser();
+        syncAll();
+      } else if (r && /Unknown action/i.test(r.error || '')) {
+        showErr('The Google Script has not been updated yet — paste the new Code.gs and redeploy.');
+      } else {
+        showErr('Incorrect username or password.', true); pwEl.value = ''; pwEl.focus();
+      }
+    } catch (e) {
+      showErr('Cannot reach the server. Check your internet connection.');
+    } finally { busy = false; btn.disabled = false; btn.textContent = label; }
   }
   window.doLogin = doLogin;
+  function lock(msg) {
+    [SK, PK, UK, NK].forEach(k => sessionStorage.removeItem(k));
+    $i('login-pw').value = ''; showErr(msg || ''); showUser();
+    let last = ''; try { last = localStorage.getItem(LK) || ''; } catch (e) {}
+    $i('login-user').value = last;
+    $i('login-overlay').classList.remove('hidden');
+    (last ? $i('login-pw') : $i('login-user')).focus();
+  }
+  window.lockApp = lock;
   function doLogout() {
-    if(!confirm('Logout and lock the app?')) return;
-    sessionStorage.removeItem(SK);
-    document.getElementById('login-pw').value = '';
-    document.getElementById('login-err').textContent = '';
-    document.getElementById('login-overlay').classList.remove('hidden');
-    document.getElementById('login-pw').focus();
+    if (!confirm('Log out and lock the app?')) return;
+    lock('');
   }
   window.doLogout = doLogout;
-  if(sessionStorage.getItem(SK) === '1') {
-    document.getElementById('login-overlay').classList.add('hidden');
+  if(sessionStorage.getItem(SK) === '1' && sessionStorage.getItem(PK) && sessionStorage.getItem(UK)) {
+    document.getElementById('login-overlay').classList.add('hidden'); showUser();
   } else {
-    setTimeout(()=>{ const el=document.getElementById('login-pw'); if(el)el.focus(); }, 350);
+    setTimeout(()=>{ let last=''; try{ last=localStorage.getItem(LK)||''; }catch(e){} const u=$i('login-user'); if(u) u.value=last; const el=last?$i('login-pw'):u; if(el) el.focus(); }, 350);
   }
 })();
 
