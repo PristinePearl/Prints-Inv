@@ -489,6 +489,7 @@
     <button class="nav-tab" onclick="showPanel('rawmat')">Raw Materials</button>
     <button class="nav-tab" onclick="showPanel('finished')">Finished Stock</button>
     <button class="nav-tab" onclick="showPanel('dies')">Die Stock</button>
+    <button class="nav-tab" onclick="showPanel('cartons')">🗂️ Carton Master</button>
     <button class="nav-tab" onclick="showPanel('produce')">Production</button>
     <button class="nav-tab" onclick="showPanel('parties')">👥 Parties</button>
     <button class="nav-tab" onclick="showPanel('documents')">📄 Documents</button>
@@ -604,6 +605,24 @@
     <table><thead><tr><th>#</th><th>Die Name</th><th>MFR</th><th>Qty</th><th>Amount (₹)</th><th>Actions</th></tr></thead>
     <tbody id="die-tbody"></tbody></table>
   </div>
+</div>
+
+<!-- CARTON MASTER -->
+<div id="panel-cartons" class="panel">
+  <div class="sec-head">
+    <div class="sec-title">Carton Master <small id="cm-count"></small></div>
+    <div class="toolbar">
+      <input class="search-input" type="text" placeholder="Search manufacturer / carton / entity..." oninput="renderCartons(this.value)">
+      <select id="cm-mfr-filter" onchange="renderCartons()"><option value="">All Manufacturers</option></select>
+      <button class="btn btn-ghost" onclick="openModal('modal-carton-import')">⬆ Bulk Import</button>
+      <button class="btn btn-primary" onclick="openModal('modal-carton')">+ Add Carton</button>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table><thead><tr><th>#</th><th>Manufacturer</th><th>Carton Name</th><th>DC / PO</th><th>Invoice</th><th>Payment</th><th>Actions</th></tr></thead>
+    <tbody id="cm-tbody"></tbody></table>
+  </div>
+  <datalist id="cm-dl-mfr"></datalist><datalist id="cm-dl-dcpo"></datalist><datalist id="cm-dl-inv"></datalist><datalist id="cm-dl-pay"></datalist>
 </div>
 
 <!-- PRODUCTION -->
@@ -899,6 +918,41 @@
   </div>
 </div>
 
+<!-- Carton Master Modal -->
+<div class="modal-overlay" id="modal-carton">
+  <div class="modal">
+    <button class="close-btn" onclick="closeModal('modal-carton')">✕</button>
+    <div class="modal-title" id="carton-modal-title">Add Carton</div>
+    <div class="form-grid">
+      <input type="hidden" id="cm-edit-id">
+      <div class="field"><label>Manufacturer <span style="color:var(--accent)">*</span></label><input id="cm-mfr" list="cm-dl-mfr" placeholder="e.g. Revive"></div>
+      <div class="field"><label>Carton Name <span style="color:var(--accent)">*</span></label><input id="cm-carton" placeholder="e.g. FEXOPRL SUSPENSION"></div>
+      <div class="field"><label>DC / PO</label><input id="cm-dcpo" list="cm-dl-dcpo" placeholder="e.g. PRISTINE"></div>
+      <div class="field"><label>Invoice</label><input id="cm-invoice" list="cm-dl-inv" placeholder="e.g. PRISTINE"></div>
+      <div class="field span2"><label>Payment</label><input id="cm-payment" list="cm-dl-pay" placeholder="e.g. BIODEAL"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modal-carton')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveCarton()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Carton Master Bulk Import Modal -->
+<div class="modal-overlay" id="modal-carton-import">
+  <div class="modal">
+    <button class="close-btn" onclick="closeModal('modal-carton-import')">✕</button>
+    <div class="modal-title">Bulk Import Cartons</div>
+    <p style="color:var(--muted);font-size:13px;margin-bottom:12px;">Copy rows from Excel / Google Sheets and paste below. Columns in order: <strong>Manufacturer | Carton Name | DC / PO | Invoice | Payment</strong>. A header row is skipped automatically. Existing Manufacturer + Carton combinations are updated, new ones are added.</p>
+    <div class="field"><textarea id="cm-import-text" style="height:200px;font-family:'DM Mono',monospace;font-size:12px;white-space:pre" placeholder="Revive&#9;FEXOPRL SUSPENSION&#9;PRISTINE&#9;PRISTINE&#9;BIODEAL" oninput="cmImportPreview()"></textarea></div>
+    <div id="cm-import-info" style="font-size:12px;color:var(--muted);margin-top:8px;"></div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modal-carton-import')">Cancel</button>
+      <button class="btn btn-primary" onclick="importCartons()">Import</button>
+    </div>
+  </div>
+</div>
+
 <!-- Party Modal -->
 <div class="modal-overlay" id="modal-party">
   <div class="modal">
@@ -981,7 +1035,7 @@ const COMPANY = {
   }
 };
 
-let DB = { machines:[], rawMaterials:[], finishedStock:[], dieStock:[], productions:[], logs:[], invoices:[], parties:[] };
+let DB = { machines:[], rawMaterials:[], finishedStock:[], dieStock:[], cartonMaster:[], productions:[], logs:[], invoices:[], parties:[] };
 let currentDocType = 'invoice';
 let docLineItems = [];
 let currentDocData = null;
@@ -1018,6 +1072,7 @@ async function syncAll(silent=false) {
       DB.rawMaterials  = data.rawMaterials  || [];
       DB.finishedStock = data.finishedStock || [];
       DB.dieStock      = data.dieStock      || [];
+      DB.cartonMaster  = data.cartonMaster  || [];
       DB.productions   = data.productions   || [];
       DB.logs          = data.logs          || [];
       DB.invoices      = data.invoices      || [];
@@ -1069,7 +1124,7 @@ function fmtShort(n){ n=+n||0; if(n>=1e7) return '₹'+(n/1e7).toFixed(2)+' Cr';
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') document.querySelectorAll('.modal-overlay.open').forEach(o=>closeModal(o.id)); });
 
 // ============================================================ PANELS
-const PANELS=['dashboard','machine','rawmat','finished','dies','produce','parties','documents','reports'];
+const PANELS=['dashboard','machine','rawmat','finished','dies','cartons','produce','parties','documents','reports'];
 function showPanel(id) {
   document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
@@ -1086,6 +1141,7 @@ function renderPanel(id) {
   if(id==='rawmat') renderRM();
   if(id==='finished') renderFS();
   if(id==='dies') renderDies();
+  if(id==='cartons') renderCartons();
   if(id==='produce') renderProdForm();
   if(id==='parties') renderParties();
   if(id==='documents') renderDocPanel();
@@ -1104,7 +1160,7 @@ function openModal(id) {
   document.getElementById(id).classList.add('open');
   if(id==='modal-po-to-receipt') populatePOList();
 }
-const MODAL_TITLES={'modal-machine':['machine-modal-title','Add Machine'],'modal-rawmat':['rawmat-modal-title','Add Raw Material'],'modal-finished':['finished-modal-title','Add Finished Stock'],'modal-die':['die-modal-title','Add Die'],'modal-party':['party-modal-title','Add Party']};
+const MODAL_TITLES={'modal-machine':['machine-modal-title','Add Machine'],'modal-rawmat':['rawmat-modal-title','Add Raw Material'],'modal-finished':['finished-modal-title','Add Finished Stock'],'modal-die':['die-modal-title','Add Die'],'modal-party':['party-modal-title','Add Party'],'modal-carton':['carton-modal-title','Add Carton']};
 // Also resets the hidden edit-id + title, so "Add" after "Edit" can no longer overwrite the last edited row.
 function closeModal(id) { const m=document.getElementById(id); m.classList.remove('open'); m.querySelectorAll('input,select,textarea').forEach(el=>{ if(el.tagName==='SELECT') el.selectedIndex=0; else el.value=''; }); const t=MODAL_TITLES[id]; if(t) document.getElementById(t[0]).textContent=t[1]; }
 document.querySelectorAll('.modal-overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)closeModal(o.id);}));
@@ -1173,6 +1229,7 @@ function renderDash() {
     {l:'Raw materials',v:DB.rawMaterials.length,s:fmtShort(rmVal),p:'rawmat',t:'var(--accent2)'},
     {l:'Finished stock',v:DB.finishedStock.length,s:fmtShort(fsVal),p:'finished',t:'var(--accent3)'},
     {l:'Dies',v:DB.dieStock.length,s:fmtShort(dieVal),p:'dies',t:'#e8a317'},
+    {l:'Carton master',v:DB.cartonMaster.length,s:'cartons mapped',p:'cartons',t:'var(--brand)'},
     {l:'Production runs',v:DB.productions.length,s:'recorded',p:'produce',t:'#8e5bb5'},
     {l:'Parties',v:DB.parties.length,s:'customers & vendors',p:'parties',t:'var(--accent2)'},
     {l:'Documents',v:DB.invoices.length,s:'invoices, DCs, receipts, POs',p:'documents',t:'var(--accent3)'},
@@ -1281,6 +1338,64 @@ function saveDie() {
 }
 function editDie(id) { const r=DB.dieStock.find(x=>x.id==id); if(!r) return; document.getElementById('die-modal-title').textContent='Edit Die'; document.getElementById('die-edit-id').value=id; document.getElementById('die-name').value=r.name; document.getElementById('die-mfr').value=r.mfr; document.getElementById('die-qty').value=r.qty; document.getElementById('die-amount').value=r.amount||0; openModal('modal-die'); }
 function deleteDie(id) { const r=DB.dieStock.find(x=>x.id==id); if(!r||!confirm('Delete die: '+r.name+'?')) return; showLoading('Deleting…'); writeToSheet({action:'deleteDie',id}).then(ok=>{if(ok)toast('Deleted');}); }
+
+// ============================================================ CARTON MASTER
+function cmKey(m,c){ return String(m||'').trim().toLowerCase()+'||'+String(c||'').trim().toLowerCase(); }
+function renderCartons(filter='') {
+  filter=filter||sv('cartons');
+  const uniq=f=>[...new Set(DB.cartonMaster.map(r=>r[f]).filter(Boolean))].sort();
+  const mfrs=uniq('mfr');
+  const sel=$('cm-mfr-filter'), cur=sel.value;
+  sel.innerHTML='<option value="">All Manufacturers</option>'+mfrs.map(m=>`<option value="${esc(m)}" ${m===cur?'selected':''}>${esc(m)}</option>`).join('');
+  const dl=(id,f)=>{ $(id).innerHTML=uniq(f).map(v=>`<option value="${esc(v)}">`).join(''); };
+  dl('cm-dl-mfr','mfr'); dl('cm-dl-dcpo','dcpo'); dl('cm-dl-inv','invoice'); dl('cm-dl-pay','payment');
+  let rows=DB.cartonMaster;
+  if(sel.value) rows=rows.filter(r=>r.mfr===sel.value);
+  if(filter) rows=rows.filter(r=>[r.mfr,r.carton,r.dcpo,r.invoice,r.payment].join(' ').toLowerCase().includes(filter.toLowerCase()));
+  $('cm-count').textContent=rows.length+' cartons';
+  const tag=v=>v?`<span class="mfr-tag">${esc(v)}</span>`:'<span style="color:var(--muted)">—</span>';
+  $('cm-tbody').innerHTML=rows.length===0?`<tr><td colspan="7" style="padding:40px;text-align:center;color:var(--muted)">No cartons in master yet.</td></tr>`:rows.map((r,i)=>`<tr><td class="mono" style="color:var(--muted)">${i+1}</td><td><strong>${esc(r.mfr)}</strong></td><td>${esc(r.carton)}</td><td>${tag(r.dcpo)}</td><td>${tag(r.invoice)}</td><td>${tag(r.payment)}</td><td><div class="action-cell"><button class="icon-btn" onclick="editCarton(${r.id})">✏ Edit</button><button class="icon-btn del" onclick="deleteCarton(${r.id})">✕</button></div></td></tr>`).join('');
+}
+function saveCarton() {
+  const g=id=>$(id).value.trim();
+  const mfr=g('cm-mfr'), carton=g('cm-carton');
+  if(!mfr||!carton){toast('Manufacturer and carton name required','error');return;}
+  const editId=parseInt($('cm-edit-id').value)||0;
+  if(DB.cartonMaster.some(r=>r.id!=editId&&cmKey(r.mfr,r.carton)===cmKey(mfr,carton))){toast('This manufacturer + carton already exists','error');return;}
+  showLoading(editId?'Updating…':'Saving…');
+  writeToSheet({action:editId?'updateCartonMaster':'addCartonMaster',id:editId,mfr,carton,dcpo:g('cm-dcpo'),invoice:g('cm-invoice'),payment:g('cm-payment')}).then(ok=>{if(ok){closeModal('modal-carton');toast(editId?'Updated!':'Added!');}});
+}
+function editCarton(id) {
+  const r=DB.cartonMaster.find(x=>x.id==id); if(!r) return;
+  $('carton-modal-title').textContent='Edit Carton';
+  $('cm-edit-id').value=id; $('cm-mfr').value=r.mfr||''; $('cm-carton').value=r.carton||''; $('cm-dcpo').value=r.dcpo||''; $('cm-invoice').value=r.invoice||''; $('cm-payment').value=r.payment||'';
+  openModal('modal-carton');
+}
+function deleteCarton(id) { const r=DB.cartonMaster.find(x=>x.id==id); if(!r||!confirm('Delete carton: '+r.carton+' ('+r.mfr+')?')) return; showLoading('Deleting…'); writeToSheet({action:'deleteCartonMaster',id}).then(ok=>{if(ok)toast('Deleted');}); }
+function cmParseImport() {
+  const lines=($('cm-import-text').value||'').split(/\r?\n/).filter(l=>l.trim());
+  const rows=[];
+  lines.forEach((l,i)=>{
+    const c=l.split('\t').map(x=>x.trim());
+    if(i===0&&/manufacturer/i.test(c[0])) return;
+    if(!c[0]||!c[1]) return;
+    rows.push({mfr:c[0],carton:c[1],dcpo:c[2]||'',invoice:c[3]||'',payment:c[4]||''});
+  });
+  return {rows,total:lines.length};
+}
+function cmImportPreview() {
+  const {rows}=cmParseImport();
+  const existing=new Set(DB.cartonMaster.map(r=>cmKey(r.mfr,r.carton)));
+  const upd=rows.filter(r=>existing.has(cmKey(r.mfr,r.carton))).length;
+  $('cm-import-info').textContent=rows.length?`${rows.length} valid rows — ${rows.length-upd} new, ${upd} will update existing.`:'';
+}
+async function importCartons() {
+  const {rows}=cmParseImport();
+  if(!rows.length){toast('Nothing to import — paste tab-separated rows','error');return;}
+  showLoading('Importing '+rows.length+' cartons…');
+  const ok=await writeToSheet({action:'importCartonMaster',rows});
+  if(ok){closeModal('modal-carton-import');toast('Imported '+rows.length+' rows ✓');}
+}
 
 // ============================================================ PARTIES
 function renderParties(filter='') {
@@ -2634,6 +2749,7 @@ function exportToExcel() {
     {title:'Raw Materials',headers:['Material','Size Inch','Size CM','Qty','Rate','Amount'],rows:DB.rawMaterials.map(r=>[r.material,r.sizeInch,r.sizeCm,r.qty,r.rate,r.qty*r.rate])},
     {title:'Finished Stock',headers:['MFR','Carton','Qty','Rate','Value'],rows:DB.finishedStock.map(r=>[r.mfr,r.carton,r.qty,r.rate,r.qty*r.rate])},
     {title:'Die Stock',headers:['Die Name','MFR','Qty','Amount'],rows:DB.dieStock.map(r=>[r.name,r.mfr,r.qty,r.amount])},
+    {title:'Carton Master',headers:['Manufacturer','Carton Name','DC / PO','Invoice','Payment'],rows:DB.cartonMaster.map(r=>[r.mfr,r.carton,r.dcpo,r.invoice,r.payment])},
     {title:'Parties',headers:['Type','Name','Contact','Phone','Email','GSTIN','State'],rows:DB.parties.map(r=>[r.partyType,r.name,r.contactPerson,r.phone,r.email,r.gstin,r.state])},
     {title:'Productions',headers:['Item','Machines','Die','MFR','Product','Qty','Rate','Date'],rows:DB.productions.map(r=>[r.itemName,r.machineNames||'',r.dieName||'',r.mfr,r.name,r.qty,r.rate,r.date])},
     {title:'Documents',headers:['Type','Ref','Party','Date','GST Type','GST%','Total'],rows:DB.invoices.map(r=>[r.docType,r.ref,r.party,r.date,r.gstType||'',r.gstPct,r.grandTotal])},
