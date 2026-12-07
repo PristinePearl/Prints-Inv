@@ -554,8 +554,9 @@
       <button class="btn btn-primary" onclick="openModal('modal-machine')">+ Add Machine</button>
     </div>
   </div>
+  <div class="stats-grid" id="machine-asset-stats"></div>
   <div class="table-wrap">
-    <table><thead><tr><th>#</th><th>Type</th><th>Machine Name</th><th>Purpose / Notes</th><th>Actions</th></tr></thead>
+    <table><thead><tr><th>#</th><th>Type</th><th>Machine Name</th><th>Purpose / Notes</th><th>Purchased</th><th>Cost (₹)</th><th>Dep %</th><th>Book Value (₹)</th><th>Actions</th></tr></thead>
     <tbody id="machine-tbody"></tbody></table>
   </div>
 </div>
@@ -808,6 +809,9 @@
     <div class="report-type-card" id="rt-documents-report" title="Invoices, receipts, DC & PO" onclick="selectReport('documents-report')"><span class="rt-icon">📑</span><span class="rt-title">All Documents</span><span class="rt-desc">Invoices, receipts, DC & PO</span></div>
     <div class="report-type-card" id="rt-dc-report" title="All delivery challans" onclick="selectReport('dc-report')"><span class="rt-icon">🚚</span><span class="rt-title">Delivery Challans</span><span class="rt-desc">All delivery challans</span></div>
   </div></div>
+  <div class="rpt-group"><div class="rpt-group-title">Assets</div><div class="rpt-cards">
+    <div class="report-type-card" id="rt-asset-register" title="Machinery cost, depreciation & book value" onclick="selectReport('asset-register')"><span class="rt-icon">🏗️</span><span class="rt-title">Asset Register</span><span class="rt-desc">Machinery cost, depreciation & book value</span></div>
+  </div></div>
   <div class="rpt-group"><div class="rpt-group-title">Audit</div><div class="rpt-cards">
     <div class="report-type-card" id="rt-activity-log" title="Every change made in the app" onclick="selectReport('activity-log')"><span class="rt-icon">📝</span><span class="rt-title">Activity Log</span><span class="rt-desc">Every change made in the app</span></div>
   </div></div>
@@ -852,6 +856,12 @@
         </select></div>
       <div class="field"><label>Machine Name</label><input id="machine-name" placeholder="e.g. Heidelberg SM 52"></div>
       <div class="field span2"><label>Purpose / Notes</label><textarea id="machine-purpose" placeholder="e.g. 4-colour offset printing, A3 max sheet size"></textarea></div>
+      <div class="field span2"><div class="section-label" style="margin:4px 0 0">Asset Value (Fixed Asset Register)</div></div>
+      <div class="field"><label>Purchase Date</label><input id="machine-pdate" type="date"></div>
+      <div class="field"><label>Cost / Gross Value (₹)</label><input id="machine-cost" type="number" step="0.01" placeholder="0.00"></div>
+      <div class="field"><label>Depreciation % p.a. (WDV)</label><input id="machine-dep" type="number" step="0.01" placeholder="e.g. 15"></div>
+      <div class="field"><label>Manual Value Override (₹)</label><input id="machine-override" type="number" step="0.01" placeholder="Leave blank = auto"></div>
+      <div class="field span2" style="font-size:11px;color:var(--muted)">Book value = Cost reduced by depreciation (reducing-balance, pro-rata by days from purchase date). Enter a manual override to set the current value yourself (revaluation / as per books) — it replaces the calculated value.</div>
     </div>
     <div class="modal-footer">
       <button class="btn btn-ghost" onclick="closeModal('modal-machine')">Cancel</button>
@@ -1226,6 +1236,7 @@ function renderDash() {
   countUp($('dash-total'),total,fmtShort,anim);
   const cards=[
     {l:'Machines',v:DB.machines.length,s:'registered',p:'machine',t:'var(--brand)'},
+    {l:'Fixed assets (₹ book value)',v:Math.round(DB.machines.reduce((a,m)=>a+assetCalc(m).book,0)),s:'machinery net block',p:'machine',t:'var(--accent2)'},
     {l:'Raw materials',v:DB.rawMaterials.length,s:fmtShort(rmVal),p:'rawmat',t:'var(--accent2)'},
     {l:'Finished stock',v:DB.finishedStock.length,s:fmtShort(fsVal),p:'finished',t:'var(--accent3)'},
     {l:'Dies',v:DB.dieStock.length,s:fmtShort(dieVal),p:'dies',t:'#e8a317'},
@@ -1249,6 +1260,19 @@ function renderDash() {
 }
 
 // ============================================================ MACHINES
+// ---- Fixed-asset valuation (reducing-balance / WDV, pro-rata by days) ----
+function assetCalc(m,asOf){
+  asOf=asOf||new Date();
+  const cost=+m.cost||0, rate=+m.depRate||0, ov=(m.valueOverride===''||m.valueOverride==null)?0:(+m.valueOverride||0);
+  const pd=m.purchaseDate?new Date(m.purchaseDate+'T00:00:00'):null;
+  let years=0; if(pd&&!isNaN(pd)&&asOf>pd) years=(asOf-pd)/(365.25*86400000);
+  let book, basis='Computed';
+  if(ov>0){ book=ov; basis='Manual'; }
+  else if(cost>0&&rate>0&&years>0) book=cost*Math.pow(1-rate/100,years);
+  else book=cost;
+  return {cost,rate,years,book,accDep:Math.max(0,cost-book),basis,pd};
+}
+function fmtPDate(s){ if(!s) return '—'; const d=new Date(s+'T00:00:00'); return isNaN(d)?esc(s):d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}); }
 function renderMachines(filter='') {
   filter=filter||sv('machine');
   let rows=DB.machines;
@@ -1256,16 +1280,30 @@ function renderMachines(filter='') {
   const selType=document.getElementById('machine-type-filter').value;
   if(selType) rows=rows.filter(r=>r.type===selType);
   document.getElementById('machine-count').textContent=rows.length+' machines';
-  document.getElementById('machine-tbody').innerHTML=rows.length===0?`<tr><td colspan="5" style="padding:40px;text-align:center;color:var(--muted)">No machines yet.</td></tr>`:rows.map((r,i)=>`<tr><td class="mono" style="color:var(--muted)">${i+1}</td><td><span class="type-tag">${esc(r.type||'—')}</span></td><td><strong>${esc(r.name)}</strong></td><td style="color:var(--muted);font-size:12px">${esc(r.purpose||'—')}</td><td><div class="action-cell"><button class="icon-btn" onclick="editMachine(${r.id})">✏ Edit</button><button class="icon-btn del" onclick="deleteMachine(${r.id})">✕</button></div></td></tr>`).join('');
+  const calc=rows.map(r=>assetCalc(r));
+  const tc=calc.reduce((s,c)=>s+c.cost,0), tb=calc.reduce((s,c)=>s+c.book,0), td=calc.reduce((s,c)=>s+c.accDep,0);
+  const st=document.getElementById('machine-asset-stats');
+  if(st) st.innerHTML=`<div class="stat-card" style="--tone:var(--brand);cursor:default"><div class="stat-label">Gross block (cost)</div><div class="stat-value">${fmtShort(tc)}</div><div class="stat-sub">${money0(tc)}</div></div><div class="stat-card" style="--tone:var(--danger);cursor:default"><div class="stat-label">Accumulated depreciation</div><div class="stat-value">${fmtShort(td)}</div><div class="stat-sub">${money0(td)}</div></div><div class="stat-card" style="--tone:var(--accent2);cursor:default"><div class="stat-label">Net book value</div><div class="stat-value">${fmtShort(tb)}</div><div class="stat-sub">${money0(tb)} as on today</div></div>`;
+  document.getElementById('machine-tbody').innerHTML=rows.length===0?`<tr><td colspan="9" style="padding:40px;text-align:center;color:var(--muted)">No machines yet.</td></tr>`:rows.map((r,i)=>{const c=calc[i];return `<tr><td class="mono" style="color:var(--muted)">${i+1}</td><td><span class="type-tag">${esc(r.type||'—')}</span></td><td><strong>${esc(r.name)}</strong></td><td style="color:var(--muted);font-size:12px">${esc(r.purpose||'—')}</td><td class="mono" style="font-size:11px;color:var(--muted)">${fmtPDate(r.purchaseDate)}</td><td class="mono">${c.cost?fmt(c.cost):'—'}</td><td class="mono">${c.rate?c.rate+'%':'—'}</td><td class="mono"><strong>${c.book?fmt(Math.round(c.book*100)/100):'—'}</strong>${c.basis==='Manual'?' <span class="badge badge-orange" style="font-size:9px">MANUAL</span>':''}</td><td><div class="action-cell"><button class="icon-btn" onclick="editMachine(${r.id})">✏ Edit</button><button class="icon-btn view-btn" onclick="editMachine(${r.id},true)" title="Update machine value">💰 Value</button><button class="icon-btn del" onclick="deleteMachine(${r.id})">✕</button></div></td></tr>`;}).join('');
 }
 function saveMachine() {
-  const type=document.getElementById('machine-type').value, name=document.getElementById('machine-name').value.trim(), purpose=document.getElementById('machine-purpose').value.trim();
+  const g=id=>document.getElementById(id).value;
+  const type=g('machine-type'), name=g('machine-name').trim(), purpose=g('machine-purpose').trim();
   if(!name){toast('Machine name required','error');return;}
-  const editId=parseInt(document.getElementById('machine-edit-id').value)||0;
+  const num=id=>{const v=g(id).trim(); return v===''?'':(parseFloat(v)||0);};
+  const editId=parseInt(g('machine-edit-id'))||0;
   showLoading(editId?'Updating…':'Saving…');
-  writeToSheet({action:editId?'updateMachine':'addMachine',id:editId,type,name,purpose}).then(ok=>{if(ok){closeModal('modal-machine');toast(editId?'Updated!':'Added!');}});
+  writeToSheet({action:editId?'updateMachine':'addMachine',id:editId,type,name,purpose,purchaseDate:g('machine-pdate'),cost:num('machine-cost'),depRate:num('machine-dep'),valueOverride:num('machine-override')}).then(ok=>{if(ok){closeModal('modal-machine');toast(editId?'Updated!':'Added!');}});
 }
-function editMachine(id) { const r=DB.machines.find(x=>x.id==id); if(!r) return; document.getElementById('machine-modal-title').textContent='Edit Machine'; document.getElementById('machine-edit-id').value=r.id; document.getElementById('machine-type').value=r.type||''; document.getElementById('machine-name').value=r.name; document.getElementById('machine-purpose').value=r.purpose||''; openModal('modal-machine'); }
+function editMachine(id,focusValue) {
+  const r=DB.machines.find(x=>x.id==id); if(!r) return;
+  const set=(i,v)=>{document.getElementById(i).value=(v==null?'':v);};
+  document.getElementById('machine-modal-title').textContent=focusValue?'Update Machine Value':'Edit Machine';
+  set('machine-edit-id',r.id); set('machine-type',r.type||''); set('machine-name',r.name); set('machine-purpose',r.purpose||'');
+  set('machine-pdate',r.purchaseDate||''); set('machine-cost',r.cost||''); set('machine-dep',r.depRate||''); set('machine-override',r.valueOverride||'');
+  openModal('modal-machine');
+  if(focusValue) setTimeout(()=>document.getElementById('machine-cost').focus(),50);
+}
 function deleteMachine(id) { const r=DB.machines.find(x=>x.id==id); if(!r||!confirm('Delete machine: '+r.name+'?')) return; showLoading('Deleting…'); writeToSheet({action:'deleteMachine',id:r.id}).then(ok=>{if(ok)toast('Deleted');}); }
 function filterTable(type,val) {
   if(type==='machine') renderMachines(val);
@@ -2222,7 +2260,7 @@ async function deleteDoc(id) { if(!confirm('Delete this document?')) return; sho
 // REPORTS PANEL
 // ============================================================
 
-const RPT_FILTERS={'stock-summary':[],'inventory-valuation':[],'low-stock':[],'mfr-wise':['mfr'],'die-register':['mfr'],'production-summary':['from','to','mfr'],'machine-utilization':['from','to'],'sales-summary':['from','to','party'],'party-wise':['from','to','party'],'gst-report':['from','to','party'],'monthly-summary':['from','to'],'documents-report':['from','to','party','type'],'dc-report':['from','to','party'],'activity-log':['from','to','type']};
+const RPT_FILTERS={'stock-summary':[],'inventory-valuation':[],'low-stock':[],'mfr-wise':['mfr'],'die-register':['mfr'],'production-summary':['from','to','mfr'],'machine-utilization':['from','to'],'sales-summary':['from','to','party'],'party-wise':['from','to','party'],'gst-report':['from','to','party'],'monthly-summary':['from','to'],'documents-report':['from','to','party','type'],'dc-report':['from','to','party'],'activity-log':['from','to','type'],'asset-register':['to']};
 const DOC_TYPES=[['invoice','Invoice'],['receipt','Receipt'],['dc','Delivery Challan'],['po','Purchase Order']];
 function fmtISO(v){ return v?v.split('-').reverse().join('/'):''; }
 function monthKeyOf(ds){ const d=parseDMY(ds); return d?d.getFullYear()*100+d.getMonth()+1:null; }
@@ -2269,7 +2307,7 @@ function generateCurrentReport() {
   const out=$('report-output'); if(!out) return;
   const want=RPT_FILTERS[currentReport]||[], g=id=>$(id)?.value||'', has=k=>want.includes(k);
   const f={from:has('from')?g('rpt-from'):'',to:has('to')?g('rpt-to'):'',mfr:has('mfr')?g('rpt-mfr-filter'):'',party:has('party')?g('rpt-party-filter'):'',type:has('type')?g('rpt-type-filter'):''};
-  const R={'stock-summary':reportStockSummary,'inventory-valuation':reportInventoryValuation,'low-stock':reportLowStock,'production-summary':reportProductionSummary,'mfr-wise':reportMfrWise,'sales-summary':reportSalesSummary,'party-wise':reportPartyWise,'gst-report':reportGST,'die-register':reportDieRegister,'machine-utilization':reportMachineUtilization,'documents-report':reportDocumentsReport,'dc-report':x=>reportDocumentsReport(x,'Delivery Challan Report','dc'),'monthly-summary':reportMonthlySummary,'activity-log':reportActivityLog};
+  const R={'stock-summary':reportStockSummary,'inventory-valuation':reportInventoryValuation,'low-stock':reportLowStock,'production-summary':reportProductionSummary,'mfr-wise':reportMfrWise,'sales-summary':reportSalesSummary,'party-wise':reportPartyWise,'gst-report':reportGST,'die-register':reportDieRegister,'machine-utilization':reportMachineUtilization,'documents-report':reportDocumentsReport,'dc-report':x=>reportDocumentsReport(x,'Delivery Challan Report','dc'),'monthly-summary':reportMonthlySummary,'activity-log':reportActivityLog,'asset-register':reportAssetRegister};
   out.innerHTML=R[currentReport]?R[currentReport](f):'<div class="empty"><p>Select a report type above</p></div>';
   filterReportRows();
 }
@@ -2630,6 +2668,32 @@ function monthBars(docs){
   return '<div class="section-label" style="margin-top:0">Sales by month</div>'+barChart(ks.map(k=>({label:monthLabel(k),val:m[k],color:'var(--accent3)'})),mx)+'<div style="height:18px"></div>';
 }
 
+// ASSET REGISTER (machinery) — "To" date = as-on date
+function reportAssetRegister(f) {
+  let asOf=new Date(); if(f.to){ asOf=new Date(f.to+'T23:59:59'); }
+  const asOnTxt=asOf.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+  const rows=DB.machines.map(m=>({m,c:assetCalc(m,asOf)}));
+  const tc=rows.reduce((s,r)=>s+r.c.cost,0), td=rows.reduce((s,r)=>s+r.c.accDep,0), tb=rows.reduce((s,r)=>s+r.c.book,0);
+  const byType={}; rows.forEach(r=>{const k=r.m.type||'Other'; byType[k]=(byType[k]||0)+r.c.book;});
+  const typeRows=Object.entries(byType).sort((a,b)=>b[1]-a[1]);
+  const missing=rows.filter(r=>!r.c.cost).length;
+  const R2=v=>fmt(Math.round(v*100)/100);
+  return reportHeader('Fixed Asset Register — Machinery','As on '+asOnTxt+' · reducing-balance (WDV), pro-rata by days')
+  +`<div class="report-kpi-grid">
+    <div class="report-kpi"><div class="report-kpi-label">Machines</div><div class="report-kpi-value" style="color:var(--accent3)">${rows.length}</div><div class="report-kpi-sub">${missing?missing+' without cost entered':'All valued'}</div></div>
+    <div class="report-kpi"><div class="report-kpi-label">Gross Block (Cost)</div><div class="report-kpi-value">${fmt(tc)}</div></div>
+    <div class="report-kpi"><div class="report-kpi-label">Accumulated Depreciation</div><div class="report-kpi-value" style="color:var(--danger)">${R2(td)}</div></div>
+    <div class="report-kpi"><div class="report-kpi-label">Net Book Value</div><div class="report-kpi-value" style="color:var(--accent2)">${R2(tb)}</div></div>
+  </div>
+  <div class="report-wrap">
+    ${typeRows.length?`<div class="section-label" style="margin-top:0">Book value by machine type</div>${barChart(typeRows.map(([label,val])=>({label,val:Math.round(val),color:'var(--accent3)'})),typeRows[0][1]||1)}<div style="height:18px"></div>`:''}
+    <div class="section-label" style="margin-top:0">Register</div>
+    <div class="table-wrap"><table><thead><tr><th>#</th><th>Machine</th><th>Type</th><th>Purchased</th><th>Age (yrs)</th><th>Cost</th><th>Dep %</th><th>Accum. Dep</th><th>Book Value</th><th>Basis</th></tr></thead><tbody>
+    ${rows.length===0?'<tr><td colspan="10" style="padding:20px;text-align:center;color:var(--muted)">No machines</td></tr>':rows.map((r,i)=>`<tr><td class="mono" style="color:var(--muted)">${i+1}</td><td><strong>${esc(r.m.name)}</strong></td><td><span class="type-tag">${esc(r.m.type||'—')}</span></td><td class="mono" style="font-size:11px">${fmtPDate(r.m.purchaseDate)}</td><td class="mono">${r.c.pd?r.c.years.toFixed(2):'—'}</td><td class="mono">${r.c.cost?fmt(r.c.cost):'—'}</td><td class="mono">${r.c.rate?r.c.rate+'%':'—'}</td><td class="mono">${r.c.accDep?R2(r.c.accDep):'—'}</td><td class="mono"><strong>${r.c.book?R2(r.c.book):'—'}</strong></td><td><span class="badge ${r.c.basis==='Manual'?'badge-orange':'badge-blue'}" style="font-size:10px">${r.c.basis}</span></td></tr>`).join('')}
+    </tbody>${rows.length?`<tfoot><tr><td></td><td>Total</td><td></td><td></td><td></td><td class="mono">${fmt(tc)}</td><td></td><td class="mono">${R2(td)}</td><td class="mono">${R2(tb)}</td><td></td></tr></tfoot>`:''}</table></div>
+  </div>`;
+}
+
 // MONTHLY SUMMARY
 function reportMonthlySummary(f) {
   const ranged=f.from||f.to;
@@ -2745,7 +2809,7 @@ async function clearLogs() { if(!confirm('Clear all logs?')) return; showLoading
 function exportToExcel() {
   if(typeof XLSX==='undefined'){ toast('Excel library failed to load — check your internet connection','error'); return; }
   const sections=[
-    {title:'Machines',headers:['Type','Name','Purpose'],rows:DB.machines.map(r=>[r.type,r.name,r.purpose])},
+    {title:'Machines',headers:['Type','Name','Purpose','Purchase Date','Cost','Dep %','Accumulated Dep','Book Value','Basis'],rows:DB.machines.map(r=>{const c=assetCalc(r);return [r.type,r.name,r.purpose,r.purchaseDate||'',c.cost,c.rate,Math.round(c.accDep*100)/100,Math.round(c.book*100)/100,c.basis];})},
     {title:'Raw Materials',headers:['Material','Size Inch','Size CM','Qty','Rate','Amount'],rows:DB.rawMaterials.map(r=>[r.material,r.sizeInch,r.sizeCm,r.qty,r.rate,r.qty*r.rate])},
     {title:'Finished Stock',headers:['MFR','Carton','Qty','Rate','Value'],rows:DB.finishedStock.map(r=>[r.mfr,r.carton,r.qty,r.rate,r.qty*r.rate])},
     {title:'Die Stock',headers:['Die Name','MFR','Qty','Amount'],rows:DB.dieStock.map(r=>[r.name,r.mfr,r.qty,r.amount])},
