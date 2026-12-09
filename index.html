@@ -441,6 +441,8 @@
   #report-output tfoot td{position:sticky;bottom:0;z-index:1}
   @media(max-width:720px){.table-wrap{max-height:calc(100vh - 120px)}}
   @media print{.table-wrap{max-height:none!important;overflow:visible!important}.table-wrap thead th{position:static}#report-output tfoot td{position:static}}
+  .edit-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:rgba(201,106,11,.1);border:1px solid var(--accent);color:var(--text);border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:13px}
+  .img-thumb .img-keep{position:absolute;left:4px;top:4px;background:rgba(13,138,90,.9);color:#fff;font-size:9px;padding:1px 5px;border-radius:3px}
   /* ===== logout button ===== */
   .nav-user{font-size:12px;font-weight:600;color:var(--muted);max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 4px}
   @media(max-width:1000px){.nav-user{display:none}}
@@ -765,7 +767,7 @@
           <option value="dc">Delivery Challan</option>
           <option value="po">Purchase Order</option>
         </select>
-        <button class="btn btn-primary" onclick="closeDocHistory()">＋ New Document</button>
+        <button class="btn btn-primary" onclick="startNewDoc()">＋ New Document</button>
       </div>
     </div>
     <div class="table-wrap">
@@ -1053,6 +1055,9 @@ let currentGstType = 'cgst_sgst';
 let currentReport = 'stock-summary';
 const imgCache = {};          // Drive file id -> data URL (loaded via the script, not hot-linked)
 let docImages = [];          // images attached to the current DC (base64 data URLs)
+let editingDocId = null;     // id of the saved document being edited (superadmin only)
+let editKeepImages = [];     // already-saved DC images kept while editing ({id,name,url})
+const isSuper = () => sessionStorage.getItem('prints_role') === 'superadmin';
 const MAX_DC_IMAGES = 6;
 
 // ============================================================ GAS API
@@ -1602,11 +1607,13 @@ function selectDocType(type) {
   document.getElementById('dt-'+type).classList.add('selected');
   docLineItems = [];
   docImages = [];
+  editingDocId = null; editKeepImages = [];
   renderDocForm(type);
   document.getElementById('doc-preview-wrap').style.display='none';
 }
 
 function renderDocPanel() {
+  if(editingDocId){ const ed=DB.invoices.find(x=>x.id==editingDocId); if(ed){ fillEditForm(ed); return; } editingDocId=null; editKeepImages=[]; }
   // Preserve any existing line items when switching back to this panel.
   // Only selectDocType() and clearDocForm() should wipe them.
   const savedLines = docLineItems.slice();
@@ -1648,6 +1655,7 @@ function renderDocForm(type) {
   const nextNo=String((DB.invoices.filter(d=>d.docType===type).length||0)+1).padStart(3,'0');
   const isInvoiceDC=(type==='invoice'||type==='dc');
   document.getElementById('doc-form-area').innerHTML=`
+    ${editingDocId?`<div class="edit-banner"><span>✏ <strong>Editing saved ${labels[type]}</strong> — changes replace the saved document and stock is re-adjusted automatically (old effect reversed, new applied).</span><button class="btn btn-ghost" onclick="cancelEditDoc()">Cancel edit</button></div>`:''}
     <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:700;margin-bottom:16px;">${labels[type]} Details</div>
     <div class="form-grid" style="margin-bottom:16px;">
       <div class="field"><label>${refLabel[type]}</label><input id="doc-ref" value="${type.toUpperCase()}-${nextNo}" placeholder="Auto-numbered"></div>
@@ -1694,8 +1702,11 @@ function renderDocForm(type) {
 
 function renderDocImages() {
   const g=document.getElementById('dc-img-grid'); if(!g) return;
-  g.innerHTML=docImages.length===0?'<div style="font-size:12px;color:var(--muted);grid-column:1/-1">No images attached</div>':docImages.map(im=>`<div class="img-thumb"><img src="${im.dataUrl}" alt=""><button class="img-del" title="Remove" onclick="removeDocImage(${im.id})">✕</button><div class="img-name" title="${escAttr(im.name)}">${escHtml(im.name)}</div></div>`).join('');
+  const kept=editKeepImages.map(im=>`<div class="img-thumb"><img src="${imgCache[im.id]||''}" alt=""><span class="img-keep">SAVED</span><button class="img-del" title="Remove" onclick="removeKeepImage('${escAttr(im.id)}')">✕</button><div class="img-name" title="${escAttr(im.name)}">${escHtml(im.name)}</div></div>`).join('');
+  const fresh=docImages.map(im=>`<div class="img-thumb"><img src="${im.dataUrl}" alt=""><button class="img-del" title="Remove" onclick="removeDocImage(${im.id})">✕</button><div class="img-name" title="${escAttr(im.name)}">${escHtml(im.name)}</div></div>`).join('');
+  g.innerHTML=(kept||fresh)?kept+fresh:'<div style="font-size:12px;color:var(--muted);grid-column:1/-1">No images attached</div>';
 }
+function removeKeepImage(id) { editKeepImages=editKeepImages.filter(i=>String(i.id)!==String(id)); renderDocImages(); }
 function removeDocImage(id) { docImages=docImages.filter(i=>i.id!==id); renderDocImages(); }
 function compressImage(file, maxDim=1280, quality=0.75) {
   return new Promise((resolve,reject)=>{
@@ -1720,7 +1731,7 @@ function compressImage(file, maxDim=1280, quality=0.75) {
 async function handleDocImages(input) {
   const files=[...input.files]; input.value='';
   if(!files.length) return;
-  const room=MAX_DC_IMAGES-docImages.length;
+  const room=MAX_DC_IMAGES-docImages.length-editKeepImages.length;
   if(room<=0){toast('Maximum '+MAX_DC_IMAGES+' images allowed','error');return;}
   if(files.length>room) toast('Only '+room+' more image(s) allowed — extras skipped','warn');
   for(const f of files.slice(0,room)){
@@ -1864,7 +1875,7 @@ function selectDieCharge(lineId, dieId) {
 }
 function escHtml(s){return String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');}
 function escAttr(s){return String(s||'').replace(/"/g,'&quot;');}
-function clearDocForm() { docLineItems=[]; docImages=[]; currentGstType='cgst_sgst'; renderDocForm(currentDocType); addDocLine(); document.getElementById('doc-preview-wrap').style.display='none'; }
+function clearDocForm() { if(editingDocId){ const ed=DB.invoices.find(x=>x.id==editingDocId); if(ed){ fillEditForm(ed); return; } editingDocId=null; editKeepImages=[]; } docLineItems=[]; docImages=[]; currentGstType='cgst_sgst'; renderDocForm(currentDocType); addDocLine(); document.getElementById('doc-preview-wrap').style.display='none'; }
 
 function generateDoc() {
   docLineItems.forEach(l=>{
@@ -1922,13 +1933,14 @@ function generateDoc() {
   // Use first line's gstPct as the "doc gstPct" for legacy compatibility
   const gstPct=validLines[0]?.gstPct||0;
   const dcImgs=(currentDocType==='dc')?docImages.map(i=>({name:i.name,mime:i.mime,dataUrl:i.dataUrl})):[];
-  const html=buildDocHTML({docType:currentDocType,ref,party,date,gstin,gstPct,gstType,payMode,notes,goodsType,lines:validLines,images:dcImgs,subTotal,grandTotal,cgst:cgst_val,sgst:sgst_val,igst:igst_val,taxRows,perLineGst:true});
+  const html=buildDocHTML({docType:currentDocType,ref,party,date,gstin,gstPct,gstType,payMode,notes,goodsType,lines:validLines,images:(currentDocType==='dc'?editKeepImages:[]).concat(dcImgs),subTotal,grandTotal,cgst:cgst_val,sgst:sgst_val,igst:igst_val,taxRows,perLineGst:true});
   document.getElementById('invoice-preview').innerHTML=html;
   document.getElementById('doc-preview-wrap').style.display='block';
   setDocSavedState(false);
+  { const sb=document.getElementById('save-doc-btn'); if(sb) sb.textContent=editingDocId?'💾 Update Document':'💾 Save'; }
   document.getElementById('doc-preview-wrap').scrollIntoView({behavior:'smooth',block:'start'});
   // FIXED: Store complete lines array with individual gstPct + isDieCharge for each line
-  currentDocData={docType:currentDocType,ref,party,date,gstin,gstPct,gstType,cgst:cgst_val,sgst:sgst_val,igst:igst_val,payMode,notes,goodsType,lines:validLines.map(l=>({desc:l.desc,qty:l.qty,rate:l.rate,gstPct:l.gstPct||0,isDieCharge:l.isDieCharge||false})),images:dcImgs,subTotal,grandTotal,perLineGst:true};
+  currentDocData={docType:currentDocType,ref,party,date,gstin,gstPct,gstType,cgst:cgst_val,sgst:sgst_val,igst:igst_val,payMode,notes,goodsType,lines:validLines.map(l=>({desc:l.desc,qty:l.qty,rate:l.rate,gstPct:l.gstPct||0,isDieCharge:l.isDieCharge||false})),images:dcImgs,subTotal,grandTotal,perLineGst:true,editId:editingDocId,keepImageIds:(currentDocType==='dc'?editKeepImages:[]).map(i=>i.id)};
 }
 
 // ============================================================ DOCUMENT HTML BUILDER
@@ -2181,8 +2193,9 @@ async function saveDoc() {
   // Send images as raw base64 (backend stores them in Drive and returns Drive links)
   const payload={...currentDocData,html:''};
   payload.images=(currentDocData.images||[]).map(i=>({name:i.name,mime:i.mime,data:String(i.dataUrl||'').split(',')[1]||''}));
-  const ok=await writeToSheet({action:'saveDocument',...payload});
-  if(ok){currentDocData.saved=true;toast('Document saved ✓');clearDocForm();showDocHistory();}   // form is cleared so the same lines can't be saved (and deducted) twice
+  const isEdit=!!currentDocData.editId;
+  const ok=await writeToSheet(isEdit?{action:'updateDocument',id:currentDocData.editId,...payload}:{action:'saveDocument',...payload});
+  if(ok){currentDocData.saved=true;toast(isEdit?'Document updated ✓':'Document saved ✓');editingDocId=null;editKeepImages=[];clearDocForm();showDocHistory();}   // form is cleared so the same lines can't be saved (and deducted) twice
 }
 
 // ============================================================ PO TO RECEIPT
@@ -2222,6 +2235,42 @@ function closeDocHistory() {
   document.getElementById('panel-documents').classList.remove('saved-mode');
   document.getElementById('doc-history-wrap').style.display='none';
 }
+// ---- Superadmin: edit a saved document ----
+function startNewDoc(){ if(editingDocId){ editingDocId=null; editKeepImages=[]; clearDocForm(); } closeDocHistory(); }
+function cancelEditDoc(){ editingDocId=null; editKeepImages=[]; clearDocForm(); showDocHistory(); toast('Edit cancelled'); }
+function fillEditForm(d){
+  currentDocType=d.docType; currentGstType=d.gstType||'cgst_sgst';
+  document.querySelectorAll('.doc-type-card').forEach(c=>c.classList.remove('selected'));
+  const card=document.getElementById('dt-'+d.docType); if(card) card.classList.add('selected');
+  const stamp=Date.now();
+  docLineItems=(d.lines||[]).map((l,i)=>{
+    const line={id:stamp+i,desc:l.desc||'',qty:l.qty,rate:l.rate,gstPct:l.gstPct||0,isManual:true,isDieCharge:!!l.isDieCharge};
+    if(line.isDieCharge){ const die=DB.dieStock.find(x=>l.desc==='Die Charges — '+x.name+' ['+x.mfr+']'); if(die) line.dieId=die.id; else line.isManual=true; }
+    return line;
+  });
+  if(!docLineItems.length) docLineItems.push({id:stamp,desc:'',qty:1,rate:0,gstPct:0,isManual:false,isDieCharge:false});
+  docImages=[]; editKeepImages=(d.images||[]).map(i=>({id:i.id,name:i.name,url:i.url}));
+  renderDocForm(d.docType);
+  const set=(id,v)=>{const el=document.getElementById(id); if(el) el.value=v==null?'':v;};
+  set('doc-ref',d.ref);
+  const dt=parseDMY(d.date); if(dt) set('doc-date',dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0'));
+  set('doc-party',d.party); set('doc-gstin',d.gstin); set('doc-notes',d.notes);
+  if(d.payMode) set('doc-pay-mode',d.payMode);
+  set('doc-goods-type',d.goodsType||'');
+  renderDocLines(); renderDocImages();
+  document.getElementById('doc-preview-wrap').style.display='none';
+  currentDocData=null;
+}
+function editDoc(id){
+  if(!isSuper()){ toast('Only a superadmin can edit saved documents','error'); return; }
+  const d=DB.invoices.find(x=>x.id==id); if(!d) return;
+  closeDocHistory();
+  editingDocId=d.id;
+  fillEditForm(d);
+  if(editKeepImages.length) hydrateImages(d).then(renderDocImages);
+  window.scrollTo(0,0);
+  toast('Editing '+(d.ref||'document')+' — change what you need, then Preview → Update');
+}
 function filterSavedDocs(val) { renderDocHistoryTable(val); }
 function partyNameOnly(s){ return String(s||'').split(',')[0].trim(); }
 function renderDocHistoryTable(filter='') {
@@ -2234,7 +2283,7 @@ function renderDocHistoryTable(filter='') {
   if(docs.length===0){tbody.innerHTML='<tr><td colspan="8" style="padding:40px;text-align:center;color:var(--muted)">No saved documents.</td></tr>';return;}
   const typeLabels={invoice:'Invoice',receipt:'Receipt',dc:'DC',po:'PO'};
   const typeBadge={invoice:'badge-green',receipt:'badge-orange',dc:'badge-blue',po:'badge-purple'};
-  tbody.innerHTML=docs.map((d,i)=>`<tr><td class="mono" style="color:var(--muted)">${i+1}</td><td><span class="badge ${typeBadge[d.docType]||'badge-blue'}">${typeLabels[d.docType]||d.docType}</span></td><td class="mono">${esc(d.ref||'—')}</td><td>${partyNameOnly(d.party)||'—'}</td><td class="mono" style="color:var(--muted);font-size:11px">${d.date||''}</td><td><span class="badge badge-blue" style="font-size:10px">${d.gstType==='igst'?'IGST':d.gstType==='cgst_sgst'?'C+S GST':'No GST'}</span></td><td class="mono">${fmt(d.grandTotal)}</td><td><div class="action-cell"><button class="icon-btn view-btn" onclick="viewDoc(${d.id})">👁 View</button><button class="icon-btn print-btn" onclick="viewAndPrintDoc(${d.id})">🖨 Print</button><button class="icon-btn print-btn" onclick="downloadSavedPDF(${d.id})">⬇ Save PDF</button><button class="icon-btn del" onclick="deleteDoc(${d.id})">✕</button></div></td></tr>`).join('');
+  tbody.innerHTML=docs.map((d,i)=>`<tr><td class="mono" style="color:var(--muted)">${i+1}</td><td><span class="badge ${typeBadge[d.docType]||'badge-blue'}">${typeLabels[d.docType]||d.docType}</span></td><td class="mono">${esc(d.ref||'—')}</td><td>${partyNameOnly(d.party)||'—'}</td><td class="mono" style="color:var(--muted);font-size:11px">${d.date||''}</td><td><span class="badge badge-blue" style="font-size:10px">${d.gstType==='igst'?'IGST':d.gstType==='cgst_sgst'?'C+S GST':'No GST'}</span></td><td class="mono">${fmt(d.grandTotal)}</td><td><div class="action-cell"><button class="icon-btn view-btn" onclick="viewDoc(${d.id})">👁 View</button>${isSuper()?`<button class="icon-btn" onclick="editDoc(${d.id})">✏ Edit</button>`:''}<button class="icon-btn print-btn" onclick="viewAndPrintDoc(${d.id})">🖨 Print</button><button class="icon-btn print-btn" onclick="downloadSavedPDF(${d.id})">⬇ Save PDF</button><button class="icon-btn del" onclick="deleteDoc(${d.id})">✕</button></div></td></tr>`).join('');
 }
 // Drive hot-linking is unreliable inside the app, so saved images are fetched
 // through the Apps Script backend as base64 and cached.
@@ -2860,7 +2909,7 @@ if(sessionStorage.getItem('prints_pw') && sessionStorage.getItem('prints_user'))
       const r = await gasRequest({ action: 'login', username, pw: val });
       if (r && r.success) {
         sessionStorage.setItem(SK, '1'); sessionStorage.setItem(PK, val);
-        sessionStorage.setItem(UK, r.username || username); sessionStorage.setItem(NK, r.name || r.username || username);
+        sessionStorage.setItem(UK, r.username || username); sessionStorage.setItem(NK, r.name || r.username || username); sessionStorage.setItem('prints_role', r.role || 'user');
         try { localStorage.setItem(LK, r.username || username); } catch (e) {}
         $i('login-overlay').classList.add('hidden');
         pwEl.value = ''; showUser();
@@ -2876,7 +2925,7 @@ if(sessionStorage.getItem('prints_pw') && sessionStorage.getItem('prints_user'))
   }
   window.doLogin = doLogin;
   function lock(msg) {
-    [SK, PK, UK, NK].forEach(k => sessionStorage.removeItem(k));
+    [SK, PK, UK, NK, 'prints_role'].forEach(k => sessionStorage.removeItem(k));
     $i('login-pw').value = ''; showErr(msg || ''); showUser();
     let last = ''; try { last = localStorage.getItem(LK) || ''; } catch (e) {}
     $i('login-user').value = last;
